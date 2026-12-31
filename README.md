@@ -2,7 +2,7 @@
 
 A minimalist, mobile-first **GitHub Pages** dashboard tracking Great Britain's live electricity grid using official open UK energy feeds and hourly GitHub Actions updates.
 
-**Live Dashboard:** https://sivakannan28.github.io/uk-grid-tableau/
+**Live Dashboard:** https://sivakannan28.github.io/uk-live-grid/
 
 ---
 
@@ -32,7 +32,7 @@ A minimalist, mobile-first **GitHub Pages** dashboard tracking Great Britain's l
 ## Enable GitHub Pages (1 Click)
 1. Open **Settings → Pages** in this repository.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Open **Actions → Refresh UK Live Grid & Deploy Pages → Run workflow** (or push to `main`). Within ~30 seconds your dashboard is live at **https://sivakannan28.github.io/uk-grid-tableau/** on desktop and mobile *(tap "Add to Home Screen" on mobile for an app-like experience)*.
+3. Open **Actions → Refresh UK Live Grid & Deploy Pages → Run workflow** (or push to `main`). Within ~30 seconds your dashboard is live at **https://sivakannan28.github.io/uk-live-grid/** on desktop and mobile *(tap "Add to Home Screen" on mobile for an app-like experience)*.
 
 Every hour at **`:10 UTC`**, GitHub Actions refreshes `data/dashboard.json` and `data/*.csv`, runs [scripts/prune_data.py](scripts/prune_data.py) automatically if `data/` ever nears GitHub's size limits (`25 MB/file`, `40 MB total`), and deploys the updated dashboard directly to GitHub Pages.
 

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F6F7F3" />
   <meta name="description" content="Live UK electricity grid carbon intensity, fuel mix (including embedded wind & solar), and curtailed wasted wind — updated hourly from official NESO, Elexon Insights & Sheffield Solar feeds." />
   <title>UK Live Grid · Carbon, Fuel Mix &amp; Wasted Wind</title>
-  <link rel="stylesheet" href="assets/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/styles.css?v=4" />
 </head>
 <body>
   <div class="shell">
@@ -19,6 +19,10 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="pill pill-refresh" id="refreshBtn" type="button" title="Refresh live UK grid data" aria-label="Refresh live UK grid data">
+          <span class="refresh-icon" aria-hidden="true">↻</span>
+          <span class="refresh-label">Refresh</span>
+        </button>
         <button class="pill pill-verify" id="verifyBtn" type="button" aria-expanded="false" aria-controls="accuracyDrawer">
           <span class="check-icon" aria-hidden="true">✓</span>
           <span id="verifyLabel">Verified</span>
@@ -252,6 +256,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js?v=3"></script>
+  <script src="assets/app.js?v=4"></script>
 </body>
 </html>

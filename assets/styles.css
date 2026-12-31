@@ -84,19 +84,51 @@ body {
   text-overflow: ellipsis;
 }
 
-.pill {
+.topbar-actions {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 11px;
+  flex-shrink: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.78rem;
+  font-family: inherit;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.pill-refresh:hover {
+  background: var(--surface-soft);
+}
+
+.pill-refresh.spinning .refresh-icon {
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.refresh-label {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .refresh-label {
+    display: inline;
+  }
 }
 
 .pill-verify {
@@ -689,6 +721,28 @@ body {
 .mix-pill.solar {
   border-color: #ebd3b2;
   color: var(--amber);
+}
+
+.local-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.local-clear {
+  border: none;
+  background: var(--surface);
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.local-clear:hover {
+  color: var(--text);
 }
 
 .local-error {

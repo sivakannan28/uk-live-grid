@@ -12,13 +12,37 @@
     OTHER: "#74827A",
   };
 
+  const STORAGE_POSTCODE_KEY = "uk_live_grid_postcode";
+
   let state = {
     data: null,
     chartMode: "carbon",
     farmsMode: "24h",
     farmQuery: "",
     selectedRegion: "London",
+    savedPostcode: "",
   };
+
+  function getSavedPostcode() {
+    try {
+      return (window.localStorage.getItem(STORAGE_POSTCODE_KEY) || "").trim().toUpperCase();
+    } catch {
+      return "";
+    }
+  }
+
+  function setSavedPostcode(outcode) {
+    state.savedPostcode = outcode || "";
+    try {
+      if (outcode) {
+        window.localStorage.setItem(STORAGE_POSTCODE_KEY, outcode);
+      } else {
+        window.localStorage.removeItem(STORAGE_POSTCODE_KEY);
+      }
+    } catch {
+      // Ignore storage errors in private browsing modes
+    }
+  }
 
   const $ = (id) => document.getElementById(id);
 
@@ -340,11 +364,24 @@
           <div class="local-title">${escapeHtml(info.title)}</div>
           <div class="local-sub">${escapeHtml(info.subtitle || "")}</div>
         </div>
-        <span class="badge ${bandClass(band)}">${Math.round(info.g)} g/kWh · ${band}</span>
+        <div class="local-head-right">
+          <span class="badge ${bandClass(band)}">${Math.round(info.g)} g/kWh · ${band}</span>
+          <button class="local-clear" id="clearLocalBtn" type="button" title="Clear selection" aria-label="Clear saved postcode">×</button>
+        </div>
       </div>
       <div class="local-mix">
         ${pills.map((p) => `<span class="mix-pill ${p.cls}">${p.label} <strong>${fmt1(p.val)}%</strong></span>`).join("")}
       </div>`;
+
+    const clearBtn = $("clearLocalBtn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        setSavedPostcode("");
+        const inp = $("postcodeInput");
+        if (inp) inp.value = "";
+        renderLocalMixCard(null);
+      });
+    }
   }
 
   function renderRegions(d) {
@@ -427,10 +464,11 @@
       const win = slot.from ? `${slot.from.slice(11, 16)}–${(slot.to || "").slice(11, 16)} UTC` : "live";
 
       state.selectedRegion = reg.shortname;
+      setSavedPostcode(outcode);
       if (state.data) renderRegions(state.data);
       renderLocalMixCard({
         title: `${outcode} · ${reg.shortname}`,
-        subtitle: `${reg.dnoregion} · Live ${win}`,
+        subtitle: `${reg.dnoregion} · Live ${win} · saved on this device`,
         g: gVal,
         wind_pct: mix.wind ?? 0,
         solar_pct: mix.solar ?? 0,
@@ -554,26 +592,54 @@
         lookupPostcode($("postcodeInput").value || "");
       });
     }
+
+    const refreshBtn = $("refreshBtn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", () => refreshAll(true));
+    }
   }
 
-  async function init() {
-    wireControls();
+  async function refreshAll(isManual) {
+    const refreshBtn = $("refreshBtn");
+    if (refreshBtn && isManual) {
+      refreshBtn.disabled = true;
+      refreshBtn.classList.add("spinning");
+    }
     try {
       const res = await fetch(`data/dashboard.json?v=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
+      $("errorBanner").hidden = true;
       renderKPIs(state.data);
       renderFuelMix(state.data);
       render24hChart(state.data);
       renderWastedFarms(state.data);
       renderRegions(state.data);
       renderAccuracy(state.data);
-      tryLiveNesoTopUp();
+
+      const tasks = [tryLiveNesoTopUp()];
+      const saved = getSavedPostcode();
+      if (saved) {
+        const inp = $("postcodeInput");
+        if (inp && !inp.value) inp.value = saved;
+        tasks.push(lookupPostcode(saved));
+      }
+      await Promise.all(tasks);
     } catch (err) {
       const banner = $("errorBanner");
       banner.hidden = false;
       banner.textContent = `Could not load data/dashboard.json (${err.message}). If opening locally, serve this folder with "python -m http.server 8000".`;
+    } finally {
+      if (refreshBtn) {
+        refreshBtn.disabled = false;
+        refreshBtn.classList.remove("spinning");
+      }
     }
+  }
+
+  async function init() {
+    wireControls();
+    await refreshAll(false);
   }
 
   document.addEventListener("DOMContentLoaded", init);
