@@ -1,6 +1,8 @@
-name: Refresh UK Live Grid & Wasted Wind (Hourly)
+name: Refresh UK Live Grid & Deploy Pages
 
 on:
+  push:
+    branches: ["main"]
   schedule:
     # Runs every hour at :10 UTC (after Elexon settles the prior 30-min period)
     - cron: "10 * * * *"
@@ -11,19 +13,21 @@ on:
         required: false
         default: "25"
       prune_before_date:
-        description: "Optional manual deletion: delete history before YYYY-MM-DD (leave blank for automatic size check)"
+        description: "Optional manual deletion: delete history before YYYY-MM-DD"
         required: false
         default: ""
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
-  group: uk-grid-refresh
+  group: "pages"
   cancel-in-progress: false
 
 jobs:
-  refresh-uk-grid:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -48,7 +52,10 @@ jobs:
           fi
           python scripts/prune_data.py --max-file-mb "$MAX_FILE_MB" --max-total-mb 40
 
-      - name: Commit refreshed data (triggers automatic GitHub Pages live update)
+      - name: Run pipeline tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit refreshed data snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -59,3 +66,28 @@ jobs:
             git commit -m "chore(data): hourly UK live grid & wasted wind refresh ($(date -u +'%Y-%m-%d %H:%MZ'))"
             git push
           fi
+
+      - name: Stage static site for GitHub Pages
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets data _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -29,12 +29,12 @@ A minimalist, mobile-first **GitHub Pages** dashboard tracking Great Britain's l
 
 ---
 
-## Enable GitHub Pages (2 Clicks)
+## Enable GitHub Pages (1 Click)
 1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment → Source**, choose **Deploy from a branch** → Branch **`main`** / Folder **`/ (root)`** → **Save**.
-3. Wait ~30 seconds, then open **https://sivakannan28.github.io/uk-grid-tableau/** on desktop or mobile *(tap "Add to Home Screen" on mobile for an app-like experience)*.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Open **Actions → Refresh UK Live Grid & Deploy Pages → Run workflow** (or push to `main`). Within ~30 seconds your dashboard is live at **https://sivakannan28.github.io/uk-grid-tableau/** on desktop and mobile *(tap "Add to Home Screen" on mobile for an app-like experience)*.
 
-Every hour at **`:10 UTC`**, GitHub Actions updates `data/dashboard.json` and `data/*.csv`, runs [scripts/prune_data.py](scripts/prune_data.py) automatically if `data/` ever nears GitHub's size limits (`25 MB/file`, `40 MB total`), and GitHub Pages republishes automatically.
+Every hour at **`:10 UTC`**, GitHub Actions refreshes `data/dashboard.json` and `data/*.csv`, runs [scripts/prune_data.py](scripts/prune_data.py) automatically if `data/` ever nears GitHub's size limits (`25 MB/file`, `40 MB total`), and deploys the updated dashboard directly to GitHub Pages.
 
 ---
 
