@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-12-31 22:07:57",
+  "updated_utc": "2026-12-31 22:18:44",
   "generation_window_utc": "21:00\u201322:00 UTC",
   "curtailment_window_utc": "20:30\u201321:30 UTC",
   "kpis": {
-    "gb_g_kwh": 50.0,
+    "gb_g_kwh": 56.0,
     "gb_band": "Optimal",
     "gb_neso_index": "Low",
     "gb_24h_min": 45.0,
@@ -15,7 +15,7 @@
     "wind_transmission_gw": 16.08,
     "wind_embedded_gw": 2.6,
     "clean_share_pct": 71.6,
-    "frequency_hz": 49.87,
+    "frequency_hz": 50.132,
     "system_price_gbp_mwh": 114.42,
     "wasted_hour_mwh": 1119.5,
     "wasted_hour_paid_gbp": 21587.0,
@@ -1054,7 +1054,7 @@
     {
       "t": "2026-12-31 21:00:00",
       "hhmm": "21:00",
-      "g": 54.0,
+      "g": 55.0,
       "gw": 32.168,
       "wind_gw": 16.27,
       "solar_gw": 0.0,
@@ -1067,7 +1067,7 @@
     {
       "t": "2026-12-31 21:30:00",
       "hhmm": "21:30",
-      "g": 50.0,
+      "g": 56.0,
       "gw": 32.015,
       "wind_gw": 15.899,
       "solar_gw": 0.0,
@@ -1332,7 +1332,7 @@
     "embedded_wind_included": true,
     "embedded_wind_gw": 2.6,
     "embedded_wind_capacity_gw": 5.91,
-    "freshness_minutes": 38,
+    "freshness_minutes": 49,
     "neso_crosscheck": {
       "our_wind_pct": 53.9,
       "neso_wind_pct": 61.1,
