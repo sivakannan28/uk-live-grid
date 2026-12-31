@@ -34,6 +34,7 @@ body {
   -webkit-font-smoothing: antialiased;
   line-height: 1.45;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 .shell {
@@ -228,6 +229,53 @@ body {
   padding: 10px 14px;
   margin-bottom: 12px;
   font-size: 0.84rem;
+}
+
+/* Short Metrics Strip (Top) */
+.metrics-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.metric-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.metric-chip strong {
+  color: var(--text);
+  font-weight: 750;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.metric-chip em {
+  font-style: normal;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.guide-jump {
+  margin-left: auto;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--green);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guide-jump:hover {
+  text-decoration: underline;
 }
 
 /* KPI Strip — 2x2 on phone, 4-across on desktop */
@@ -592,6 +640,79 @@ body {
   border-radius: 12px;
 }
 
+/* Detailed Metrics Guide (Bottom) */
+.guide-card {
+  margin-top: 12px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.guide-item {
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.81rem;
+  color: var(--text);
+}
+
+.guide-item h3 {
+  margin: 8px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.guide-item p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.guide-item ul {
+  margin: 0 0 6px;
+  padding-left: 16px;
+  color: var(--muted);
+}
+
+.guide-item li {
+  margin-bottom: 4px;
+}
+
+.guide-item strong {
+  color: var(--text);
+}
+
+.guide-note {
+  margin-top: 6px !important;
+  margin-bottom: 0 !important;
+  font-size: 0.76rem;
+}
+
+.guide-tag {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.tag-green {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.tag-blue {
+  background: #e4eef4;
+  color: var(--blue);
+}
+
+.tag-red {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
 /* Footer */
 .footer {
   margin-top: 18px;
@@ -644,6 +765,15 @@ body {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  .guide-card {
+    margin-top: 16px;
+  }
+
+  .guide-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .panel {

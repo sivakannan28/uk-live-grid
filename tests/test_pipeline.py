@@ -143,6 +143,8 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         html_txt = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
         self.assertIn("assets/app.js", html_txt)
         self.assertIn("liveChart", html_txt)
+        self.assertIn("metrics-strip", html_txt)
+        self.assertIn("metricsGuide", html_txt)
 
         # Ensure unused Tableau artifacts remain removed
         self.assertFalse((ROOT_DIR / "tableau").exists())

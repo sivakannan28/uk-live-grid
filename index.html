@@ -49,6 +49,23 @@
     <!-- Error banner (hidden when healthy) -->
     <div class="error-banner" id="errorBanner" hidden></div>
 
+    <!-- Short Metrics Strip (Top) -->
+    <section class="metrics-strip" aria-label="Quick metrics guide">
+      <div class="metric-chip">
+        <strong>g/kWh</strong>
+        <span>How clean each unit of power is <em>(lower = greener)</em></span>
+      </div>
+      <div class="metric-chip">
+        <strong>GW</strong>
+        <span>How much electricity Great Britain is producing right now</span>
+      </div>
+      <div class="metric-chip">
+        <strong>MWh</strong>
+        <span>Wasted clean wind energy switched off by cable limits</span>
+      </div>
+      <a class="guide-jump" href="#metricsGuide">Full guide ↓</a>
+    </section>
+
     <!-- 1. TOP KPI STRIP -->
     <section class="kpi-grid" aria-label="Current Hour Grid Vitals">
       <article class="card kpi">
@@ -166,6 +183,49 @@
         <div class="region-list" id="regionList"></div>
       </section>
     </main>
+
+    <!-- Detailed Metrics Guide (Bottom) -->
+    <section class="card panel guide-card" id="metricsGuide" aria-label="Detailed metrics guide">
+      <div class="panel-head">
+        <div>
+          <h2>Understanding the Metrics</h2>
+          <p class="muted small">Plain-English guide to every unit on this dashboard</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-item">
+          <div class="guide-tag tag-green">g/kWh · Cleanliness</div>
+          <h3>Carbon Intensity (grams of CO₂ per kWh)</h3>
+          <p>Measures how <strong>clean or dirty</strong> each 1 kWh unit of electricity is — not how much power is used, but what fuel made it.</p>
+          <ul>
+            <li><strong>≤ 75 g/kWh (Optimal):</strong> Wind &amp; nuclear heavy</li>
+            <li><strong>76–140 g/kWh (Moderate):</strong> Mixed clean, gas &amp; imports</li>
+            <li><strong>&gt; 140 g/kWh (High):</strong> Gas / fossil heavy</li>
+          </ul>
+          <p class="guide-note">London often reads higher than the GB average because South East England draws more European cable imports and gas, while Scotland runs near 0 g/kWh on wind.</p>
+        </article>
+
+        <article class="guide-item">
+          <div class="guide-tag tag-blue">GW · Volume</div>
+          <h3>Gigawatts (Total Electricity Flow)</h3>
+          <p>Measures <strong>how much</strong> electricity Great Britain is generating and using at this exact moment. <strong>1 GW = 1,000 MW</strong> — roughly enough power for <strong>~1 million UK homes</strong> at once.</p>
+          <ul>
+            <li><strong>Transmission plants (Elexon):</strong> Large offshore wind, nuclear, gas, hydro &amp; subsea cables</li>
+            <li><strong>Embedded Wind &amp; Solar (NESO + Sheffield):</strong> Local smaller wind farms (&lt;50 MW) &amp; rooftop solar plugged straight into regional grids</li>
+          </ul>
+        </article>
+
+        <article class="guide-item">
+          <div class="guide-tag tag-red">MWh · Wasted Energy</div>
+          <h3>Megawatt-Hours (Curtailed Wind)</h3>
+          <p>Measures the <strong>total clean energy thrown away</strong> when windy northern regions produce more power than North-to-South transmission cables can carry.</p>
+          <ul>
+            <li><strong>1 MWh = 1,000 kWh</strong> — enough to power <strong>~135 UK homes for a full day</strong></li>
+            <li><strong>£ Paid:</strong> Constraint payments made to wind farms to switch turbines off (official Elexon BOAV settlement data, ~15 min lag)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
     <footer class="footer">
       <span>Official public UK feeds: <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">NESO</a> · <a href="https://bmrs.elexon.co.uk/" target="_blank" rel="noopener">Elexon Insights</a> · <a href="https://www.solar.sheffield.ac.uk/pvlive/" target="_blank" rel="noopener">Sheffield Solar</a></span>
