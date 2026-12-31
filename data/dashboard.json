@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31 22:31:00",
+  "updated_utc": "2026-12-31 22:35:16",
   "generation_window_utc": "21:30\u201322:30 UTC",
   "curtailment_window_utc": "21:00\u201322:00 UTC",
   "kpis": {
@@ -15,7 +15,7 @@
     "wind_transmission_gw": 15.87,
     "wind_embedded_gw": 2.35,
     "clean_share_pct": 71.3,
-    "frequency_hz": 50.062,
+    "frequency_hz": 49.896,
     "system_price_gbp_mwh": 115.43,
     "wasted_hour_mwh": 1189.4,
     "wasted_hour_paid_gbp": 16226.0,
@@ -1175,6 +1175,54 @@
         "net_cost_gbp": -1189.0,
         "units_count": 1,
         "capacity_mw": 38.0
+      },
+      {
+        "name": "Windy Rig Wind Farm Limited",
+        "curtailed_mwh": 40.1,
+        "paid_gbp": 0.0,
+        "net_cost_gbp": -1112.0,
+        "units_count": 1,
+        "capacity_mw": 43.0
+      },
+      {
+        "name": "Hagshaw Hill",
+        "curtailed_mwh": 39.6,
+        "paid_gbp": 0.0,
+        "net_cost_gbp": -464.0,
+        "units_count": 2,
+        "capacity_mw": 82.0
+      },
+      {
+        "name": "Erova Energy Limited",
+        "curtailed_mwh": 22.0,
+        "paid_gbp": 0.0,
+        "net_cost_gbp": -779.0,
+        "units_count": 1,
+        "capacity_mw": 35.0
+      },
+      {
+        "name": "Statkraft Markets Gmbh",
+        "curtailed_mwh": 16.1,
+        "paid_gbp": 0.0,
+        "net_cost_gbp": -392.0,
+        "units_count": 1,
+        "capacity_mw": 40.0
+      },
+      {
+        "name": "Hornsea 1 Limited",
+        "curtailed_mwh": 11.1,
+        "paid_gbp": 0.0,
+        "net_cost_gbp": -1315.0,
+        "units_count": 1,
+        "capacity_mw": 400.0
+      },
+      {
+        "name": "SSE Generation Ltd",
+        "curtailed_mwh": 9.1,
+        "paid_gbp": 0.0,
+        "net_cost_gbp": -152.0,
+        "units_count": 1,
+        "capacity_mw": 59.0
       }
     ],
     "latest_hour": [
@@ -1204,8 +1252,12 @@
       "g": 0.0,
       "band": "Optimal",
       "wind_pct": 100.0,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 0.0,
       "gas_pct": 0.0,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
       "clean_pct": 100.0
     },
     {
@@ -1213,8 +1265,12 @@
       "g": 0.0,
       "band": "Optimal",
       "wind_pct": 85.2,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 14.8,
       "gas_pct": 0.0,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
       "clean_pct": 100.0
     },
     {
@@ -1222,8 +1278,12 @@
       "g": 0.0,
       "band": "Optimal",
       "wind_pct": 66.0,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 34.0,
       "gas_pct": 0.0,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
       "clean_pct": 100.0
     },
     {
@@ -1231,8 +1291,12 @@
       "g": 3.0,
       "band": "Optimal",
       "wind_pct": 66.2,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 33.2,
       "gas_pct": 0.6,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
       "clean_pct": 99.4
     },
     {
@@ -1240,8 +1304,12 @@
       "g": 7.0,
       "band": "Optimal",
       "wind_pct": 84.1,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 14.1,
       "gas_pct": 1.9,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
       "clean_pct": 98.2
     },
     {
@@ -1249,8 +1317,12 @@
       "g": 12.0,
       "band": "Optimal",
       "wind_pct": 74.0,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 22.3,
       "gas_pct": 2.8,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.8,
+      "hydro_pct": 0.0,
       "clean_pct": 97.1
     },
     {
@@ -1258,8 +1330,12 @@
       "g": 36.0,
       "band": "Optimal",
       "wind_pct": 74.9,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 9.3,
       "gas_pct": 6.2,
+      "imports_pct": 0.0,
+      "biomass_pct": 9.6,
+      "hydro_pct": 0.0,
       "clean_pct": 93.8
     },
     {
@@ -1267,8 +1343,12 @@
       "g": 66.0,
       "band": "Optimal",
       "wind_pct": 71.8,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 6.6,
       "gas_pct": 14.6,
+      "imports_pct": 0.0,
+      "biomass_pct": 7.0,
+      "hydro_pct": 0.0,
       "clean_pct": 85.4
     },
     {
@@ -1276,8 +1356,12 @@
       "g": 91.0,
       "band": "Moderate",
       "wind_pct": 55.3,
-      "imports_pct": 19.2,
+      "solar_pct": 0.0,
+      "nuclear_pct": 21.7,
       "gas_pct": 3.3,
+      "imports_pct": 19.2,
+      "biomass_pct": 0.5,
+      "hydro_pct": 0.0,
       "clean_pct": 77.5
     },
     {
@@ -1285,8 +1369,12 @@
       "g": 91.0,
       "band": "Moderate",
       "wind_pct": 33.7,
-      "imports_pct": 43.7,
+      "solar_pct": 0.0,
+      "nuclear_pct": 5.2,
       "gas_pct": 15.4,
+      "imports_pct": 43.7,
+      "biomass_pct": 2.0,
+      "hydro_pct": 0.1,
       "clean_pct": 41.0
     },
     {
@@ -1294,8 +1382,12 @@
       "g": 95.0,
       "band": "Moderate",
       "wind_pct": 31.9,
-      "imports_pct": 51.8,
+      "solar_pct": 0.0,
+      "nuclear_pct": 9.1,
       "gas_pct": 6.8,
+      "imports_pct": 51.8,
+      "biomass_pct": 0.2,
+      "hydro_pct": 0.2,
       "clean_pct": 41.4
     },
     {
@@ -1303,8 +1395,12 @@
       "g": 97.0,
       "band": "Moderate",
       "wind_pct": 13.8,
-      "imports_pct": 76.7,
+      "solar_pct": 0.0,
+      "nuclear_pct": 0.0,
       "gas_pct": 9.2,
+      "imports_pct": 76.7,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.3,
       "clean_pct": 14.1
     },
     {
@@ -1312,8 +1408,12 @@
       "g": 138.0,
       "band": "Moderate",
       "wind_pct": 44.0,
-      "imports_pct": 21.5,
+      "solar_pct": 0.0,
+      "nuclear_pct": 2.4,
       "gas_pct": 31.2,
+      "imports_pct": 21.5,
+      "biomass_pct": 1.0,
+      "hydro_pct": 0.0,
       "clean_pct": 47.4
     },
     {
@@ -1321,8 +1421,12 @@
       "g": 192.0,
       "band": "High",
       "wind_pct": 42.3,
-      "imports_pct": 0.0,
+      "solar_pct": 0.0,
+      "nuclear_pct": 8.8,
       "gas_pct": 48.7,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.2,
+      "hydro_pct": 0.0,
       "clean_pct": 51.3
     }
   ],
@@ -1332,7 +1436,7 @@
     "embedded_wind_included": true,
     "embedded_wind_gw": 2.35,
     "embedded_wind_capacity_gw": 5.91,
-    "freshness_minutes": 31,
+    "freshness_minutes": 35,
     "neso_crosscheck": {
       "our_wind_pct": 53.3,
       "neso_wind_pct": 58.6,
