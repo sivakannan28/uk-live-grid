@@ -44,6 +44,7 @@ DATASOURCES_SPEC = [
             ("london_carbon_intensity_g_kwh", "real", "measure", "quantitative", "London Carbon Intensity (g/kWh)"),
             ("total_generation_gw", "real", "measure", "quantitative", "Total Generation (GW)"),
             ("wind_gw", "real", "measure", "quantitative", "Wind (GW)"),
+            ("embedded_wind_gw", "real", "measure", "quantitative", "Embedded Wind (GW)"),
             ("solar_gw", "real", "measure", "quantitative", "Solar (GW)"),
             ("nuclear_gw", "real", "measure", "quantitative", "Nuclear (GW)"),
             ("gas_gw", "real", "measure", "quantitative", "Natural Gas (GW)"),

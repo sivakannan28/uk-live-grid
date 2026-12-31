@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
 """
-UK Live Grid, Fuel Mix & Wasted Energy Pipeline for Tableau Public.
+UK Live Grid, Fuel Mix & Wasted Energy Pipeline (GitHub Actions + GitHub Pages, $0.00).
 
-Pulls free, zero-auth live feeds every hour from:
-  1. NESO Carbon Intensity API (GB National + 14 GB Regions + 24h history)
-  2. Elexon Insights Solution (BMRS) API v1:
-       - Generation Outturn Summary (live 24h fuel mix + interconnectors)
+Pulls official free, zero-auth UK feeds every hour from:
+  1. NESO Carbon Intensity API:
+       - GB National live actual/forecast + 24h history + 24h ahead forecast
+       - All 14 GB DNO Regions (including London)
+       - Live GB /generation fuel % mix (for automated accuracy cross-check)
+  2. NESO Open Data Portal (CKAN):
+       - Official Embedded Wind MW (distribution-connected wind omitted by Elexon FUELINST)
+  3. Elexon Insights Solution (BMRS) API v1:
+       - Generation Outturn Summary (24h transmission fuel mix + every subsea interconnector)
        - BM Units Reference (287+ Wind farms + capacity)
-       - Acceptance Volumes / BOAV (exact curtailed MWh per BMU per 30-min SP)
+       - Official BOAV Acceptance Volumes (exact curtailed MWh per BMU per 30-min SP)
        - Indicative Bid Cashflows (exact £ curtailment cost per BMU)
-       - System Frequency (Hz) & System Prices (£/MWh)
-  3. Sheffield Solar PV Live API (embedded UK Solar MW)
+       - Live Grid Frequency (Hz) & System Prices (£/MWh)
+  4. Sheffield Solar PV Live API:
+       - Official Embedded GB Solar MW (24h)
 
-Writes 6 Tableau-ready CSVs under data/. Pure Python stdlib (zero pip installs).
+Writes:
+  - 6 clean CSVs under data/ (pruned automatically only if approaching GitHub size limits)
+  - 1 compact data/dashboard.json (~18 KB) powering the mobile-first GitHub Pages dashboard
 """
 
 from __future__ import annotations
@@ -22,7 +30,6 @@ import json
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
@@ -32,14 +39,16 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
-USER_AGENT = "uk-grid-tableau-pipeline/1.0"
+USER_AGENT = "uk-live-grid-pipeline/2.0"
 OFGEM_UK_HOME_KWH_PER_DAY = 7.4  # ~2,700 kWh/yr Ofgem typical medium UK household
+NESO_EMBEDDED_WIND_RESOURCE = "db6c038f-98af-4570-ab60-24d71ebd0ae5"
 
 # Clean human-readable mapping for Elexon fuelType codes
 FUEL_META: dict[str, tuple[str, str, bool]] = {
     # code: (display_name, category, is_clean)
-    "WIND": ("Wind", "Renewable", True),
-    "SOLAR": ("Solar (Embedded)", "Renewable", True),
+    "WIND": ("Wind (Transmission)", "Renewable", True),
+    "EMBEDDED_WIND": ("Wind (Embedded)", "Renewable", True),
+    "SOLAR": ("Solar", "Renewable", True),
     "NPSHYD": ("Hydro", "Renewable", True),
     "NUCLEAR": ("Nuclear", "Low Carbon", True),
     "BIOMASS": ("Biomass", "Low Carbon", True),
@@ -62,22 +71,36 @@ FUEL_META: dict[str, tuple[str, str, bool]] = {
     "INTGRNL": ("Ireland (Greenlink)", "Interconnector", False),
 }
 
-# Approximate GB DNO region centroids for native Tableau map visualization
+# Friendly wind farm names for common UK corporate SPVs (transparent BMU fallback otherwise)
+FRIENDLY_FARM_NAMES: dict[str, str] = {
+    "Moray Offshore Windfarm East L": "Moray East Offshore",
+    "Moray Offshore Windfarm (West)": "Moray West Offshore",
+    "Seagreen Wind Energy Limited": "Seagreen Offshore",
+    "Sonningmay Wind Limited": "Hornsea 2 (Sonningmay)",
+    "Soundmark Wind Limited": "Hornsea 2 (Soundmark)",
+    "Breesea Limited": "Hornsea 2 (Breesea)",
+    "North Kyle Wind farm Ltd": "North Kyle Wind Farm",
+    "Benbrack Wind Farm Limited": "Benbrack Wind Farm",
+    "CUMBERHEAD WEST WIND FARM LTD": "Cumberhead West",
+    "HAGSHAW HILL REPOWERING LTD": "Hagshaw Hill",
+    "Kennoxhead Wind Farm Limited": "Kennoxhead Wind Farm",
+}
+
 REGION_COORDS: dict[int, tuple[float, float]] = {
-    1: (57.48, -4.22),   # North Scotland
-    2: (55.86, -3.50),   # South Scotland
-    3: (53.65, -2.65),   # North West England
-    4: (54.97, -1.61),   # North East England
-    5: (53.80, -1.55),   # Yorkshire
-    6: (53.15, -3.50),   # North Wales & Merseyside
-    7: (51.75, -3.55),   # South Wales
-    8: (52.48, -1.90),   # West Midlands
-    9: (52.85, -1.00),   # East Midlands
-    10: (52.20, 0.50),   # East England
-    11: (50.85, -3.55),  # South West England
-    12: (51.15, -1.45),  # South England
-    13: (51.51, -0.13),  # London
-    14: (51.15, 0.55),   # South East England
+    1: (57.48, -4.22),
+    2: (55.86, -3.50),
+    3: (53.65, -2.65),
+    4: (54.97, -1.61),
+    5: (53.80, -1.55),
+    6: (53.15, -3.50),
+    7: (51.75, -3.55),
+    8: (52.48, -1.90),
+    9: (52.85, -1.00),
+    10: (52.20, 0.50),
+    11: (50.85, -3.55),
+    12: (51.15, -1.45),
+    13: (51.51, -0.13),
+    14: (51.15, 0.55),
 }
 
 CLEAN_BMU_FUELS = {"WIND", "NPSHYD", "NUCLEAR", "BIOMASS"}
@@ -102,7 +125,6 @@ def fetch_json(url: str, timeout: int = 25, retries: int = 3) -> Any:
 
 
 def parse_iso_utc(raw: str) -> datetime:
-    """Parse ISO-8601 UTC string (with Z or +00:00) into aware UTC datetime."""
     cleaned = raw.strip().replace("Z", "+00:00")
     dt = datetime.fromisoformat(cleaned)
     if dt.tzinfo is None:
@@ -111,18 +133,93 @@ def parse_iso_utc(raw: str) -> datetime:
 
 
 def fmt_tableau_dt(dt: datetime) -> str:
-    """Format UTC datetime in Tableau-native YYYY-MM-DD HH:MM:SS format."""
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def floor_half_hour(dt: datetime) -> datetime:
-    """Floor datetime to exact 30-minute boundary."""
     minute = 0 if dt.minute < 30 else 30
     return dt.replace(minute=minute, second=0, microsecond=0)
 
 
+def intensity_band(g_kwh: float | None) -> str:
+    """Clean 3-tier UK Grid carbon intensity bands (Optimal <= 75, Moderate <= 140, High > 140 g/kWh)."""
+    if g_kwh is None:
+        return "Unknown"
+    if g_kwh <= 75:
+        return "Optimal"
+    if g_kwh <= 140:
+        return "Moderate"
+    return "High"
+
+
+def fetch_neso_embedded_wind() -> tuple[float, float]:
+    """
+    Fetch current-hour official NESO Embedded Wind MW (and capacity MW).
+    Returns (embedded_wind_mw, embedded_wind_capacity_mw).
+    """
+    url = f"https://api.neso.energy/api/3/action/datastore_search?resource_id={NESO_EMBEDDED_WIND_RESOURCE}&limit=4"
+    try:
+        payload = fetch_json(url, timeout=20)
+        recs = payload.get("result", {}).get("records", [])
+        if not recs:
+            return 0.0, 0.0
+        # Average the first 2 half-hour slots (current hour)
+        vals = [float(r.get("EMBEDDED_WIND_FORECAST") or 0.0) for r in recs[:2]]
+        cap = float(recs[0].get("EMBEDDED_WIND_CAPACITY") or 0.0)
+        return max(0.0, sum(vals) / len(vals)), cap
+    except Exception as exc:
+        print(f"[warn] NESO Embedded Wind fetch failed: {exc}", file=sys.stderr)
+        return 0.0, 0.0
+
+
+def fetch_neso_generation_reference() -> dict[str, float]:
+    """Fetch official NESO /generation % mix for live accuracy cross-checking."""
+    try:
+        payload = fetch_json("https://api.carbonintensity.org.uk/generation", timeout=20)
+        mix = payload.get("data", {}).get("generationmix", [])
+        return {str(m["fuel"]).lower(): float(m.get("perc") or 0.0) for m in mix}
+    except Exception as exc:
+        print(f"[warn] NESO /generation cross-check failed: {exc}", file=sys.stderr)
+        return {}
+
+
+def fetch_neso_forecast_24h(now_utc: datetime) -> dict[str, Any]:
+    """Fetch NESO next-24h GB intensity forecast to highlight Best Clean Window & Peak to Avoid."""
+    start_iso = floor_half_hour(now_utc).strftime("%Y-%m-%dT%H:%MZ")
+    try:
+        payload = fetch_json(f"https://api.carbonintensity.org.uk/intensity/{start_iso}/fw24h", timeout=20)
+        slots = []
+        for r in payload.get("data", []):
+            val = r.get("intensity", {}).get("forecast")
+            if val is None:
+                continue
+            dt_from = parse_iso_utc(r["from"])
+            dt_to = parse_iso_utc(r["to"])
+            slots.append(
+                {
+                    "from_utc": fmt_tableau_dt(dt_from),
+                    "label": f"{dt_from.strftime('%H:%M')}–{dt_to.strftime('%H:%M')} UTC",
+                    "short_time": dt_from.strftime("%H:%M"),
+                    "intensity_g_kwh": round(float(val), 1),
+                }
+            )
+        if not slots:
+            return {}
+        best = min(slots, key=lambda s: s["intensity_g_kwh"])
+        peak = max(slots, key=lambda s: s["intensity_g_kwh"])
+        return {
+            "best_window": best,
+            "peak_window": peak,
+            "min_g_kwh": best["intensity_g_kwh"],
+            "max_g_kwh": peak["intensity_g_kwh"],
+            "slots": slots,
+        }
+    except Exception as exc:
+        print(f"[warn] NESO 24h forecast fetch failed: {exc}", file=sys.stderr)
+        return {}
+
+
 def fetch_bmu_lookup() -> dict[str, dict[str, Any]]:
-    """Fetch Elexon BM Units reference table keyed by elexonBmUnit."""
     rows = fetch_json("https://data.elexon.co.uk/bmrs/api/v1/reference/bmunits/all", timeout=30)
     lookup: dict[str, dict[str, Any]] = {}
     for row in rows:
@@ -134,12 +231,13 @@ def fetch_bmu_lookup() -> dict[str, dict[str, Any]]:
             cap = float(row.get("generationCapacity") or 0.0)
         except (TypeError, ValueError):
             cap = 0.0
-        name = (row.get("leadPartyName") or row.get("bmUnitName") or bmu_id).strip()
+        raw_name = (row.get("leadPartyName") or row.get("bmUnitName") or bmu_id).strip()
+        friendly = FRIENDLY_FARM_NAMES.get(raw_name, raw_name)
         lookup[bmu_id] = {
             "bm_unit": bmu_id,
             "ng_bm_unit": (row.get("nationalGridBmUnit") or "").strip(),
             "fuel_type": fuel,
-            "farm_name": name,
+            "farm_name": friendly,
             "capacity_mw": round(cap, 2),
         }
     return lookup
@@ -147,17 +245,7 @@ def fetch_bmu_lookup() -> dict[str, dict[str, Any]]:
 
 def fetch_elexon_curtailment(
     dates: list[str], bmu_lookup: dict[str, dict[str, Any]]
-) -> tuple[dict[datetime, dict[str, float]], list[dict[str, Any]], datetime | None]:
-    """
-    Fetch exact BOAV bid acceptance volumes + indicative cashflows across given settlement dates.
-
-    Returns:
-      - period_totals: dict keyed by period startTime UTC -> {wasted_wind_mwh, wasted_wind_gbp,
-                       wasted_other_clean_mwh, wasted_other_clean_gbp, wind_farms_curtailed}
-      - farm_rows: list of per-(period, wind_bmu) rows with curtailed_mwh and constraint_cost_gbp
-      - latest_period_dt: latest settlement period UTC startTime present in BOAV
-    """
-    # Aggregate BOAV acceptance volumes by (startTime_utc, bmUnit)
+) -> tuple[dict[datetime, dict[str, Any]], list[dict[str, Any]], datetime | None]:
     vol_by_key: dict[tuple[datetime, str, str, int], float] = defaultdict(float)
     cf_by_key: dict[tuple[datetime, str], float] = defaultdict(float)
     latest_period_dt: datetime | None = None
@@ -210,7 +298,6 @@ def fetch_elexon_curtailment(
             if not info or info["fuel_type"] not in CLEAN_BMU_FUELS:
                 continue
             st_dt = floor_half_hour(parse_iso_utc(st_raw))
-            # Negative Elexon cashflow = paid out by NESO/consumers to turn down generation
             cf_by_key[(st_dt, bmu)] += -float(r.get("totalCashflow") or 0.0)
 
     period_totals: dict[datetime, dict[str, Any]] = {}
@@ -234,7 +321,7 @@ def fetch_elexon_curtailment(
             slot["wasted_wind_mwh"] += mwh
             slot["wasted_wind_gbp"] += cost_gbp
             slot["wasted_wind_paid_gbp"] += max(0.0, cost_gbp)
-            slot["wind_farms_set"].add(bmu)
+            slot["wind_farms_set"].add(info["farm_name"])
             avg_price = (cost_gbp / mwh) if mwh > 0 else 0.0
             farm_rows.append(
                 {
@@ -255,7 +342,6 @@ def fetch_elexon_curtailment(
             slot["wasted_other_clean_mwh"] += mwh
             slot["wasted_other_clean_gbp"] += cost_gbp
 
-    # Convert sets to counts
     for slot in period_totals.values():
         slot["wind_farms_curtailed"] = len(slot.pop("wind_farms_set"))
 
@@ -263,7 +349,6 @@ def fetch_elexon_curtailment(
 
 
 def fetch_sheffield_solar(start_dt: datetime, end_dt: datetime) -> dict[datetime, float]:
-    """Fetch Sheffield Solar PV Live embedded GB solar generation (MW) by 30-min timestamp."""
     s_iso = start_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     e_iso = end_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
     url = f"https://api.solar.sheffield.ac.uk/pvlive/api/v4/gsp/0?start={s_iso}&end={e_iso}"
@@ -273,8 +358,7 @@ def fetch_sheffield_solar(start_dt: datetime, end_dt: datetime) -> dict[datetime
         for row in payload.get("data", []):
             if len(row) >= 3 and row[1] is not None:
                 dt = floor_half_hour(parse_iso_utc(str(row[1])))
-                mw = float(row[2] or 0.0)
-                solar_map[dt] = max(0.0, mw)
+                solar_map[dt] = max(0.0, float(row[2] or 0.0))
         return solar_map
     except Exception as exc:
         print(f"[warn] Sheffield Solar fetch failed: {exc}", file=sys.stderr)
@@ -282,7 +366,6 @@ def fetch_sheffield_solar(start_dt: datetime, end_dt: datetime) -> dict[datetime
 
 
 def fetch_neso_intensity_history(start_dt: datetime, end_dt: datetime) -> dict[datetime, dict[str, Any]]:
-    """Fetch NESO National GB carbon intensity history by 30-min timestamp."""
     s_iso = start_dt.strftime("%Y-%m-%dT%H:%MZ")
     e_iso = end_dt.strftime("%Y-%m-%dT%H:%MZ")
     payload = fetch_json(f"https://api.carbonintensity.org.uk/intensity/{s_iso}/{e_iso}", timeout=20)
@@ -290,11 +373,11 @@ def fetch_neso_intensity_history(start_dt: datetime, end_dt: datetime) -> dict[d
     for row in payload.get("data", []):
         dt = floor_half_hour(parse_iso_utc(row["from"]))
         inten = row.get("intensity", {})
-        val = inten.get("actual")
-        if val is None:
-            val = inten.get("forecast")
+        actual = inten.get("actual")
+        val = actual if actual is not None else inten.get("forecast")
         out[dt] = {
             "intensity_g_kwh": float(val) if val is not None else None,
+            "is_actual": actual is not None,
             "forecast_g_kwh": float(inten["forecast"]) if inten.get("forecast") is not None else None,
             "index": str(inten.get("index") or "unknown"),
         }
@@ -302,7 +385,6 @@ def fetch_neso_intensity_history(start_dt: datetime, end_dt: datetime) -> dict[d
 
 
 def fetch_neso_regions() -> tuple[list[dict[str, Any]], float | None]:
-    """Fetch all 14 GB DNO regions from NESO /regional + return London intensity."""
     payload = fetch_json("https://api.carbonintensity.org.uk/regional", timeout=20)
     block = payload.get("data", [{}])[0]
     ts_utc = fmt_tableau_dt(parse_iso_utc(block["from"])) if block.get("from") else fmt_tableau_dt(datetime.now(timezone.utc))
@@ -312,7 +394,6 @@ def fetch_neso_regions() -> tuple[list[dict[str, Any]], float | None]:
     for reg in block.get("regions", []):
         rid = int(reg.get("regionid", 0))
         if rid not in REGION_COORDS:
-            # Skip GB/England/Scotland/Wales aggregate pseudo-regions (15,16,17,18) for clean DNO map
             continue
         lat, lon = REGION_COORDS[rid]
         inten = reg.get("intensity", {})
@@ -346,7 +427,6 @@ def fetch_neso_regions() -> tuple[list[dict[str, Any]], float | None]:
 
 
 def fetch_system_prices(dates: list[str]) -> dict[datetime, dict[str, float]]:
-    """Fetch Elexon System Sell/Buy prices (£/MWh) and NIV (MWh) across settlement dates."""
     prices: dict[datetime, dict[str, float]] = {}
     for d_str in dates:
         try:
@@ -368,7 +448,6 @@ def fetch_system_prices(dates: list[str]) -> dict[datetime, dict[str, float]]:
 
 
 def fetch_latest_frequency(now_utc: datetime) -> float | None:
-    """Fetch latest Elexon UK Grid Frequency (Hz)."""
     from_iso = (now_utc - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     to_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
@@ -385,7 +464,6 @@ def fetch_latest_frequency(now_utc: datetime) -> float | None:
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> None:
-    """Write UTF-8 CSV cleanly."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
@@ -394,7 +472,7 @@ def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> 
 
 
 def append_rolling_history(kpi_row: dict[str, Any]) -> int:
-    """Append current hourly KPI snapshot to data/hourly_history.csv (deduped by hour; size-pruned by prune_data.py)."""
+    """Append current hourly KPI snapshot to data/hourly_history.csv (deduped by hour; pruned by prune_data.py)."""
     history_path = DATA_DIR / "hourly_history.csv"
     fieldnames = list(kpi_row.keys())
     existing: dict[str, dict[str, Any]] = {}
@@ -413,14 +491,129 @@ def append_rolling_history(kpi_row: dict[str, Any]) -> int:
     return len(ordered)
 
 
+def build_grouped_fuel_mix(avg_fuels_mw: dict[str, float], embedded_wind_mw: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """
+    Build clean 8-row grouped fuel mix (including NESO embedded wind + Sheffield embedded solar)
+    plus separate detailed interconnector breakdown for tooltips/expanders.
+    """
+    trans_wind = max(0.0, avg_fuels_mw.get("WIND", 0.0))
+    total_wind = trans_wind + max(0.0, embedded_wind_mw)
+    solar = max(0.0, avg_fuels_mw.get("SOLAR", 0.0))
+    nuclear = max(0.0, avg_fuels_mw.get("NUCLEAR", 0.0))
+    gas = max(0.0, avg_fuels_mw.get("CCGT", 0.0) + avg_fuels_mw.get("OCGT", 0.0))
+    hydro = max(0.0, avg_fuels_mw.get("NPSHYD", 0.0))
+    biomass = max(0.0, avg_fuels_mw.get("BIOMASS", 0.0))
+    other = max(0.0, avg_fuels_mw.get("OTHER", 0.0) + avg_fuels_mw.get("PS", 0.0) + avg_fuels_mw.get("OIL", 0.0) + avg_fuels_mw.get("COAL", 0.0))
+
+    interconnectors: list[dict[str, Any]] = []
+    imports_pos_mw = 0.0
+    imports_net_mw = 0.0
+    for code, mw in sorted(avg_fuels_mw.items(), key=lambda kv: kv[1], reverse=True):
+        if code.startswith("INT") and abs(mw) >= 1.0:
+            name, _cat, is_clean = FUEL_META.get(code, (code, "Interconnector", False))
+            imports_net_mw += mw
+            if mw > 0:
+                imports_pos_mw += mw
+            interconnectors.append(
+                {
+                    "code": code,
+                    "name": name,
+                    "gw": round(mw / 1000.0, 2),
+                    "direction": "Import" if mw >= 0 else "Export",
+                    "clean_grid": is_clean,
+                }
+            )
+
+    grouped_raw = [
+        (
+            "WIND",
+            "Wind",
+            "Renewable",
+            True,
+            total_wind,
+            f"{trans_wind / 1000:.2f} GW transmission + {embedded_wind_mw / 1000:.2f} GW embedded",
+        ),
+        ("NUCLEAR", "Nuclear", "Low Carbon", True, nuclear, "Baseload zero-carbon"),
+        ("IMPORTS", "Imports", "Interconnector", False, imports_pos_mw, f"{len(interconnectors)} subsea interconnectors"),
+        ("GAS", "Natural Gas", "Fossil", False, gas, "CCGT + OCGT"),
+        ("HYDRO", "Hydro", "Renewable", True, hydro, "Non-pumped hydro"),
+        ("BIOMASS", "Biomass", "Low Carbon", True, biomass, "Thermal biomass"),
+        ("SOLAR", "Solar", "Renewable", True, solar, "Sheffield PV Live (embedded)"),
+        ("OTHER", "Other & Storage", "Other", False, other, "Pumped storage & batteries"),
+    ]
+
+    pos_sum = sum(item[4] for item in grouped_raw)
+    grouped = []
+    for code, name, cat, is_clean, mw, note in grouped_raw:
+        share = (mw / pos_sum * 100.0) if pos_sum > 0 else 0.0
+        grouped.append(
+            {
+                "code": code,
+                "name": name,
+                "category": cat,
+                "is_clean": is_clean,
+                "mw": round(mw, 1),
+                "gw": round(mw / 1000.0, 2),
+                "share_pct": round(share, 1),
+                "note": note,
+            }
+        )
+    grouped.sort(key=lambda x: x["gw"], reverse=True)
+    return grouped, interconnectors
+
+
+def aggregate_farms(farm_rows: list[dict[str, Any]], latest_only: bool = False) -> list[dict[str, Any]]:
+    """Aggregate curtailed wind MWh & £ by friendly wind farm name."""
+    by_farm: dict[str, dict[str, Any]] = {}
+    for r in farm_rows:
+        if latest_only and r.get("is_latest_hour") != "TRUE":
+            continue
+        name = r["wind_farm_name"]
+        slot = by_farm.setdefault(
+            name,
+            {
+                "wind_farm_name": name,
+                "curtailed_mwh": 0.0,
+                "net_cost_gbp": 0.0,
+                "paid_gbp": 0.0,
+                "units": set(),
+                "capacity_mw": 0.0,
+            },
+        )
+        slot["curtailed_mwh"] += float(r["curtailed_mwh"])
+        cost = float(r["constraint_cost_gbp"])
+        slot["net_cost_gbp"] += cost
+        slot["paid_gbp"] += max(0.0, cost)
+        if r["bm_unit"] not in slot["units"]:
+            slot["units"].add(r["bm_unit"])
+            slot["capacity_mw"] += float(r["capacity_mw"])
+
+    out = []
+    for slot in by_farm.values():
+        mwh = slot["curtailed_mwh"]
+        if mwh < 0.1:
+            continue
+        out.append(
+            {
+                "name": slot["wind_farm_name"],
+                "curtailed_mwh": round(mwh, 1),
+                "paid_gbp": round(slot["paid_gbp"], 0),
+                "net_cost_gbp": round(slot["net_cost_gbp"], 0),
+                "units_count": len(slot["units"]),
+                "capacity_mw": round(slot["capacity_mw"], 0),
+            }
+        )
+    out.sort(key=lambda x: x["curtailed_mwh"], reverse=True)
+    return out
+
+
 def run_pipeline() -> dict[str, Any]:
-    """Execute full hourly UK grid, fuel mix, and wasted energy refresh."""
     now_utc = datetime.now(timezone.utc)
     today_str = now_utc.strftime("%Y-%m-%d")
     yesterday_str = (now_utc - timedelta(days=1)).strftime("%Y-%m-%d")
     dates = [yesterday_str, today_str]
 
-    print(f"[info] Starting UK Grid Tableau refresh at {now_utc.isoformat()}")
+    print(f"[info] Starting UK Live Grid refresh at {now_utc.isoformat()}")
 
     # 1. Elexon Generation Outturn Summary (last ~24h by 30-min period)
     gen_summary = fetch_json("https://data.elexon.co.uk/bmrs/api/v1/generation/outturn/summary", timeout=25)
@@ -432,7 +625,6 @@ def run_pipeline() -> dict[str, Any]:
             "settlement_period": int(entry.get("settlementPeriod") or 0),
             "fuels": fuels,
         }
-
     if not gen_by_dt:
         raise RuntimeError("No generation outturn data returned by Elexon API")
 
@@ -440,22 +632,25 @@ def run_pipeline() -> dict[str, Any]:
     latest_gen_dt = sorted_gen_dts[-1]
     window_start_dt = latest_gen_dt - timedelta(hours=24)
 
-    # 2. Sheffield Solar PV Live (24h embedded solar MW)
+    # 2. Sheffield Solar (24h embedded solar MW) + NESO Embedded Wind (current hour MW)
     solar_by_dt = fetch_sheffield_solar(window_start_dt - timedelta(hours=1), now_utc + timedelta(minutes=30))
+    embedded_wind_mw, embedded_wind_cap_mw = fetch_neso_embedded_wind()
 
-    # 3. NESO National 24h Intensity + All 14 GB Regions
+    # 3. NESO National 24h History + Next-24h Forecast + 14 Regions + Live /generation Cross-Check
     intensity_by_dt = fetch_neso_intensity_history(window_start_dt - timedelta(hours=1), now_utc + timedelta(minutes=30))
+    forecast_24h = fetch_neso_forecast_24h(now_utc)
     regional_rows, london_intensity = fetch_neso_regions()
+    neso_ref_mix = fetch_neso_generation_reference()
 
-    # 4. Elexon BM Units + Exact Wind Curtailment (BOAV + Cashflows)
+    # 4. Elexon BM Units + Official BOAV Wind Curtailment + Cashflows
     bmu_lookup = fetch_bmu_lookup()
     curtail_by_dt, farm_rows, latest_boav_dt = fetch_elexon_curtailment(dates, bmu_lookup)
 
-    # 5. Elexon System Prices + Live Frequency
+    # 5. System Prices + Live Frequency
     sys_prices = fetch_system_prices(dates)
     grid_freq_hz = fetch_latest_frequency(now_utc) or 50.0
 
-    # Determine latest settled 1-hour curtailment window (2 consecutive 30-min settlement periods)
+    # Latest settled 1-hour curtailment window (2 consecutive 30-min periods)
     if latest_boav_dt is not None:
         latest_hour_curtail_dts = {latest_boav_dt, latest_boav_dt - timedelta(minutes=30)}
         curtail_hour_label = (
@@ -466,7 +661,7 @@ def run_pipeline() -> dict[str, Any]:
         latest_hour_curtail_dts = set()
         curtail_hour_label = "N/A"
 
-    # Build 24h half-hourly combined time series (grid_timeseries_24h.csv)
+    # Build 24h half-hourly combined time series
     ts_rows: list[dict[str, Any]] = []
     rolling_24h_dts = [dt for dt in sorted_gen_dts if dt > window_start_dt]
     latest_two_gen_dts = set(rolling_24h_dts[-2:])
@@ -477,7 +672,6 @@ def run_pipeline() -> dict[str, Any]:
         solar_mw = solar_by_dt.get(dt, 0.0)
         fuels["SOLAR"] = solar_mw
 
-        # Positive generation sum (exports on interconnectors can be negative)
         pos_total_mw = sum(max(0.0, v) for v in fuels.values())
         net_total_mw = sum(fuels.values())
         wind_mw = max(0.0, fuels.get("WIND", 0.0))
@@ -488,7 +682,6 @@ def run_pipeline() -> dict[str, Any]:
         imports_mw = sum(v for k, v in fuels.items() if k.startswith("INT"))
         other_mw = max(0.0, fuels.get("OTHER", 0.0) + fuels.get("PS", 0.0) + fuels.get("OIL", 0.0) + fuels.get("COAL", 0.0))
 
-        # Clean generation share (Wind + Solar + Nuclear + Hydro + Biomass + Nordic Clean Interconnectors)
         clean_mw = (
             wind_mw
             + solar_mw
@@ -554,7 +747,7 @@ def run_pipeline() -> dict[str, Any]:
             }
         )
 
-    # Build Current Hour Fuel Mix (fuel_mix_current.csv) — average across latest 2 half-hours (1 full hour)
+    # Current-Hour Fuel Mix (latest 2 half-hours averaged + NESO Embedded Wind + Sheffield Solar)
     latest_fuels_accum: dict[str, list[float]] = defaultdict(list)
     for dt in sorted(latest_two_gen_dts):
         f = dict(gen_by_dt[dt]["fuels"])
@@ -562,33 +755,30 @@ def run_pipeline() -> dict[str, Any]:
         for code, mw in f.items():
             latest_fuels_accum[code].append(mw)
 
-    fuel_mix_rows: list[dict[str, Any]] = []
     avg_fuels_mw = {code: (sum(vals) / len(vals)) for code, vals in latest_fuels_accum.items()}
-    pos_sum_mw = sum(max(0.0, v) for v in avg_fuels_mw.values())
+    grouped_fuel_mix, interconnectors = build_grouped_fuel_mix(avg_fuels_mw, embedded_wind_mw)
+
+    # Also build fuel_mix_current.csv (clean grouped + embedded wind included!)
     latest_hour_end = latest_gen_dt + timedelta(minutes=30)
     latest_hour_start = min(latest_two_gen_dts)
     current_hour_window = f"{latest_hour_start.strftime('%H:%M')}–{latest_hour_end.strftime('%H:%M')} UTC"
 
-    for code, mw in sorted(avg_fuels_mw.items(), key=lambda kv: kv[1], reverse=True):
-        if abs(mw) < 1.0 and code not in ("SOLAR", "WIND", "NUCLEAR", "CCGT"):
-            continue
-        display_name, category, is_clean = FUEL_META.get(code, (code, "Other", False))
-        share = (max(0.0, mw) / pos_sum_mw * 100.0) if pos_sum_mw > 0 else 0.0
-        fuel_mix_rows.append(
-            {
-                "updated_utc": fmt_tableau_dt(latest_gen_dt),
-                "hour_window_utc": current_hour_window,
-                "fuel_code": code,
-                "fuel_name": display_name,
-                "category": category,
-                "is_clean": "Clean" if is_clean else "Fossil / Mixed",
-                "generation_mw": round(mw, 1),
-                "generation_gw": round(mw / 1000.0, 3),
-                "share_pct": round(share, 2),
-            }
-        )
+    fuel_mix_csv_rows = [
+        {
+            "updated_utc": fmt_tableau_dt(latest_gen_dt),
+            "hour_window_utc": current_hour_window,
+            "fuel_code": item["code"],
+            "fuel_name": item["name"],
+            "category": item["category"],
+            "is_clean": "Clean" if item["is_clean"] else "Fossil / Mixed",
+            "generation_mw": item["mw"],
+            "generation_gw": item["gw"],
+            "share_pct": item["share_pct"],
+        }
+        for item in grouped_fuel_mix
+    ]
 
-    # Filter farm_rows to rolling 24h and tag latest settled hour
+    # Filter farm_rows to rolling 24h
     farm_rows_24h: list[dict[str, Any]] = []
     latest_hour_farms_set: set[str] = set()
     for row in farm_rows:
@@ -597,38 +787,39 @@ def run_pipeline() -> dict[str, Any]:
             continue
         is_latest = st_dt in latest_hour_curtail_dts
         if is_latest:
-            latest_hour_farms_set.add(row["bm_unit"])
+            latest_hour_farms_set.add(row["wind_farm_name"])
         row["is_latest_hour"] = "TRUE" if is_latest else "FALSE"
         farm_rows_24h.append(row)
 
-    # Compute executive Current Hour KPIs (current_hour_kpis.csv)
-    latest_ts = ts_rows[-1]
-    wasted_curr_hr_mwh = sum(
-        float(curtail_by_dt.get(dt, {}).get("wasted_wind_mwh", 0.0)) for dt in latest_hour_curtail_dts
-    )
-    wasted_curr_hr_other_mwh = sum(
-        float(curtail_by_dt.get(dt, {}).get("wasted_other_clean_mwh", 0.0)) for dt in latest_hour_curtail_dts
-    )
-    wasted_curr_hr_gbp = sum(
-        float(curtail_by_dt.get(dt, {}).get("wasted_wind_gbp", 0.0)) for dt in latest_hour_curtail_dts
-    )
-    wasted_curr_hr_paid_gbp = sum(
-        float(curtail_by_dt.get(dt, {}).get("wasted_wind_paid_gbp", 0.0)) for dt in latest_hour_curtail_dts
-    )
+    farms_24h_summary = aggregate_farms(farm_rows_24h, latest_only=False)
+    farms_latest_summary = aggregate_farms(farm_rows_24h, latest_only=True)
+
+    # Compute executive KPIs (now including NESO Embedded Wind!)
+    total_gen_with_embedded_gw = round((sum(avg_fuels_mw.values()) + embedded_wind_mw) / 1000.0, 2)
+    trans_wind_gw = round(max(0.0, avg_fuels_mw.get("WIND", 0.0)) / 1000.0, 2)
+    emb_wind_gw = round(embedded_wind_mw / 1000.0, 2)
+    total_wind_gw = round(trans_wind_gw + emb_wind_gw, 2)
+
+    # Clean share including embedded wind
+    clean_share_incl_emb = round(sum(item["share_pct"] for item in grouped_fuel_mix if item["is_clean"]), 1)
+
+    wasted_curr_hr_mwh = sum(float(curtail_by_dt.get(dt, {}).get("wasted_wind_mwh", 0.0)) for dt in latest_hour_curtail_dts)
+    wasted_curr_hr_other_mwh = sum(float(curtail_by_dt.get(dt, {}).get("wasted_other_clean_mwh", 0.0)) for dt in latest_hour_curtail_dts)
+    wasted_curr_hr_gbp = sum(float(curtail_by_dt.get(dt, {}).get("wasted_wind_gbp", 0.0)) for dt in latest_hour_curtail_dts)
+    wasted_curr_hr_paid_gbp = sum(float(curtail_by_dt.get(dt, {}).get("wasted_wind_paid_gbp", 0.0)) for dt in latest_hour_curtail_dts)
     wasted_24h_mwh = sum(float(r["wasted_wind_mwh"]) for r in ts_rows if r["wasted_wind_mwh"] != "")
     wasted_24h_gbp = sum(float(r["wasted_wind_gbp"]) for r in ts_rows if r["wasted_wind_gbp"] != "")
     wasted_24h_paid_gbp = sum(float(r["wasted_wind_paid_gbp"]) for r in ts_rows if r["wasted_wind_paid_gbp"] != "")
     homes_powered_24h = int(round((wasted_24h_mwh * 1000.0) / OFGEM_UK_HOME_KWH_PER_DAY))
     homes_powered_hr = int(round((wasted_curr_hr_mwh * 1000.0) / OFGEM_UK_HOME_KWH_PER_DAY))
 
-    # Latest non-empty system price
+    latest_ts = ts_rows[-1]
     latest_price = ""
     for r in reversed(ts_rows):
         if r["system_price_gbp_mwh"] != "":
             latest_price = r["system_price_gbp_mwh"]
             break
 
-    # Latest non-empty national carbon intensity
     latest_gb_inten = latest_ts["gb_intensity_g_kwh"]
     latest_gb_idx = latest_ts["gb_intensity_index"]
     if latest_gb_inten == "":
@@ -637,6 +828,51 @@ def run_pipeline() -> dict[str, Any]:
                 latest_gb_inten = r["gb_intensity_g_kwh"]
                 latest_gb_idx = r["gb_intensity_index"]
                 break
+
+    gb_val_num = float(latest_gb_inten) if latest_gb_inten != "" else None
+    gb_band = intensity_band(gb_val_num)
+    london_band = intensity_band(london_intensity)
+
+    # Automated Accuracy Cross-Check against NESO /generation
+    our_by_code = {item["code"]: item["share_pct"] for item in grouped_fuel_mix}
+    share_sum_pct = round(sum(item["share_pct"] for item in grouped_fuel_mix), 1)
+    freshness_min = max(0, int(round((now_utc - latest_gen_dt).total_seconds() / 60.0)))
+    wind_delta = round(our_by_code.get("WIND", 0.0) - neso_ref_mix.get("wind", 0.0), 1) if neso_ref_mix else None
+    nuclear_delta = round(our_by_code.get("NUCLEAR", 0.0) - neso_ref_mix.get("nuclear", 0.0), 1) if neso_ref_mix else None
+    gas_delta = round(our_by_code.get("GAS", 0.0) - neso_ref_mix.get("gas", 0.0), 1) if neso_ref_mix else None
+
+    checks_ok = (
+        98.5 <= share_sum_pct <= 101.5
+        and total_gen_with_embedded_gw > 5.0
+        and freshness_min <= 120
+        and (nuclear_delta is None or abs(nuclear_delta) <= 4.0)
+        and (gas_delta is None or abs(gas_delta) <= 5.0)
+    )
+    accuracy_report = {
+        "status": "Verified" if checks_ok else "Warning",
+        "fuel_share_sum_pct": share_sum_pct,
+        "embedded_wind_included": embedded_wind_mw > 0,
+        "embedded_wind_gw": emb_wind_gw,
+        "embedded_wind_capacity_gw": round(embedded_wind_cap_mw / 1000.0, 2),
+        "freshness_minutes": freshness_min,
+        "neso_crosscheck": {
+            "our_wind_pct": our_by_code.get("WIND", 0.0),
+            "neso_wind_pct": neso_ref_mix.get("wind"),
+            "wind_delta_pp": wind_delta,
+            "our_nuclear_pct": our_by_code.get("NUCLEAR", 0.0),
+            "neso_nuclear_pct": neso_ref_mix.get("nuclear"),
+            "nuclear_delta_pp": nuclear_delta,
+            "our_gas_pct": our_by_code.get("GAS", 0.0),
+            "neso_gas_pct": neso_ref_mix.get("gas"),
+            "gas_delta_pp": gas_delta,
+        },
+        "sources": [
+            {"name": "NESO Carbon Intensity", "covers": "GB & 14 Regional gCO₂/kWh + 24h Forecast"},
+            {"name": "Elexon Insights (BMRS)", "covers": "Transmission Generation, BOAV Curtailment MWh & £, Frequency, System Price"},
+            {"name": "NESO Open Data", "covers": "Embedded Wind MW (distribution-connected)"},
+            {"name": "Sheffield Solar PV Live", "covers": "Embedded UK Solar MW"},
+        ],
+    }
 
     kpi_row = {
         "updated_utc": fmt_tableau_dt(now_utc),
@@ -648,77 +884,130 @@ def run_pipeline() -> dict[str, Any]:
         "gb_carbon_intensity_g_kwh": latest_gb_inten,
         "gb_intensity_index": latest_gb_idx,
         "london_carbon_intensity_g_kwh": round(london_intensity, 1) if london_intensity is not None else "",
-        "total_generation_gw": round(sum(avg_fuels_mw.values()) / 1000.0, 3),
-        "wind_gw": round(max(0.0, avg_fuels_mw.get("WIND", 0.0)) / 1000.0, 3),
-        "solar_gw": round(max(0.0, avg_fuels_mw.get("SOLAR", 0.0)) / 1000.0, 3),
-        "nuclear_gw": round(max(0.0, avg_fuels_mw.get("NUCLEAR", 0.0)) / 1000.0, 3),
-        "gas_gw": round(max(0.0, avg_fuels_mw.get("CCGT", 0.0) + avg_fuels_mw.get("OCGT", 0.0)) / 1000.0, 3),
-        "imports_net_gw": round(sum(v for k, v in avg_fuels_mw.items() if k.startswith("INT")) / 1000.0, 3),
-        "clean_share_pct": latest_ts["clean_share_pct"],
+        "total_generation_gw": total_gen_with_embedded_gw,
+        "wind_gw": total_wind_gw,
+        "embedded_wind_gw": emb_wind_gw,
+        "solar_gw": round(max(0.0, avg_fuels_mw.get("SOLAR", 0.0)) / 1000.0, 2),
+        "nuclear_gw": round(max(0.0, avg_fuels_mw.get("NUCLEAR", 0.0)) / 1000.0, 2),
+        "gas_gw": round(max(0.0, avg_fuels_mw.get("CCGT", 0.0) + avg_fuels_mw.get("OCGT", 0.0)) / 1000.0, 2),
+        "imports_net_gw": round(sum(v for k, v in avg_fuels_mw.items() if k.startswith("INT")) / 1000.0, 2),
+        "clean_share_pct": clean_share_incl_emb,
         "grid_frequency_hz": grid_freq_hz,
         "system_price_gbp_mwh": latest_price,
-        "wasted_wind_current_hour_mwh": round(wasted_curr_hr_mwh, 2),
-        "wasted_other_clean_current_hour_mwh": round(wasted_curr_hr_other_mwh, 2),
-        "wasted_wind_current_hour_gbp": round(wasted_curr_hr_gbp, 2),
-        "wasted_wind_current_hour_paid_gbp": round(wasted_curr_hr_paid_gbp, 2),
+        "wasted_wind_current_hour_mwh": round(wasted_curr_hr_mwh, 1),
+        "wasted_other_clean_current_hour_mwh": round(wasted_curr_hr_other_mwh, 1),
+        "wasted_wind_current_hour_gbp": round(wasted_curr_hr_gbp, 0),
+        "wasted_wind_current_hour_paid_gbp": round(wasted_curr_hr_paid_gbp, 0),
         "curtailed_wind_farms_current_hour": len(latest_hour_farms_set),
         "homes_could_power_current_hour": homes_powered_hr,
-        "wasted_wind_24h_mwh": round(wasted_24h_mwh, 1),
-        "wasted_wind_24h_gbp": round(wasted_24h_gbp, 2),
-        "wasted_wind_24h_paid_gbp": round(wasted_24h_paid_gbp, 2),
+        "wasted_wind_24h_mwh": round(wasted_24h_mwh, 0),
+        "wasted_wind_24h_gbp": round(wasted_24h_gbp, 0),
+        "wasted_wind_24h_paid_gbp": round(wasted_24h_paid_gbp, 0),
         "homes_could_power_24h": homes_powered_24h,
     }
 
-    # Write all 6 CSV files
+    # Write all 6 CSVs
     write_csv(DATA_DIR / "current_hour_kpis.csv", list(kpi_row.keys()), [kpi_row])
     write_csv(
         DATA_DIR / "fuel_mix_current.csv",
-        [
-            "updated_utc",
-            "hour_window_utc",
-            "fuel_code",
-            "fuel_name",
-            "category",
-            "is_clean",
-            "generation_mw",
-            "generation_gw",
-            "share_pct",
-        ],
-        fuel_mix_rows,
+        ["updated_utc", "hour_window_utc", "fuel_code", "fuel_name", "category", "is_clean", "generation_mw", "generation_gw", "share_pct"],
+        fuel_mix_csv_rows,
     )
     write_csv(DATA_DIR / "grid_timeseries_24h.csv", list(ts_rows[0].keys()), ts_rows)
     write_csv(
         DATA_DIR / "wasted_wind_farms.csv",
-        [
-            "timestamp_utc",
-            "settlement_date",
-            "settlement_period",
-            "is_latest_hour",
-            "bm_unit",
-            "ng_bm_unit",
-            "wind_farm_name",
-            "capacity_mw",
-            "curtailed_mwh",
-            "constraint_cost_gbp",
-            "avg_bid_price_gbp_mwh",
-        ],
+        ["timestamp_utc", "settlement_date", "settlement_period", "is_latest_hour", "bm_unit", "ng_bm_unit", "wind_farm_name", "capacity_mw", "curtailed_mwh", "constraint_cost_gbp", "avg_bid_price_gbp_mwh"],
         farm_rows_24h,
     )
     write_csv(DATA_DIR / "regional_carbon_current.csv", list(regional_rows[0].keys()), regional_rows)
     history_count = append_rolling_history(kpi_row)
 
+    # Write compact dashboard.json powering the minimalist mobile-first GitHub Pages app
+    ts_24h_min = min((float(r["gb_intensity_g_kwh"]) for r in ts_rows if r["gb_intensity_g_kwh"] != ""), default=None)
+    ts_24h_max = max((float(r["gb_intensity_g_kwh"]) for r in ts_rows if r["gb_intensity_g_kwh"] != ""), default=None)
+
+    dashboard_payload = {
+        "updated_utc": kpi_row["updated_utc"],
+        "generation_window_utc": current_hour_window,
+        "curtailment_window_utc": curtail_hour_label,
+        "kpis": {
+            "gb_g_kwh": gb_val_num,
+            "gb_band": gb_band,
+            "gb_neso_index": latest_gb_idx,
+            "gb_24h_min": ts_24h_min,
+            "gb_24h_max": ts_24h_max,
+            "london_g_kwh": round(london_intensity, 1) if london_intensity is not None else None,
+            "london_band": london_band,
+            "total_gw": total_gen_with_embedded_gw,
+            "wind_gw": total_wind_gw,
+            "wind_transmission_gw": trans_wind_gw,
+            "wind_embedded_gw": emb_wind_gw,
+            "clean_share_pct": clean_share_incl_emb,
+            "frequency_hz": grid_freq_hz,
+            "system_price_gbp_mwh": latest_price if latest_price != "" else None,
+            "wasted_hour_mwh": round(wasted_curr_hr_mwh, 1),
+            "wasted_hour_paid_gbp": round(wasted_curr_hr_paid_gbp, 0),
+            "wasted_hour_farms": len(latest_hour_farms_set),
+            "wasted_hour_homes": homes_powered_hr,
+            "wasted_24h_mwh": round(wasted_24h_mwh, 0),
+            "wasted_24h_paid_gbp": round(wasted_24h_paid_gbp, 0),
+            "wasted_24h_net_gbp": round(wasted_24h_gbp, 0),
+            "wasted_24h_farms": len(farms_24h_summary),
+            "wasted_24h_homes": homes_powered_24h,
+        },
+        "forecast_24h": forecast_24h,
+        "fuel_mix": grouped_fuel_mix,
+        "interconnectors": interconnectors,
+        "timeseries_24h": [
+            {
+                "t": r["timestamp_utc"],
+                "hhmm": r["timestamp_utc"][11:16],
+                "g": r["gb_intensity_g_kwh"] if r["gb_intensity_g_kwh"] != "" else None,
+                "gw": r["total_generation_gw"],
+                "wind_gw": r["wind_gw"],
+                "solar_gw": r["solar_gw"],
+                "gas_gw": r["gas_gw"],
+                "clean_pct": r["clean_share_pct"],
+                "wasted_mwh": r["wasted_wind_mwh"] if r["wasted_wind_mwh"] != "" else None,
+                "wasted_gbp": r["wasted_wind_paid_gbp"] if r["wasted_wind_paid_gbp"] != "" else None,
+                "price": r["system_price_gbp_mwh"] if r["system_price_gbp_mwh"] != "" else None,
+            }
+            for r in ts_rows
+        ],
+        "wasted_farms": {
+            "24h": farms_24h_summary[:12],
+            "latest_hour": farms_latest_summary[:12],
+            "total_24h_count": len(farms_24h_summary),
+            "total_latest_count": len(farms_latest_summary),
+        },
+        "regions": [
+            {
+                "name": r["region_name"],
+                "g": r["intensity_g_kwh"],
+                "band": intensity_band(r["intensity_g_kwh"]),
+                "wind_pct": r["wind_pct"],
+                "imports_pct": r["imports_pct"],
+                "gas_pct": r["gas_pct"],
+                "clean_pct": r["clean_share_pct"],
+            }
+            for r in regional_rows
+        ],
+        "accuracy": accuracy_report,
+        "history_snapshots": history_count,
+    }
+
+    (DATA_DIR / "dashboard.json").write_text(
+        json.dumps(dashboard_payload, indent=2), encoding="utf-8"
+    )
+
     print(
-        f"[ok] Updated CSVs in {DATA_DIR}\n"
-        f"     GB Grid: {kpi_row['gb_carbon_intensity_g_kwh']} g/kWh ({kpi_row['gb_intensity_index']}) | "
-        f"London: {kpi_row['london_carbon_intensity_g_kwh']} g/kWh | Freq: {kpi_row['grid_frequency_hz']} Hz\n"
-        f"     Fuel Mix ({current_hour_window}): {kpi_row['total_generation_gw']} GW total "
-        f"(Wind {kpi_row['wind_gw']} GW, Nuclear {kpi_row['nuclear_gw']} GW, Gas {kpi_row['gas_gw']} GW, "
-        f"Clean {kpi_row['clean_share_pct']}%)\n"
-        f"     Wasted Wind ({curtail_hour_label}): {kpi_row['wasted_wind_current_hour_mwh']} MWh "
-        f"(£{kpi_row['wasted_wind_current_hour_gbp']:,.2f}, {kpi_row['curtailed_wind_farms_current_hour']} farms) | "
-        f"24h total: {kpi_row['wasted_wind_24h_mwh']:,.1f} MWh (£{kpi_row['wasted_wind_24h_gbp']:,.2f})\n"
-        f"     Rows: ts={len(ts_rows)}, fuels={len(fuel_mix_rows)}, farms={len(farm_rows_24h)}, "
-        f"regions={len(regional_rows)}, history={history_count}"
+        f"[ok] Updated CSVs & dashboard.json in {DATA_DIR}\n"
+        f"     GB Grid: {gb_val_num} g/kWh ({gb_band}) | London: {london_intensity} g/kWh ({london_band}) | Freq: {grid_freq_hz} Hz\n"
+        f"     Fuel Mix ({current_hour_window}): {total_gen_with_embedded_gw} GW total "
+        f"(Wind {total_wind_gw} GW = {trans_wind_gw} trans + {emb_wind_gw} embedded | Clean {clean_share_incl_emb}%)\n"
+        f"     Wasted Wind ({curtail_hour_label}): {round(wasted_curr_hr_mwh, 1)} MWh (£{round(wasted_curr_hr_paid_gbp):,}, {len(latest_hour_farms_set)} farms) | "
+        f"24h: {round(wasted_24h_mwh):,} MWh (£{round(wasted_24h_paid_gbp):,}, {len(farms_24h_summary)} farms)\n"
+        f"     Accuracy: {accuracy_report['status']} (sum={share_sum_pct}%, wind Δ vs NESO={wind_delta}pp, nuclear Δ={nuclear_delta}pp, gas Δ={gas_delta}pp)"
     )
     return kpi_row
 

@@ -1,0 +1,446 @@
+(() => {
+  "use strict";
+
+  const FUEL_COLORS = {
+    WIND: "#1F6A43",
+    SOLAR: "#D4A024",
+    HYDRO: "#3B8B6F",
+    NUCLEAR: "#2F6585",
+    BIOMASS: "#6C8B58",
+    IMPORTS: "#C67D2E",
+    GAS: "#B84234",
+    OTHER: "#74827A",
+  };
+
+  let state = {
+    data: null,
+    chartMode: "carbon",
+    farmsMode: "24h",
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  const fmtInt = (n) => (n == null || Number.isNaN(Number(n)) ? "—" : Math.round(Number(n)).toLocaleString("en-GB"));
+  const fmt1 = (n) => (n == null || Number.isNaN(Number(n)) ? "—" : Number(n).toFixed(1));
+  const fmtGBP = (n) => {
+    if (n == null || Number.isNaN(Number(n))) return "—";
+    const val = Number(n);
+    if (Math.abs(val) >= 1_000_000) return `£${(val / 1_000_000).toFixed(2)}m`;
+    if (Math.abs(val) >= 10_000) return `£${(val / 1_000).toFixed(1)}k`;
+    return `£${Math.round(val).toLocaleString("en-GB")}`;
+  };
+  const fmtHomes = (n) => {
+    if (!n) return "0";
+    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+    if (n >= 1_000) return `${Math.round(n / 1_000).toLocaleString("en-GB")}k`;
+    return String(n);
+  };
+
+  function bandClass(band) {
+    const b = String(band || "").toLowerCase();
+    if (b === "optimal" || b === "very low" || b === "low") return "badge-optimal";
+    if (b === "moderate") return "badge-moderate";
+    return "badge-high";
+  }
+
+  function intensityBand(g) {
+    if (g == null) return "Unknown";
+    if (g <= 75) return "Optimal";
+    if (g <= 140) return "Moderate";
+    return "High";
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderKPIs(d) {
+    const k = d.kpis;
+    $("updatedLabel").textContent = `Updated ${d.updated_utc.slice(0, 16)} UTC · hourly auto-sync`;
+
+    // GB Carbon
+    $("gbVal").textContent = k.gb_g_kwh != null ? Math.round(k.gb_g_kwh) : "—";
+    const gbB = $("gbBand");
+    gbB.textContent = k.gb_band || "—";
+    gbB.className = `badge ${bandClass(k.gb_band)}`;
+    const minMax = k.gb_24h_min != null && k.gb_24h_max != null ? `${Math.round(k.gb_24h_min)}–${Math.round(k.gb_24h_max)} g` : "—";
+    $("gbFoot").textContent = `24h range ${minMax}`;
+
+    // London Carbon
+    $("lonVal").textContent = k.london_g_kwh != null ? Math.round(k.london_g_kwh) : "—";
+    const lonB = $("lonBand");
+    lonB.textContent = k.london_band || "—";
+    lonB.className = `badge ${bandClass(k.london_band)}`;
+    const best = d.forecast_24h && d.forecast_24h.best_window;
+    $("lonFoot").textContent = best
+      ? `Next 24h best: ${Math.round(best.intensity_g_kwh)} g (${best.short_time} UTC)`
+      : "UKPN London regional grid";
+
+    // Power & Clean
+    $("totalGw").textContent = fmt1(k.total_gw);
+    $("cleanPct").textContent = `${fmt1(k.clean_share_pct)}% Clean`;
+    $("powerFoot").textContent = `Wind ${fmt1(k.wind_gw)} GW · ${Number(k.frequency_hz || 50).toFixed(2)} Hz`;
+
+    // Wasted Wind
+    $("wastedMwh").textContent = fmtInt(k.wasted_hour_mwh);
+    $("wastedCost").textContent = fmtGBP(k.wasted_hour_paid_gbp);
+    $("wastedFoot").textContent = `24h: ${fmtInt(k.wasted_24h_mwh)} MWh (${fmtGBP(k.wasted_24h_paid_gbp)})`;
+  }
+
+  function renderFuelMix(d) {
+    $("fuelWindow").textContent = `${d.generation_window_utc} · incl. embedded wind & solar`;
+    $("fuelTotalChip").textContent = `${fmt1(d.kpis.total_gw)} GW`;
+
+    const maxGw = Math.max(...d.fuel_mix.map((f) => f.gw), 1);
+    $("fuelList").innerHTML = d.fuel_mix
+      .map((f) => {
+        const pctWidth = Math.max(f.gw > 0 ? 2 : 0, (f.gw / maxGw) * 100);
+        const col = FUEL_COLORS[f.code] || "#74827A";
+        const noteHtml = f.code === "WIND" && f.note ? ` <span class="bar-note">(${escapeHtml(f.note)})</span>` : "";
+        return `
+          <div class="bar-row">
+            <div class="bar-row-head">
+              <span class="bar-name">${escapeHtml(f.name)}${noteHtml}</span>
+              <span class="bar-val">${fmt1(f.gw)} GW <span class="sub">(${fmt1(f.share_pct)}%)</span></span>
+            </div>
+            <div class="track"><div class="fill" style="width:${pctWidth.toFixed(1)}%;background:${col}"></div></div>
+          </div>`;
+      })
+      .join("");
+
+    const ic = d.interconnectors || [];
+    $("interconnectorSummary").textContent = `Subsea interconnectors (${ic.length} active cables · net ${fmt1(d.kpis.imports_net_gw ?? ic.reduce((a, b) => a + b.gw, 0))} GW)`;
+    $("interconnectorList").innerHTML = ic
+      .map(
+        (c) => `
+        <div class="mini-pill">
+          <span>${escapeHtml(c.name)}</span>
+          <strong>${c.gw >= 0 ? "+" : ""}${fmt1(c.gw)} GW</strong>
+        </div>`
+      )
+      .join("");
+  }
+
+  function render24hChart(d) {
+    const svg = $("liveChart");
+    const tip = $("chartTooltip");
+    const mode = state.chartMode;
+    const pts = d.timeseries_24h || [];
+    if (!pts.length) return;
+
+    const W = 600;
+    const H = 220;
+    const pad = { top: 18, right: 14, bottom: 28, left: 42 };
+    const iw = W - pad.left - pad.right;
+    const ih = H - pad.top - pad.bottom;
+
+    const cfg = {
+      carbon: {
+        subtitle: "GB carbon intensity (gCO₂/kWh) · past 24h",
+        val: (p) => p.g,
+        color: "#1F6A43",
+        fill: "rgba(31, 106, 67, 0.14)",
+        unit: "g/kWh",
+        isBar: false,
+      },
+      wind: {
+        subtitle: "Transmission wind output (GW) · past 24h",
+        val: (p) => p.wind_gw,
+        color: "#2F6585",
+        fill: "rgba(47, 101, 133, 0.16)",
+        unit: "GW",
+        isBar: false,
+      },
+      wasted: {
+        subtitle: `Curtailed wind per 30-min (MWh) · settled to ${d.curtailment_window_utc}`,
+        val: (p) => p.wasted_mwh,
+        color: "#B84234",
+        fill: "rgba(184, 66, 52, 0.78)",
+        unit: "MWh",
+        isBar: true,
+      },
+    }[mode];
+
+    $("chartSubtitle").textContent = cfg.subtitle;
+
+    const validVals = pts.map(cfg.val).filter((v) => v != null && !Number.isNaN(Number(v)));
+    const rawMax = validVals.length ? Math.max(...validVals) : 10;
+    const rawMin = cfg.isBar ? 0 : validVals.length ? Math.min(...validVals) : 0;
+    const yMax = Math.max(rawMax * 1.12, cfg.isBar ? 100 : 20);
+    const yMin = cfg.isBar ? 0 : Math.max(0, Math.floor(rawMin * 0.85));
+
+    const xAt = (i) => pad.left + (pts.length > 1 ? (i / (pts.length - 1)) * iw : iw / 2);
+    const yAt = (v) => pad.top + ih - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ih;
+
+    // Gridlines (3 horizontal guides)
+    let html = "";
+    const ticks = [yMin, (yMin + yMax) / 2, yMax];
+    ticks.forEach((tv) => {
+      const y = yAt(tv);
+      const lbl = tv >= 1000 ? `${(tv / 1000).toFixed(1)}k` : Math.round(tv);
+      html += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#E6ECE2" stroke-dasharray="3 3" />`;
+      html += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#68786E">${lbl}</text>`;
+    });
+
+    // X-axis labels (5 evenly spaced timestamps)
+    const xCount = 5;
+    for (let k = 0; k < xCount; k++) {
+      const idx = Math.min(pts.length - 1, Math.round((k / (xCount - 1)) * (pts.length - 1)));
+      const x = xAt(idx);
+      html += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#68786E">${pts[idx].hhmm}</text>`;
+    }
+
+    if (cfg.isBar) {
+      const barW = Math.max(4, (iw / pts.length) * 0.68);
+      pts.forEach((p, i) => {
+        const v = cfg.val(p);
+        if (v == null) return;
+        const x = xAt(i) - barW / 2;
+        const y = yAt(v);
+        const bh = Math.max(0, pad.top + ih - y);
+        html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${cfg.fill}" />`;
+      });
+    } else {
+      const coords = [];
+      pts.forEach((p, i) => {
+        const v = cfg.val(p);
+        if (v != null) coords.push([xAt(i), yAt(v)]);
+      });
+      if (coords.length > 1) {
+        const linePath = coords.map((c, idx) => `${idx === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${(pad.top + ih).toFixed(1)} L${coords[0][0].toFixed(1)},${(pad.top + ih).toFixed(1)} Z`;
+        html += `<path d="${areaPath}" fill="${cfg.fill}" />`;
+        html += `<path d="${linePath}" fill="none" stroke="${cfg.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />`;
+        const last = coords[coords.length - 1];
+        html += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.2" fill="${cfg.color}" stroke="#ffffff" stroke-width="2" />`;
+      }
+    }
+
+    // Hover crosshair guide (hidden until pointer interaction)
+    html += `<line id="chartGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + ih}" stroke="#19241D" stroke-opacity="0.25" stroke-dasharray="3 3" visibility="hidden" />`;
+    svg.innerHTML = html;
+
+    // Interactive hover / tap scrubbing
+    const showAtClientX = (clientX) => {
+      const rect = svg.getBoundingClientRect();
+      const relX = ((clientX - rect.left) / rect.width) * W;
+      const frac = Math.max(0, Math.min(1, (relX - pad.left) / iw));
+      const idx = Math.round(frac * (pts.length - 1));
+      const p = pts[idx];
+      const guide = svg.querySelector("#chartGuide");
+      if (guide) {
+        const gx = xAt(idx).toFixed(1);
+        guide.setAttribute("x1", gx);
+        guide.setAttribute("x2", gx);
+        guide.setAttribute("visibility", "visible");
+      }
+      const wastedStr = p.wasted_mwh != null ? `${fmtInt(p.wasted_mwh)} MWh` : "settling…";
+      const priceStr = p.price != null ? ` · £${fmt1(p.price)}/MWh` : "";
+      tip.innerHTML = `<strong>${p.hhmm} UTC</strong> · ${p.g != null ? `${Math.round(p.g)} g/kWh` : "—"} · Wind ${fmt1(p.wind_gw)} GW · Wasted ${wastedStr}${priceStr}`;
+      tip.hidden = false;
+    };
+
+    svg.onpointermove = (e) => showAtClientX(e.clientX);
+    svg.onpointerdown = (e) => showAtClientX(e.clientX);
+    svg.onpointerleave = () => {
+      tip.hidden = true;
+      const guide = svg.querySelector("#chartGuide");
+      if (guide) guide.setAttribute("visibility", "hidden");
+    };
+
+    // Forecast strip (Next 24h Best vs Peak)
+    const fc = d.forecast_24h || {};
+    if (fc.best_window && fc.peak_window) {
+      $("forecastStrip").innerHTML = `
+        <div class="fc-box clean">
+          <span class="k">Next 24h Cleanest Window</span>
+          <span class="v">${Math.round(fc.best_window.intensity_g_kwh)} g/kWh · ${escapeHtml(fc.best_window.label)}</span>
+        </div>
+        <div class="fc-box peak">
+          <span class="k">Next 24h Peak to Avoid</span>
+          <span class="v">${Math.round(fc.peak_window.intensity_g_kwh)} g/kWh · ${escapeHtml(fc.peak_window.label)}</span>
+        </div>`;
+    } else {
+      $("forecastStrip").innerHTML = "";
+    }
+  }
+
+  function renderWastedFarms(d) {
+    const mode = state.farmsMode;
+    const list = (d.wasted_farms && d.wasted_farms[mode]) || [];
+    const totalCount = mode === "24h" ? d.wasted_farms.total_24h_count : d.wasted_farms.total_latest_count;
+
+    $("farmsSubtitle").textContent =
+      mode === "24h"
+        ? `Past 24h · ${totalCount} UK wind farms curtailed (Elexon BOAV)`
+        : `Latest settled hour (${d.curtailment_window_utc}) · ${totalCount} farms`;
+
+    if (!list.length) {
+      $("farmsList").innerHTML = `<div class="empty-state">No wind farms curtailed in this window — grid cables had room for all wind power.</div>`;
+    } else {
+      const maxMwh = Math.max(...list.map((f) => f.curtailed_mwh), 1);
+      $("farmsList").innerHTML = list
+        .slice(0, 8)
+        .map((f) => {
+          const w = Math.max(3, (f.curtailed_mwh / maxMwh) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-row-head">
+                <span class="bar-name">${escapeHtml(f.name)}</span>
+                <span class="bar-val">${fmtInt(f.curtailed_mwh)} MWh <span class="sub">· ${fmtGBP(f.paid_gbp)}</span></span>
+              </div>
+              <div class="track"><div class="fill" style="width:${w.toFixed(1)}%;background:#B84234"></div></div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    const k = d.kpis;
+    $("farmsFootnote").textContent =
+      mode === "24h"
+        ? `24h total: ${fmtInt(k.wasted_24h_mwh)} MWh wasted (${fmtGBP(k.wasted_24h_paid_gbp)} paid to switch turbines off) — enough to power ~${fmtHomes(k.wasted_24h_homes)} UK homes for a day.`
+        : `Current settled hour: ${fmtInt(k.wasted_hour_mwh)} MWh wasted (${fmtGBP(k.wasted_hour_paid_gbp)} paid) — enough to power ~${fmtHomes(k.wasted_hour_homes)} UK homes for a day.`;
+  }
+
+  function renderRegions(d) {
+    const regs = d.regions || [];
+    if (!regs.length) return;
+    const minG = Math.round(regs[0].g);
+    const maxG = Math.round(regs[regs.length - 1].g);
+    $("regionSpreadChip").textContent = `${minG} – ${maxG} g/kWh`;
+
+    const denom = Math.max(maxG, 100);
+    $("regionList").innerHTML = regs
+      .map((r) => {
+        const w = Math.max(r.g > 0 ? 3 : 1.5, (r.g / denom) * 100);
+        const col = r.g <= 75 ? "#1F6A43" : r.g <= 140 ? "#C67D2E" : "#B84234";
+        const isLondon = r.name === "London";
+        return `
+          <div class="region-row ${isLondon ? "highlight" : ""}" title="${escapeHtml(r.name)}: Wind ${r.wind_pct}%, Imports ${r.imports_pct}%, Gas ${r.gas_pct}%">
+            <span class="region-name">${escapeHtml(r.name)}</span>
+            <div class="track"><div class="fill" style="width:${w.toFixed(1)}%;background:${col}"></div></div>
+            <span class="region-g">${Math.round(r.g)} g</span>
+          </div>`;
+      })
+      .join("");
+  }
+
+  function renderAccuracy(d) {
+    const acc = d.accuracy || {};
+    const ok = acc.status === "Verified";
+    const btn = $("verifyBtn");
+    btn.classList.toggle("warn", !ok);
+    $("verifyLabel").textContent = ok ? "Verified" : "Check Data";
+
+    const x = acc.neso_crosscheck || {};
+    $("accuracySummary").textContent =
+      `Every hourly GitHub Actions run reconciles Elexon Insights generation + NESO embedded wind + Sheffield solar against NESO's live /generation mix. Generation window: ${d.generation_window_utc} · Settled curtailment window: ${d.curtailment_window_utc} (~15 min Elexon settlement lag).`;
+
+    const checks = [
+      { k: "Fuel Share Sum", v: `${fmt1(acc.fuel_share_sum_pct)}%` },
+      { k: "Embedded Wind Added", v: `+${fmt1(acc.embedded_wind_gw)} GW` },
+      { k: "Gas vs NESO", v: x.gas_delta_pp != null ? `${x.gas_delta_pp >= 0 ? "+" : ""}${x.gas_delta_pp} pp` : "—" },
+      { k: "Nuclear vs NESO", v: x.nuclear_delta_pp != null ? `${x.nuclear_delta_pp >= 0 ? "+" : ""}${x.nuclear_delta_pp} pp` : "—" },
+    ];
+    $("accuracyMetrics").innerHTML = checks
+      .map((c) => `<div class="check-item"><span class="k">${c.k}</span><span class="v">${c.v}</span></div>`)
+      .join("");
+
+    $("sourcesList").innerHTML = (acc.sources || [])
+      .map((s) => `<span class="source-chip"><strong>${escapeHtml(s.name)}:</strong> ${escapeHtml(s.covers)}</span>`)
+      .join("");
+  }
+
+  // Optional live 30-min top-up straight from NESO's CORS-enabled public API
+  async function tryLiveNesoTopUp() {
+    try {
+      const [natRes, lonRes] = await Promise.all([
+        fetch("https://api.carbonintensity.org.uk/intensity", { cache: "no-store" }),
+        fetch("https://api.carbonintensity.org.uk/regional/regionid/13", { cache: "no-store" }),
+      ]);
+      if (!natRes.ok || !lonRes.ok) return;
+      const nat = await natRes.json();
+      const lon = await lonRes.json();
+
+      const natEntry = nat?.data?.[0];
+      const liveGb = natEntry?.intensity?.actual ?? natEntry?.intensity?.forecast;
+      const liveLon = lon?.data?.[0]?.data?.[0]?.intensity?.forecast;
+      if (liveGb != null) {
+        state.data.kpis.gb_g_kwh = Number(liveGb);
+        state.data.kpis.gb_band = intensityBand(Number(liveGb));
+      }
+      if (liveLon != null) {
+        state.data.kpis.london_g_kwh = Number(liveLon);
+        state.data.kpis.london_band = intensityBand(Number(liveLon));
+      }
+      renderKPIs(state.data);
+      if (natEntry?.from) {
+        $("updatedLabel").textContent = `Live carbon ${natEntry.from.slice(11, 16)} UTC · Elexon hourly ${state.data.updated_utc.slice(11, 16)} UTC`;
+      }
+    } catch {
+      // Silently keep the hourly GitHub Actions snapshot when offline
+    }
+  }
+
+  function wireControls() {
+    const drawer = $("accuracyDrawer");
+    const btn = $("verifyBtn");
+    const toggleDrawer = (forceClose) => {
+      const open = forceClose ? false : drawer.hidden;
+      drawer.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => toggleDrawer(false));
+    $("closeDrawerBtn").addEventListener("click", () => toggleDrawer(true));
+
+    document.querySelectorAll("[data-mode]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.chartMode = el.dataset.mode;
+        document.querySelectorAll("[data-mode]").forEach((b) => {
+          const active = b === el;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        if (state.data) render24hChart(state.data);
+      });
+    });
+
+    document.querySelectorAll("[data-farms]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.farmsMode = el.dataset.farms;
+        document.querySelectorAll("[data-farms]").forEach((b) => {
+          const active = b === el;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        if (state.data) renderWastedFarms(state.data);
+      });
+    });
+  }
+
+  async function init() {
+    wireControls();
+    try {
+      const res = await fetch(`data/dashboard.json?v=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state.data = await res.json();
+      renderKPIs(state.data);
+      renderFuelMix(state.data);
+      render24hChart(state.data);
+      renderWastedFarms(state.data);
+      renderRegions(state.data);
+      renderAccuracy(state.data);
+      tryLiveNesoTopUp();
+    } catch (err) {
+      const banner = $("errorBanner");
+      banner.hidden = false;
+      banner.textContent = `Could not load data/dashboard.json (${err.message}). If opening locally, serve this folder with "python -m http.server 8000".`;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

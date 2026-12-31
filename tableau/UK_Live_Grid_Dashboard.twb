@@ -25,23 +25,24 @@
             <column datatype="real" name="london_carbon_intensity_g_kwh" ordinal="8" />
             <column datatype="real" name="total_generation_gw" ordinal="9" />
             <column datatype="real" name="wind_gw" ordinal="10" />
-            <column datatype="real" name="solar_gw" ordinal="11" />
-            <column datatype="real" name="nuclear_gw" ordinal="12" />
-            <column datatype="real" name="gas_gw" ordinal="13" />
-            <column datatype="real" name="imports_net_gw" ordinal="14" />
-            <column datatype="real" name="clean_share_pct" ordinal="15" />
-            <column datatype="real" name="grid_frequency_hz" ordinal="16" />
-            <column datatype="real" name="system_price_gbp_mwh" ordinal="17" />
-            <column datatype="real" name="wasted_wind_current_hour_mwh" ordinal="18" />
-            <column datatype="real" name="wasted_other_clean_current_hour_mwh" ordinal="19" />
-            <column datatype="real" name="wasted_wind_current_hour_gbp" ordinal="20" />
-            <column datatype="real" name="wasted_wind_current_hour_paid_gbp" ordinal="21" />
-            <column datatype="integer" name="curtailed_wind_farms_current_hour" ordinal="22" />
-            <column datatype="integer" name="homes_could_power_current_hour" ordinal="23" />
-            <column datatype="real" name="wasted_wind_24h_mwh" ordinal="24" />
-            <column datatype="real" name="wasted_wind_24h_gbp" ordinal="25" />
-            <column datatype="real" name="wasted_wind_24h_paid_gbp" ordinal="26" />
-            <column datatype="integer" name="homes_could_power_24h" ordinal="27" />
+            <column datatype="real" name="embedded_wind_gw" ordinal="11" />
+            <column datatype="real" name="solar_gw" ordinal="12" />
+            <column datatype="real" name="nuclear_gw" ordinal="13" />
+            <column datatype="real" name="gas_gw" ordinal="14" />
+            <column datatype="real" name="imports_net_gw" ordinal="15" />
+            <column datatype="real" name="clean_share_pct" ordinal="16" />
+            <column datatype="real" name="grid_frequency_hz" ordinal="17" />
+            <column datatype="real" name="system_price_gbp_mwh" ordinal="18" />
+            <column datatype="real" name="wasted_wind_current_hour_mwh" ordinal="19" />
+            <column datatype="real" name="wasted_other_clean_current_hour_mwh" ordinal="20" />
+            <column datatype="real" name="wasted_wind_current_hour_gbp" ordinal="21" />
+            <column datatype="real" name="wasted_wind_current_hour_paid_gbp" ordinal="22" />
+            <column datatype="integer" name="curtailed_wind_farms_current_hour" ordinal="23" />
+            <column datatype="integer" name="homes_could_power_current_hour" ordinal="24" />
+            <column datatype="real" name="wasted_wind_24h_mwh" ordinal="25" />
+            <column datatype="real" name="wasted_wind_24h_gbp" ordinal="26" />
+            <column datatype="real" name="wasted_wind_24h_paid_gbp" ordinal="27" />
+            <column datatype="integer" name="homes_could_power_24h" ordinal="28" />
           </columns>
         </relation>
         <metadata-records>
@@ -167,12 +168,23 @@
             <contains-null>true</contains-null>
           </metadata-record>
           <metadata-record class="column">
+            <remote-name>embedded_wind_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[embedded_wind_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>embedded_wind_gw</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
             <remote-name>solar_gw</remote-name>
             <remote-type>5</remote-type>
             <local-name>[solar_gw]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>solar_gw</remote-alias>
-            <ordinal>11</ordinal>
+            <ordinal>12</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -183,7 +195,7 @@
             <local-name>[nuclear_gw]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>nuclear_gw</remote-alias>
-            <ordinal>12</ordinal>
+            <ordinal>13</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -194,7 +206,7 @@
             <local-name>[gas_gw]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>gas_gw</remote-alias>
-            <ordinal>13</ordinal>
+            <ordinal>14</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -205,7 +217,7 @@
             <local-name>[imports_net_gw]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>imports_net_gw</remote-alias>
-            <ordinal>14</ordinal>
+            <ordinal>15</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -216,7 +228,7 @@
             <local-name>[clean_share_pct]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>clean_share_pct</remote-alias>
-            <ordinal>15</ordinal>
+            <ordinal>16</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -227,7 +239,7 @@
             <local-name>[grid_frequency_hz]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>grid_frequency_hz</remote-alias>
-            <ordinal>16</ordinal>
+            <ordinal>17</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -238,7 +250,7 @@
             <local-name>[system_price_gbp_mwh]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>system_price_gbp_mwh</remote-alias>
-            <ordinal>17</ordinal>
+            <ordinal>18</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -249,7 +261,7 @@
             <local-name>[wasted_wind_current_hour_mwh]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_wind_current_hour_mwh</remote-alias>
-            <ordinal>18</ordinal>
+            <ordinal>19</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -260,7 +272,7 @@
             <local-name>[wasted_other_clean_current_hour_mwh]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_other_clean_current_hour_mwh</remote-alias>
-            <ordinal>19</ordinal>
+            <ordinal>20</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -271,7 +283,7 @@
             <local-name>[wasted_wind_current_hour_gbp]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_wind_current_hour_gbp</remote-alias>
-            <ordinal>20</ordinal>
+            <ordinal>21</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -282,7 +294,7 @@
             <local-name>[wasted_wind_current_hour_paid_gbp]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_wind_current_hour_paid_gbp</remote-alias>
-            <ordinal>21</ordinal>
+            <ordinal>22</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -293,7 +305,7 @@
             <local-name>[curtailed_wind_farms_current_hour]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>curtailed_wind_farms_current_hour</remote-alias>
-            <ordinal>22</ordinal>
+            <ordinal>23</ordinal>
             <local-type>integer</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -304,7 +316,7 @@
             <local-name>[homes_could_power_current_hour]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>homes_could_power_current_hour</remote-alias>
-            <ordinal>23</ordinal>
+            <ordinal>24</ordinal>
             <local-type>integer</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -315,7 +327,7 @@
             <local-name>[wasted_wind_24h_mwh]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_wind_24h_mwh</remote-alias>
-            <ordinal>24</ordinal>
+            <ordinal>25</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -326,7 +338,7 @@
             <local-name>[wasted_wind_24h_gbp]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_wind_24h_gbp</remote-alias>
-            <ordinal>25</ordinal>
+            <ordinal>26</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -337,7 +349,7 @@
             <local-name>[wasted_wind_24h_paid_gbp]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>wasted_wind_24h_paid_gbp</remote-alias>
-            <ordinal>26</ordinal>
+            <ordinal>27</ordinal>
             <local-type>real</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -348,7 +360,7 @@
             <local-name>[homes_could_power_24h]</local-name>
             <parent-name>[current_hour_kpis#csv]</parent-name>
             <remote-alias>homes_could_power_24h</remote-alias>
-            <ordinal>27</ordinal>
+            <ordinal>28</ordinal>
             <local-type>integer</local-type>
             <aggregation>Sum</aggregation>
             <contains-null>true</contains-null>
@@ -367,6 +379,7 @@
       <column caption="London Carbon Intensity (g/kWh)" datatype="real" name="[london_carbon_intensity_g_kwh]" role="measure" type="quantitative" />
       <column caption="Total Generation (GW)" datatype="real" name="[total_generation_gw]" role="measure" type="quantitative" />
       <column caption="Wind (GW)" datatype="real" name="[wind_gw]" role="measure" type="quantitative" />
+      <column caption="Embedded Wind (GW)" datatype="real" name="[embedded_wind_gw]" role="measure" type="quantitative" />
       <column caption="Solar (GW)" datatype="real" name="[solar_gw]" role="measure" type="quantitative" />
       <column caption="Nuclear (GW)" datatype="real" name="[nuclear_gw]" role="measure" type="quantitative" />
       <column caption="Natural Gas (GW)" datatype="real" name="[gas_gw]" role="measure" type="quantitative" />

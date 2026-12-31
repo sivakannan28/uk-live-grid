@@ -1,4 +1,4 @@
-name: Refresh UK Grid & Wasted Wind (Hourly)
+name: Refresh UK Live Grid & Wasted Wind (Hourly)
 
 on:
   schedule:
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch live UK Grid, Fuel Mix & Wasted Wind (NESO + Elexon + Sheffield Solar)
+      - name: Fetch live UK Grid, Fuel Mix (incl. Embedded Wind/Solar) & Wasted Wind
         run: python scripts/fetch_uk_grid.py
 
       - name: Enforce GitHub size limit (auto-prune oldest rows only if over cap)
@@ -48,33 +48,14 @@ jobs:
           fi
           python scripts/prune_data.py --max-file-mb "$MAX_FILE_MB" --max-total-mb 40
 
-      - name: Rebuild Tableau Public workbooks (.twb & .twbx)
-        run: python scripts/build_tableau_workbook.py
-
-      - name: Upload fresh packaged .twbx artifact (avoids hourly binary git bloat)
-        uses: actions/upload-artifact@v4
-        with:
-          name: UK_Live_Grid_Dashboard_twbx
-          path: tableau/UK_Live_Grid_Dashboard.twbx
-          retention-days: 7
-
-      - name: Optional — Sync CSVs to Google Sheets for Tableau Public 24h Web Auto-Refresh
-        if: ${{ secrets.GOOGLE_SHEET_ID != '' && secrets.GOOGLE_SHEETS_CREDENTIALS != '' }}
-        env:
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GOOGLE_SHEETS_CREDENTIALS: ${{ secrets.GOOGLE_SHEETS_CREDENTIALS }}
-        run: |
-          python -m pip install --quiet gspread google-auth
-          python scripts/sync_to_gsheets.py
-
-      - name: Commit refreshed plain-text CSVs & .twb (zero binary bloat)
+      - name: Commit refreshed data (triggers automatic GitHub Pages live update)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.csv tableau/UK_Live_Grid_Dashboard.twb
+          git add data/*.csv data/dashboard.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else
-            git commit -m "chore(data): hourly UK grid, fuel mix & wasted wind refresh ($(date -u +'%Y-%m-%d %H:%MZ'))"
+            git commit -m "chore(data): hourly UK live grid & wasted wind refresh ($(date -u +'%Y-%m-%d %H:%MZ'))"
             git push
           fi

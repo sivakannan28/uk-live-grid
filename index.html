@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F7F3" />
+  <meta name="description" content="Live UK electricity grid carbon intensity, fuel mix (including embedded wind & solar), and curtailed wasted wind — updated hourly from official NESO, Elexon Insights & Sheffield Solar feeds." />
+  <title>UK Live Grid · Carbon, Fuel Mix &amp; Wasted Wind</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+        <div>
+          <h1>UK Live Grid</h1>
+          <p class="subtitle" id="updatedLabel">Loading latest hourly snapshot…</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill pill-verify" id="verifyBtn" type="button" aria-expanded="false" aria-controls="accuracyDrawer">
+          <span class="check-icon" aria-hidden="true">✓</span>
+          <span id="verifyLabel">Verified</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Data Accuracy & Sources Drawer -->
+    <section class="card drawer" id="accuracyDrawer" hidden>
+      <div class="drawer-head">
+        <h2>Data Accuracy &amp; Live Cross-Check</h2>
+        <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="Close accuracy panel">×</button>
+      </div>
+      <p class="muted small" id="accuracySummary"></p>
+      <div class="check-grid" id="accuracyMetrics"></div>
+      <div class="sources-row" id="sourcesList"></div>
+      <div class="csv-links">
+        <span class="muted small">Raw hourly CSVs:</span>
+        <a href="data/current_hour_kpis.csv" download>KPIs</a>
+        <a href="data/fuel_mix_current.csv" download>Fuel Mix</a>
+        <a href="data/grid_timeseries_24h.csv" download>24h Grid</a>
+        <a href="data/wasted_wind_farms.csv" download>Wasted Wind</a>
+        <a href="data/regional_carbon_current.csv" download>Regions</a>
+        <a href="data/hourly_history.csv" download>History</a>
+      </div>
+    </section>
+
+    <!-- Error banner (hidden when healthy) -->
+    <div class="error-banner" id="errorBanner" hidden></div>
+
+    <!-- 1. TOP KPI STRIP -->
+    <section class="kpi-grid" aria-label="Current Hour Grid Vitals">
+      <article class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">UK Carbon Now</span>
+          <span class="badge" id="gbBand">—</span>
+        </div>
+        <div class="kpi-value">
+          <span id="gbVal">—</span>
+          <span class="unit">g/kWh</span>
+        </div>
+        <p class="kpi-foot" id="gbFoot">24h range —</p>
+      </article>
+
+      <article class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">London Grid</span>
+          <span class="badge" id="lonBand">—</span>
+        </div>
+        <div class="kpi-value">
+          <span id="lonVal">—</span>
+          <span class="unit">g/kWh</span>
+        </div>
+        <p class="kpi-foot" id="lonFoot">Next 24h best —</p>
+      </article>
+
+      <article class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">Power &amp; Clean</span>
+          <span class="badge badge-clean" id="cleanPct">—</span>
+        </div>
+        <div class="kpi-value">
+          <span id="totalGw">—</span>
+          <span class="unit">GW</span>
+        </div>
+        <p class="kpi-foot" id="powerFoot">Wind — · Freq —</p>
+      </article>
+
+      <article class="card kpi">
+        <div class="kpi-top">
+          <span class="kpi-label">Wasted Wind</span>
+          <span class="badge badge-warn" id="wastedCost">—</span>
+        </div>
+        <div class="kpi-value">
+          <span id="wastedMwh">—</span>
+          <span class="unit">MWh</span>
+        </div>
+        <p class="kpi-foot" id="wastedFoot">Latest settled hour · 24h —</p>
+      </article>
+    </section>
+
+    <!-- 2. MAIN TWO-COLUMN BENTO (Stacks cleanly on mobile) -->
+    <main class="bento">
+      <!-- Fuel Mix -->
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Fuel Mix</h2>
+            <p class="muted small" id="fuelWindow">Current hour · incl. embedded wind &amp; solar</p>
+          </div>
+          <span class="meta-chip" id="fuelTotalChip">— GW</span>
+        </div>
+        <div class="bar-list" id="fuelList"></div>
+        <details class="expander" id="interconnectorExpander">
+          <summary id="interconnectorSummary">Subsea interconnectors breakdown</summary>
+          <div class="mini-grid" id="interconnectorList"></div>
+        </details>
+      </section>
+
+      <!-- 24h Live Grid -->
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>24h Live Grid</h2>
+            <p class="muted small" id="chartSubtitle">GB carbon intensity &amp; curtailed wind</p>
+          </div>
+          <div class="seg-control" role="tablist" aria-label="24h chart view">
+            <button class="seg active" data-mode="carbon" role="tab" aria-selected="true" type="button">Carbon</button>
+            <button class="seg" data-mode="wind" role="tab" aria-selected="false" type="button">Wind</button>
+            <button class="seg" data-mode="wasted" role="tab" aria-selected="false" type="button">Wasted</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg id="liveChart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="24 hour UK live grid chart"></svg>
+          <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        </div>
+        <div class="forecast-strip" id="forecastStrip"></div>
+      </section>
+
+      <!-- Curtailed Wind Farms -->
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Wasted Wind by Farm</h2>
+            <p class="muted small" id="farmsSubtitle">Official Elexon BOAV turn-downs</p>
+          </div>
+          <div class="seg-control" role="tablist" aria-label="Curtailment window">
+            <button class="seg active" data-farms="24h" role="tab" aria-selected="true" type="button">Past 24h</button>
+            <button class="seg" data-farms="latest_hour" role="tab" aria-selected="false" type="button">Latest Hr</button>
+          </div>
+        </div>
+        <div class="bar-list" id="farmsList"></div>
+        <p class="footnote" id="farmsFootnote"></p>
+      </section>
+
+      <!-- UK Regional Carbon Split -->
+      <section class="card panel">
+        <div class="panel-head">
+          <div>
+            <h2>Regional Carbon Split</h2>
+            <p class="muted small">14 GB regions · North wind vs South imports</p>
+          </div>
+          <span class="meta-chip" id="regionSpreadChip">—</span>
+        </div>
+        <div class="region-list" id="regionList"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Official public UK feeds: <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">NESO</a> · <a href="https://bmrs.elexon.co.uk/" target="_blank" rel="noopener">Elexon Insights</a> · <a href="https://www.solar.sheffield.ac.uk/pvlive/" target="_blank" rel="noopener">Sheffield Solar</a></span>
+      <span>Auto-refreshed hourly via GitHub Actions</span>
+    </footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

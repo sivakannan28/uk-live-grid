@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 import tempfile
 import unittest
@@ -215,6 +216,38 @@ class TestUKGridTableauPipeline(unittest.TestCase):
             with hist.open("r", encoding="utf-8", newline="") as fh:
                 kept = list(csv.DictReader(fh))
             self.assertEqual([r["val"] for r in kept], ["2", "3"])
+
+    def test_dashboard_json_accuracy_and_pages_assets(self):
+        dash_path = DATA_DIR / "dashboard.json"
+        self.assertTrue(dash_path.exists(), "Missing data/dashboard.json for GitHub Pages")
+        payload = json.loads(dash_path.read_text(encoding="utf-8"))
+
+        # Top KPIs & embedded wind accuracy
+        k = payload["kpis"]
+        self.assertGreater(k["total_gw"], 5.0)
+        self.assertGreaterEqual(k["wind_embedded_gw"], 0.0)
+        self.assertAlmostEqual(k["wind_gw"], round(k["wind_transmission_gw"] + k["wind_embedded_gw"], 2), delta=0.05)
+
+        # Grouped fuel mix has 8 clean rows summing to ~100%
+        self.assertEqual(len(payload["fuel_mix"]), 8)
+        self.assertAlmostEqual(sum(f["share_pct"] for f in payload["fuel_mix"]), 100.0, delta=1.5)
+
+        # Accuracy report verified
+        acc = payload["accuracy"]
+        self.assertEqual(acc["status"], "Verified")
+        self.assertGreaterEqual(len(payload["regions"]), 14)
+        self.assertGreater(len(payload["timeseries_24h"]), 20)
+        self.assertIn("24h", payload["wasted_farms"])
+        self.assertIn("latest_hour", payload["wasted_farms"])
+
+        # GitHub Pages assets exist and contain core UI containers
+        for rel in ("index.html", "assets/styles.css", "assets/app.js"):
+            p = ROOT_DIR / rel
+            self.assertTrue(p.exists(), f"Missing GitHub Pages asset {rel}")
+            self.assertGreater(p.stat().st_size, 500)
+        html_txt = (ROOT_DIR / "index.html").read_text(encoding="utf-8")
+        self.assertIn("assets/app.js", html_txt)
+        self.assertIn("liveChart", html_txt)
 
 
 if __name__ == "__main__":
