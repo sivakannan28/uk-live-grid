@@ -145,6 +145,9 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         self.assertIn("liveChart", html_txt)
         self.assertIn("metrics-strip", html_txt)
         self.assertIn("metricsGuide", html_txt)
+        self.assertIn("postcodeForm", html_txt)
+        self.assertIn("farmSearchInput", html_txt)
+        self.assertNotIn("Plain-English", html_txt)
 
         # Ensure unused Tableau artifacts remain removed
         self.assertFalse((ROOT_DIR / "tableau").exists())

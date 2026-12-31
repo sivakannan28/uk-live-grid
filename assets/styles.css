@@ -236,26 +236,27 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
-  padding: 10px 14px;
+  gap: 6px 14px;
+  padding: 8px 12px;
   margin-bottom: 12px;
   border-radius: 12px;
-  background: var(--surface-soft);
+  background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--muted);
+  line-height: 1.35;
 }
 
 .metric-chip {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
 }
 
 .metric-chip strong {
   color: var(--text);
-  font-weight: 750;
-  font-size: 0.78rem;
+  font-weight: 700;
+  font-size: 0.72rem;
   white-space: nowrap;
 }
 
@@ -267,7 +268,7 @@ body {
 
 .guide-jump {
   margin-left: auto;
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 650;
   color: var(--green);
   text-decoration: none;
@@ -588,11 +589,118 @@ body {
   color: var(--amber);
 }
 
+/* Lookup Filter Bars (Wasted Wind & Postcode) */
+.lookup-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.lookup-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lookup-input:focus {
+  border-color: var(--green);
+  background: var(--surface);
+}
+
+.lookup-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #c8dfd0;
+  background: var(--green-soft);
+  color: var(--green);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lookup-btn:hover {
+  background: #d8ebde;
+}
+
+.local-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.76rem;
+}
+
+.local-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.local-title {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.local-sub {
+  font-size: 0.71rem;
+  color: var(--muted);
+}
+
+.local-mix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mix-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.71rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.mix-pill strong {
+  font-weight: 700;
+}
+
+.mix-pill.wind {
+  border-color: #c8dfd0;
+  color: var(--green);
+}
+
+.mix-pill.solar {
+  border-color: #ebd3b2;
+  color: var(--amber);
+}
+
+.local-error {
+  color: var(--red);
+  font-size: 0.75rem;
+}
+
 /* Regional Split */
 .region-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .region-row {
@@ -600,14 +708,20 @@ body {
   grid-template-columns: 142px 1fr 48px;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
-}
-
-.region-row.highlight {
-  background: var(--surface-soft);
+  font-size: 0.77rem;
   padding: 4px 6px;
   margin: 0 -6px;
   border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.region-row:hover {
+  background: var(--surface-soft);
+}
+
+.region-row.highlight {
+  background: var(--green-soft);
   font-weight: 700;
 }
 
@@ -645,39 +759,45 @@ body {
   margin-top: 12px;
 }
 
+.guide-head {
+  margin-bottom: 10px;
+}
+
 .guide-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 10px;
 }
 
 .guide-item {
   background: var(--surface-soft);
   border-radius: 12px;
-  padding: 14px;
-  font-size: 0.81rem;
+  padding: 12px 13px;
+  font-size: 0.75rem;
+  line-height: 1.45;
   color: var(--text);
 }
 
 .guide-item h3 {
-  margin: 8px 0 6px;
-  font-size: 0.9rem;
+  margin: 6px 0 5px;
+  font-size: 0.81rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .guide-item p {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: var(--muted);
 }
 
 .guide-item ul {
-  margin: 0 0 6px;
-  padding-left: 16px;
+  margin: 0 0 5px;
+  padding-left: 15px;
   color: var(--muted);
 }
 
 .guide-item li {
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .guide-item strong {
@@ -685,16 +805,16 @@ body {
 }
 
 .guide-note {
-  margin-top: 6px !important;
+  margin-top: 5px !important;
   margin-bottom: 0 !important;
-  font-size: 0.76rem;
+  font-size: 0.71rem;
 }
 
 .guide-tag {
   display: inline-block;
-  font-size: 0.69rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
 }
 

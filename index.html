@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F6F7F3" />
   <meta name="description" content="Live UK electricity grid carbon intensity, fuel mix (including embedded wind & solar), and curtailed wasted wind — updated hourly from official NESO, Elexon Insights & Sheffield Solar feeds." />
   <title>UK Live Grid · Carbon, Fuel Mix &amp; Wasted Wind</title>
-  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=3" />
 </head>
 <body>
   <div class="shell">
@@ -167,36 +167,55 @@
             <button class="seg" data-farms="latest_hour" role="tab" aria-selected="false" type="button">Latest Hr</button>
           </div>
         </div>
+        <div class="lookup-bar">
+          <input
+            type="search"
+            id="farmSearchInput"
+            class="lookup-input"
+            placeholder="Filter wind farm (e.g. Moray, Seagreen, Hornsea)…"
+            autocomplete="off"
+            aria-label="Filter curtailed wind farms"
+          />
+        </div>
         <div class="bar-list" id="farmsList"></div>
         <p class="footnote" id="farmsFootnote"></p>
       </section>
 
-      <!-- UK Regional Carbon Split -->
+      <!-- UK Regional Carbon Split + Live Postcode Lookup -->
       <section class="card panel">
         <div class="panel-head">
           <div>
-            <h2>Regional Carbon Split</h2>
-            <p class="muted small">14 GB regions · North wind vs South imports</p>
+            <h2>Regional Carbon &amp; Local Mix</h2>
+            <p class="muted small">Search any UK postcode or tap a region</p>
           </div>
           <span class="meta-chip" id="regionSpreadChip">—</span>
         </div>
+        <form class="lookup-bar" id="postcodeForm" autocomplete="off">
+          <input
+            type="text"
+            id="postcodeInput"
+            class="lookup-input"
+            placeholder="UK postcode (e.g. CV21, SW1A, EH1)…"
+            maxlength="8"
+            aria-label="UK postcode lookup for live Wind and Solar mix"
+          />
+          <button class="lookup-btn" id="postcodeBtn" type="submit">Check</button>
+        </form>
+        <div class="local-card" id="localResult" hidden></div>
         <div class="region-list" id="regionList"></div>
       </section>
     </main>
 
     <!-- Detailed Metrics Guide (Bottom) -->
     <section class="card panel guide-card" id="metricsGuide" aria-label="Detailed metrics guide">
-      <div class="panel-head">
-        <div>
-          <h2>Understanding the Metrics</h2>
-          <p class="muted small">Plain-English guide to every unit on this dashboard</p>
-        </div>
+      <div class="panel-head guide-head">
+        <h2>Understanding the Metrics</h2>
       </div>
       <div class="guide-grid">
         <article class="guide-item">
           <div class="guide-tag tag-green">g/kWh · Cleanliness</div>
           <h3>Carbon Intensity (grams of CO₂ per kWh)</h3>
-          <p>Measures how <strong>clean or dirty</strong> each 1 kWh unit of electricity is — not how much power is used, but what fuel made it.</p>
+          <p>Measures how <strong>clean or dirty</strong> each 1 kWh unit of electricity is — determined by the fuel mix generating it.</p>
           <ul>
             <li><strong>≤ 75 g/kWh (Optimal):</strong> Wind &amp; nuclear heavy</li>
             <li><strong>76–140 g/kWh (Moderate):</strong> Mixed clean, gas &amp; imports</li>
@@ -208,20 +227,20 @@
         <article class="guide-item">
           <div class="guide-tag tag-blue">GW · Volume</div>
           <h3>Gigawatts (Total Electricity Flow)</h3>
-          <p>Measures <strong>how much</strong> electricity Great Britain is generating and using at this exact moment. <strong>1 GW = 1,000 MW</strong> — roughly enough power for <strong>~1 million UK homes</strong> at once.</p>
+          <p>Measures <strong>how much</strong> electricity Great Britain is generating right now. <strong>1 GW = 1,000 MW</strong> (roughly <strong>~1 million UK homes</strong> at once).</p>
           <ul>
-            <li><strong>Transmission plants (Elexon):</strong> Large offshore wind, nuclear, gas, hydro &amp; subsea cables</li>
-            <li><strong>Embedded Wind &amp; Solar (NESO + Sheffield):</strong> Local smaller wind farms (&lt;50 MW) &amp; rooftop solar plugged straight into regional grids</li>
+            <li><strong>Transmission plants (Elexon):</strong> Offshore wind, nuclear, gas, hydro &amp; subsea cables</li>
+            <li><strong>Embedded Wind &amp; Solar (NESO + Sheffield):</strong> Smaller local wind farms (&lt;50 MW) &amp; rooftop solar plugged into regional grids</li>
           </ul>
         </article>
 
         <article class="guide-item">
           <div class="guide-tag tag-red">MWh · Wasted Energy</div>
           <h3>Megawatt-Hours (Curtailed Wind)</h3>
-          <p>Measures the <strong>total clean energy thrown away</strong> when windy northern regions produce more power than North-to-South transmission cables can carry.</p>
+          <p>Measures <strong>clean wind energy switched off</strong> when northern wind output exceeds North-to-South transmission cable capacity.</p>
           <ul>
             <li><strong>1 MWh = 1,000 kWh</strong> — enough to power <strong>~135 UK homes for a full day</strong></li>
-            <li><strong>£ Paid:</strong> Constraint payments made to wind farms to switch turbines off (official Elexon BOAV settlement data, ~15 min lag)</li>
+            <li><strong>£ Paid:</strong> Constraint payments to switch turbines off (official Elexon BOAV settlement data, ~15 min lag)</li>
           </ul>
         </article>
       </div>
@@ -233,6 +252,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=3"></script>
 </body>
 </html>

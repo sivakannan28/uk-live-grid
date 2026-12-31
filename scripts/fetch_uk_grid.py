@@ -975,8 +975,8 @@ def run_pipeline() -> dict[str, Any]:
             for r in ts_rows
         ],
         "wasted_farms": {
-            "24h": farms_24h_summary[:12],
-            "latest_hour": farms_latest_summary[:12],
+            "24h": farms_24h_summary,
+            "latest_hour": farms_latest_summary,
             "total_24h_count": len(farms_24h_summary),
             "total_latest_count": len(farms_latest_summary),
         },
@@ -986,8 +986,12 @@ def run_pipeline() -> dict[str, Any]:
                 "g": r["intensity_g_kwh"],
                 "band": intensity_band(r["intensity_g_kwh"]),
                 "wind_pct": r["wind_pct"],
-                "imports_pct": r["imports_pct"],
+                "solar_pct": r["solar_pct"],
+                "nuclear_pct": r["nuclear_pct"],
                 "gas_pct": r["gas_pct"],
+                "imports_pct": r["imports_pct"],
+                "biomass_pct": r["biomass_pct"],
+                "hydro_pct": r["hydro_pct"],
                 "clean_pct": r["clean_share_pct"],
             }
             for r in regional_rows

@@ -16,6 +16,8 @@
     data: null,
     chartMode: "carbon",
     farmsMode: "24h",
+    farmQuery: "",
+    selectedRegion: "London",
   };
 
   const $ = (id) => document.getElementById(id);
@@ -271,8 +273,10 @@
 
   function renderWastedFarms(d) {
     const mode = state.farmsMode;
-    const list = (d.wasted_farms && d.wasted_farms[mode]) || [];
+    const allList = (d.wasted_farms && d.wasted_farms[mode]) || [];
     const totalCount = mode === "24h" ? d.wasted_farms.total_24h_count : d.wasted_farms.total_latest_count;
+    const q = (state.farmQuery || "").trim().toLowerCase();
+    const list = q ? allList.filter((f) => f.name.toLowerCase().includes(q)) : allList;
 
     $("farmsSubtitle").textContent =
       mode === "24h"
@@ -280,11 +284,13 @@
         : `Latest settled hour (${d.curtailment_window_utc}) · ${totalCount} farms`;
 
     if (!list.length) {
-      $("farmsList").innerHTML = `<div class="empty-state">No wind farms curtailed in this window — grid cables had room for all wind power.</div>`;
+      $("farmsList").innerHTML = q
+        ? `<div class="empty-state">No curtailment match for "<strong>${escapeHtml(state.farmQuery.trim())}</strong>" in this window. Smaller local wind farms (&lt;50 MW) plug into regional grids (rolled into Embedded Wind) and are rarely curtailed.</div>`
+        : `<div class="empty-state">No wind farms curtailed in this window — grid cables had room for all wind power.</div>`;
     } else {
-      const maxMwh = Math.max(...list.map((f) => f.curtailed_mwh), 1);
-      $("farmsList").innerHTML = list
-        .slice(0, 8)
+      const maxMwh = Math.max(...allList.map((f) => f.curtailed_mwh), 1);
+      const shown = q ? list : list.slice(0, 8);
+      $("farmsList").innerHTML = shown
         .map((f) => {
           const w = Math.max(3, (f.curtailed_mwh / maxMwh) * 100);
           return `
@@ -306,6 +312,41 @@
         : `Current settled hour: ${fmtInt(k.wasted_hour_mwh)} MWh wasted (${fmtGBP(k.wasted_hour_paid_gbp)} paid) — enough to power ~${fmtHomes(k.wasted_hour_homes)} UK homes for a day.`;
   }
 
+  function renderLocalMixCard(info) {
+    const box = $("localResult");
+    if (!info) {
+      box.hidden = true;
+      return;
+    }
+    if (info.error) {
+      box.hidden = false;
+      box.innerHTML = `<div class="local-error">${escapeHtml(info.error)}</div>`;
+      return;
+    }
+    const band = intensityBand(info.g);
+    const pills = [
+      { label: "Wind", val: info.wind_pct, cls: "wind" },
+      { label: "Solar", val: info.solar_pct, cls: "solar" },
+      { label: "Nuclear", val: info.nuclear_pct, cls: "" },
+      { label: "Gas", val: info.gas_pct, cls: "" },
+      { label: "Imports", val: info.imports_pct, cls: "" },
+      { label: "Biomass", val: info.biomass_pct, cls: "" },
+    ].filter((p) => p.val != null && (p.label === "Wind" || p.label === "Solar" || Number(p.val) > 0));
+
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="local-head">
+        <div>
+          <div class="local-title">${escapeHtml(info.title)}</div>
+          <div class="local-sub">${escapeHtml(info.subtitle || "")}</div>
+        </div>
+        <span class="badge ${bandClass(band)}">${Math.round(info.g)} g/kWh · ${band}</span>
+      </div>
+      <div class="local-mix">
+        ${pills.map((p) => `<span class="mix-pill ${p.cls}">${p.label} <strong>${fmt1(p.val)}%</strong></span>`).join("")}
+      </div>`;
+  }
+
   function renderRegions(d) {
     const regs = d.regions || [];
     if (!regs.length) return;
@@ -318,15 +359,92 @@
       .map((r) => {
         const w = Math.max(r.g > 0 ? 3 : 1.5, (r.g / denom) * 100);
         const col = r.g <= 75 ? "#1F6A43" : r.g <= 140 ? "#C67D2E" : "#B84234";
-        const isLondon = r.name === "London";
+        const isSelected = r.name === state.selectedRegion;
         return `
-          <div class="region-row ${isLondon ? "highlight" : ""}" title="${escapeHtml(r.name)}: Wind ${r.wind_pct}%, Imports ${r.imports_pct}%, Gas ${r.gas_pct}%">
+          <div class="region-row ${isSelected ? "highlight" : ""}" data-region="${escapeHtml(r.name)}" role="button" tabindex="0">
             <span class="region-name">${escapeHtml(r.name)}</span>
             <div class="track"><div class="fill" style="width:${w.toFixed(1)}%;background:${col}"></div></div>
             <span class="region-g">${Math.round(r.g)} g</span>
           </div>`;
       })
       .join("");
+
+    $("regionList").querySelectorAll("[data-region]").forEach((rowEl) => {
+      const pick = () => {
+        const name = rowEl.dataset.region;
+        const reg = regs.find((r) => r.name === name);
+        if (!reg) return;
+        state.selectedRegion = name;
+        renderRegions(d);
+        renderLocalMixCard({
+          title: reg.name,
+          subtitle: `Regional live mix · ${fmt1(reg.clean_pct)}% clean`,
+          g: reg.g,
+          wind_pct: reg.wind_pct,
+          solar_pct: reg.solar_pct,
+          nuclear_pct: reg.nuclear_pct,
+          gas_pct: reg.gas_pct,
+          imports_pct: reg.imports_pct,
+          biomass_pct: reg.biomass_pct,
+        });
+      };
+      rowEl.addEventListener("click", pick);
+      rowEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pick();
+        }
+      });
+    });
+  }
+
+  async function lookupPostcode(rawInput) {
+    const cleaned = rawInput.trim().toUpperCase().replace(/\s+/g, "");
+    if (!cleaned) {
+      renderLocalMixCard(null);
+      return;
+    }
+    // NESO API expects the outward postcode (e.g. CV21 from "CV21 3AA" or "CV21")
+    const outcode = cleaned.length > 4 ? cleaned.slice(0, cleaned.length - 3) : cleaned;
+    const btn = $("postcodeBtn");
+    btn.disabled = true;
+    btn.textContent = "…";
+    try {
+      const res = await fetch(`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(outcode)}`, {
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error(`Postcode "${outcode}" not found in GB grid`);
+      const json = await res.json();
+      const reg = json?.data?.[0];
+      const slot = reg?.data?.[0];
+      if (!reg || !slot) throw new Error(`No live reading for "${outcode}"`);
+
+      const mix = {};
+      (slot.generationmix || []).forEach((m) => {
+        mix[String(m.fuel).toLowerCase()] = Number(m.perc || 0);
+      });
+      const gVal = slot.intensity?.forecast;
+      const win = slot.from ? `${slot.from.slice(11, 16)}–${(slot.to || "").slice(11, 16)} UTC` : "live";
+
+      state.selectedRegion = reg.shortname;
+      if (state.data) renderRegions(state.data);
+      renderLocalMixCard({
+        title: `${outcode} · ${reg.shortname}`,
+        subtitle: `${reg.dnoregion} · Live ${win}`,
+        g: gVal,
+        wind_pct: mix.wind ?? 0,
+        solar_pct: mix.solar ?? 0,
+        nuclear_pct: mix.nuclear ?? 0,
+        gas_pct: mix.gas ?? 0,
+        imports_pct: mix.imports ?? 0,
+        biomass_pct: mix.biomass ?? 0,
+      });
+    } catch (err) {
+      renderLocalMixCard({ error: err.message || "Enter a valid GB outward postcode (e.g. CV21, SW1A, EH1)." });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Check";
+    }
   }
 
   function renderAccuracy(d) {
@@ -420,6 +538,22 @@
         if (state.data) renderWastedFarms(state.data);
       });
     });
+
+    const farmInput = $("farmSearchInput");
+    if (farmInput) {
+      farmInput.addEventListener("input", (e) => {
+        state.farmQuery = e.target.value || "";
+        if (state.data) renderWastedFarms(state.data);
+      });
+    }
+
+    const pcForm = $("postcodeForm");
+    if (pcForm) {
+      pcForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        lookupPostcode($("postcodeInput").value || "");
+      });
+    }
   }
 
   async function init() {
