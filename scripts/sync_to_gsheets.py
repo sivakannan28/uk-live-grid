@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
-Optional zero-cost bridge: sync data/*.csv into a Google Sheet so Tableau Public Web
-can auto-refresh automatically every 24 hours ($0.00).
+Optional bridge: sync data/*.csv into a Google Sheet for automated daily refresh.
 
 Requires two environment variables (or GitHub Actions Secrets):
   - GOOGLE_SHEET_ID: Target Google Sheet ID (from its URL)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-UK Live Grid, Fuel Mix & Wasted Energy Pipeline (GitHub Actions + GitHub Pages, $0.00).
+UK Live Grid, Fuel Mix & Wasted Energy Pipeline (GitHub Actions + GitHub Pages).
 
 Pulls official free, zero-auth UK feeds every hour from:
   1. NESO Carbon Intensity API:
