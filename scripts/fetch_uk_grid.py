@@ -132,7 +132,7 @@ def parse_iso_utc(raw: str) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def fmt_tableau_dt(dt: datetime) -> str:
+def fmt_utc_dt(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
@@ -197,7 +197,7 @@ def fetch_neso_forecast_24h(now_utc: datetime) -> dict[str, Any]:
             dt_to = parse_iso_utc(r["to"])
             slots.append(
                 {
-                    "from_utc": fmt_tableau_dt(dt_from),
+                    "from_utc": fmt_utc_dt(dt_from),
                     "label": f"{dt_from.strftime('%H:%M')}–{dt_to.strftime('%H:%M')} UTC",
                     "short_time": dt_from.strftime("%H:%M"),
                     "intensity_g_kwh": round(float(val), 1),
@@ -325,7 +325,7 @@ def fetch_elexon_curtailment(
             avg_price = (cost_gbp / mwh) if mwh > 0 else 0.0
             farm_rows.append(
                 {
-                    "timestamp_utc": fmt_tableau_dt(st_dt),
+                    "timestamp_utc": fmt_utc_dt(st_dt),
                     "settlement_date": s_date,
                     "settlement_period": sp,
                     "bm_unit": bmu,
@@ -387,7 +387,7 @@ def fetch_neso_intensity_history(start_dt: datetime, end_dt: datetime) -> dict[d
 def fetch_neso_regions() -> tuple[list[dict[str, Any]], float | None]:
     payload = fetch_json("https://api.carbonintensity.org.uk/regional", timeout=20)
     block = payload.get("data", [{}])[0]
-    ts_utc = fmt_tableau_dt(parse_iso_utc(block["from"])) if block.get("from") else fmt_tableau_dt(datetime.now(timezone.utc))
+    ts_utc = fmt_utc_dt(parse_iso_utc(block["from"])) if block.get("from") else fmt_utc_dt(datetime.now(timezone.utc))
     rows: list[dict[str, Any]] = []
     london_intensity: float | None = None
 
@@ -719,7 +719,7 @@ def run_pipeline() -> dict[str, Any]:
 
         ts_rows.append(
             {
-                "timestamp_utc": fmt_tableau_dt(dt),
+                "timestamp_utc": fmt_utc_dt(dt),
                 "settlement_date": dt.strftime("%Y-%m-%d"),
                 "settlement_period": entry["settlement_period"],
                 "is_current_hour": "TRUE" if dt in latest_two_gen_dts else "FALSE",
@@ -765,7 +765,7 @@ def run_pipeline() -> dict[str, Any]:
 
     fuel_mix_csv_rows = [
         {
-            "updated_utc": fmt_tableau_dt(latest_gen_dt),
+            "updated_utc": fmt_utc_dt(latest_gen_dt),
             "hour_window_utc": current_hour_window,
             "fuel_code": item["code"],
             "fuel_name": item["name"],
@@ -875,7 +875,7 @@ def run_pipeline() -> dict[str, Any]:
     }
 
     kpi_row = {
-        "updated_utc": fmt_tableau_dt(now_utc),
+        "updated_utc": fmt_utc_dt(now_utc),
         "snapshot_hour_utc": now_utc.strftime("%Y-%m-%d %H:00:00"),
         "generation_hour_window_utc": current_hour_window,
         "curtailment_hour_window_utc": curtail_hour_label,
