@@ -1,0 +1,1746 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook source-build="2024.1.0 (20241.24.0312.0340)" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="Current Hour KPIs" inline="true" name="federated.kpis" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="current_hour_kpis" name="textscan.kpis">
+            <connection class="textscan" directory="../data" filename="current_hour_kpis.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.kpis" name="current_hour_kpis.csv" table="[current_hour_kpis#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_GB" separator=",">
+            <column datatype="datetime" name="updated_utc" ordinal="0" />
+            <column datatype="datetime" name="snapshot_hour_utc" ordinal="1" />
+            <column datatype="string" name="generation_hour_window_utc" ordinal="2" />
+            <column datatype="string" name="curtailment_hour_window_utc" ordinal="3" />
+            <column datatype="date" name="settlement_date" ordinal="4" />
+            <column datatype="integer" name="settlement_period" ordinal="5" />
+            <column datatype="real" name="gb_carbon_intensity_g_kwh" ordinal="6" />
+            <column datatype="string" name="gb_intensity_index" ordinal="7" />
+            <column datatype="real" name="london_carbon_intensity_g_kwh" ordinal="8" />
+            <column datatype="real" name="total_generation_gw" ordinal="9" />
+            <column datatype="real" name="wind_gw" ordinal="10" />
+            <column datatype="real" name="solar_gw" ordinal="11" />
+            <column datatype="real" name="nuclear_gw" ordinal="12" />
+            <column datatype="real" name="gas_gw" ordinal="13" />
+            <column datatype="real" name="imports_net_gw" ordinal="14" />
+            <column datatype="real" name="clean_share_pct" ordinal="15" />
+            <column datatype="real" name="grid_frequency_hz" ordinal="16" />
+            <column datatype="real" name="system_price_gbp_mwh" ordinal="17" />
+            <column datatype="real" name="wasted_wind_current_hour_mwh" ordinal="18" />
+            <column datatype="real" name="wasted_other_clean_current_hour_mwh" ordinal="19" />
+            <column datatype="real" name="wasted_wind_current_hour_gbp" ordinal="20" />
+            <column datatype="real" name="wasted_wind_current_hour_paid_gbp" ordinal="21" />
+            <column datatype="integer" name="curtailed_wind_farms_current_hour" ordinal="22" />
+            <column datatype="integer" name="homes_could_power_current_hour" ordinal="23" />
+            <column datatype="real" name="wasted_wind_24h_mwh" ordinal="24" />
+            <column datatype="real" name="wasted_wind_24h_gbp" ordinal="25" />
+            <column datatype="real" name="wasted_wind_24h_paid_gbp" ordinal="26" />
+            <column datatype="integer" name="homes_could_power_24h" ordinal="27" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>updated_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[updated_utc]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>updated_utc</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>snapshot_hour_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[snapshot_hour_utc]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>snapshot_hour_utc</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>generation_hour_window_utc</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[generation_hour_window_utc]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>generation_hour_window_utc</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>curtailment_hour_window_utc</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[curtailment_hour_window_utc]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>curtailment_hour_window_utc</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>settlement_date</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[settlement_date]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>settlement_date</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>settlement_period</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[settlement_period]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>settlement_period</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gb_carbon_intensity_g_kwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[gb_carbon_intensity_g_kwh]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>gb_carbon_intensity_g_kwh</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gb_intensity_index</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[gb_intensity_index]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>gb_intensity_index</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>london_carbon_intensity_g_kwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[london_carbon_intensity_g_kwh]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>london_carbon_intensity_g_kwh</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_generation_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_generation_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>total_generation_gw</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wind_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wind_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wind_gw</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>solar_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[solar_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>solar_gw</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>nuclear_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[nuclear_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>nuclear_gw</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gas_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[gas_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>gas_gw</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>imports_net_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[imports_net_gw]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>imports_net_gw</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>clean_share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[clean_share_pct]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>clean_share_pct</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>grid_frequency_hz</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[grid_frequency_hz]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>grid_frequency_hz</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>system_price_gbp_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[system_price_gbp_mwh]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>system_price_gbp_mwh</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_current_hour_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_current_hour_mwh]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_wind_current_hour_mwh</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_other_clean_current_hour_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_other_clean_current_hour_mwh]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_other_clean_current_hour_mwh</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_current_hour_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_current_hour_gbp]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_wind_current_hour_gbp</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_current_hour_paid_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_current_hour_paid_gbp]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_wind_current_hour_paid_gbp</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>curtailed_wind_farms_current_hour</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[curtailed_wind_farms_current_hour]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>curtailed_wind_farms_current_hour</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>homes_could_power_current_hour</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[homes_could_power_current_hour]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>homes_could_power_current_hour</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_24h_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_24h_mwh]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_wind_24h_mwh</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_24h_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_24h_gbp]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_wind_24h_gbp</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_24h_paid_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_24h_paid_gbp]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>wasted_wind_24h_paid_gbp</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>homes_could_power_24h</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[homes_could_power_24h]</local-name>
+            <parent-name>[current_hour_kpis#csv]</parent-name>
+            <remote-alias>homes_could_power_24h</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Updated UTC" datatype="datetime" name="[updated_utc]" role="dimension" type="ordinal" />
+      <column caption="Snapshot Hour UTC" datatype="datetime" name="[snapshot_hour_utc]" role="dimension" type="ordinal" />
+      <column caption="Generation Hour" datatype="string" name="[generation_hour_window_utc]" role="dimension" type="nominal" />
+      <column caption="Curtailment Hour" datatype="string" name="[curtailment_hour_window_utc]" role="dimension" type="nominal" />
+      <column caption="Settlement Date" datatype="date" name="[settlement_date]" role="dimension" type="ordinal" />
+      <column caption="Settlement Period" datatype="integer" name="[settlement_period]" role="dimension" type="ordinal" />
+      <column caption="GB Carbon Intensity (g/kWh)" datatype="real" name="[gb_carbon_intensity_g_kwh]" role="measure" type="quantitative" />
+      <column caption="GB Grid Status" datatype="string" name="[gb_intensity_index]" role="dimension" type="nominal" />
+      <column caption="London Carbon Intensity (g/kWh)" datatype="real" name="[london_carbon_intensity_g_kwh]" role="measure" type="quantitative" />
+      <column caption="Total Generation (GW)" datatype="real" name="[total_generation_gw]" role="measure" type="quantitative" />
+      <column caption="Wind (GW)" datatype="real" name="[wind_gw]" role="measure" type="quantitative" />
+      <column caption="Solar (GW)" datatype="real" name="[solar_gw]" role="measure" type="quantitative" />
+      <column caption="Nuclear (GW)" datatype="real" name="[nuclear_gw]" role="measure" type="quantitative" />
+      <column caption="Natural Gas (GW)" datatype="real" name="[gas_gw]" role="measure" type="quantitative" />
+      <column caption="Net Imports (GW)" datatype="real" name="[imports_net_gw]" role="measure" type="quantitative" />
+      <column caption="Clean Share (%)" datatype="real" name="[clean_share_pct]" role="measure" type="quantitative" />
+      <column caption="Grid Frequency (Hz)" datatype="real" name="[grid_frequency_hz]" role="measure" type="quantitative" />
+      <column caption="System Price (£/MWh)" datatype="real" name="[system_price_gbp_mwh]" role="measure" type="quantitative" />
+      <column caption="Wasted Wind This Hour (MWh)" datatype="real" name="[wasted_wind_current_hour_mwh]" role="measure" type="quantitative" />
+      <column caption="Wasted Other Clean (MWh)" datatype="real" name="[wasted_other_clean_current_hour_mwh]" role="measure" type="quantitative" />
+      <column caption="Wasted Wind Net Cost This Hour (£)" datatype="real" name="[wasted_wind_current_hour_gbp]" role="measure" type="quantitative" />
+      <column caption="Paid to Turn Off Wind This Hour (£)" datatype="real" name="[wasted_wind_current_hour_paid_gbp]" role="measure" type="quantitative" />
+      <column caption="Curtailed Wind Farms (Current Hr)" datatype="integer" name="[curtailed_wind_farms_current_hour]" role="measure" type="quantitative" />
+      <column caption="UK Homes Equivalent (Current Hr)" datatype="integer" name="[homes_could_power_current_hour]" role="measure" type="quantitative" />
+      <column caption="Wasted Wind 24h (MWh)" datatype="real" name="[wasted_wind_24h_mwh]" role="measure" type="quantitative" />
+      <column caption="Wasted Wind 24h Net Cost (£)" datatype="real" name="[wasted_wind_24h_gbp]" role="measure" type="quantitative" />
+      <column caption="Paid to Turn Off Wind 24h (£)" datatype="real" name="[wasted_wind_24h_paid_gbp]" role="measure" type="quantitative" />
+      <column caption="UK Homes Equivalent (24h)" datatype="integer" name="[homes_could_power_24h]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Current Hour Fuel Mix" inline="true" name="federated.fuel" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="fuel_mix_current" name="textscan.fuel">
+            <connection class="textscan" directory="../data" filename="fuel_mix_current.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.fuel" name="fuel_mix_current.csv" table="[fuel_mix_current#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_GB" separator=",">
+            <column datatype="datetime" name="updated_utc" ordinal="0" />
+            <column datatype="string" name="hour_window_utc" ordinal="1" />
+            <column datatype="string" name="fuel_code" ordinal="2" />
+            <column datatype="string" name="fuel_name" ordinal="3" />
+            <column datatype="string" name="category" ordinal="4" />
+            <column datatype="string" name="is_clean" ordinal="5" />
+            <column datatype="real" name="generation_mw" ordinal="6" />
+            <column datatype="real" name="generation_gw" ordinal="7" />
+            <column datatype="real" name="share_pct" ordinal="8" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>updated_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[updated_utc]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>updated_utc</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>hour_window_utc</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[hour_window_utc]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>hour_window_utc</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>fuel_code</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fuel_code]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>fuel_code</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>fuel_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[fuel_name]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>fuel_name</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>category</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[category]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>category</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>is_clean</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[is_clean]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>is_clean</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>generation_mw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[generation_mw]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>generation_mw</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>generation_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[generation_gw]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>generation_gw</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[share_pct]</local-name>
+            <parent-name>[fuel_mix_current#csv]</parent-name>
+            <remote-alias>share_pct</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Updated UTC" datatype="datetime" name="[updated_utc]" role="dimension" type="ordinal" />
+      <column caption="Hour Window UTC" datatype="string" name="[hour_window_utc]" role="dimension" type="nominal" />
+      <column caption="Fuel Code" datatype="string" name="[fuel_code]" role="dimension" type="nominal" />
+      <column caption="Fuel Source" datatype="string" name="[fuel_name]" role="dimension" type="nominal" />
+      <column caption="Category" datatype="string" name="[category]" role="dimension" type="nominal" />
+      <column caption="Clean vs Fossil" datatype="string" name="[is_clean]" role="dimension" type="nominal" />
+      <column caption="Generation (MW)" datatype="real" name="[generation_mw]" role="measure" type="quantitative" />
+      <column caption="Generation (GW)" datatype="real" name="[generation_gw]" role="measure" type="quantitative" />
+      <column caption="Share (%)" datatype="real" name="[share_pct]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="24h Grid &amp; Curtailment Timeseries" inline="true" name="federated.ts" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="grid_timeseries_24h" name="textscan.ts">
+            <connection class="textscan" directory="../data" filename="grid_timeseries_24h.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.ts" name="grid_timeseries_24h.csv" table="[grid_timeseries_24h#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_GB" separator=",">
+            <column datatype="datetime" name="timestamp_utc" ordinal="0" />
+            <column datatype="date" name="settlement_date" ordinal="1" />
+            <column datatype="integer" name="settlement_period" ordinal="2" />
+            <column datatype="string" name="is_current_hour" ordinal="3" />
+            <column datatype="string" name="is_latest_curtail_hour" ordinal="4" />
+            <column datatype="real" name="gb_intensity_g_kwh" ordinal="5" />
+            <column datatype="string" name="gb_intensity_index" ordinal="6" />
+            <column datatype="real" name="total_generation_gw" ordinal="7" />
+            <column datatype="real" name="wind_gw" ordinal="8" />
+            <column datatype="real" name="solar_gw" ordinal="9" />
+            <column datatype="real" name="nuclear_gw" ordinal="10" />
+            <column datatype="real" name="gas_gw" ordinal="11" />
+            <column datatype="real" name="biomass_gw" ordinal="12" />
+            <column datatype="real" name="hydro_gw" ordinal="13" />
+            <column datatype="real" name="imports_net_gw" ordinal="14" />
+            <column datatype="real" name="other_gw" ordinal="15" />
+            <column datatype="real" name="clean_share_pct" ordinal="16" />
+            <column datatype="real" name="wasted_wind_mwh" ordinal="17" />
+            <column datatype="real" name="wasted_other_clean_mwh" ordinal="18" />
+            <column datatype="real" name="wasted_clean_total_mwh" ordinal="19" />
+            <column datatype="real" name="wasted_wind_gbp" ordinal="20" />
+            <column datatype="real" name="wasted_wind_paid_gbp" ordinal="21" />
+            <column datatype="real" name="wind_curtailment_rate_pct" ordinal="22" />
+            <column datatype="integer" name="wind_farms_curtailed" ordinal="23" />
+            <column datatype="real" name="system_price_gbp_mwh" ordinal="24" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>timestamp_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[timestamp_utc]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>timestamp_utc</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>settlement_date</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[settlement_date]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>settlement_date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>settlement_period</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[settlement_period]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>settlement_period</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>is_current_hour</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[is_current_hour]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>is_current_hour</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>is_latest_curtail_hour</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[is_latest_curtail_hour]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>is_latest_curtail_hour</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gb_intensity_g_kwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[gb_intensity_g_kwh]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>gb_intensity_g_kwh</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gb_intensity_index</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[gb_intensity_index]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>gb_intensity_index</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_generation_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_generation_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>total_generation_gw</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wind_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wind_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wind_gw</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>solar_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[solar_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>solar_gw</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>nuclear_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[nuclear_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>nuclear_gw</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gas_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[gas_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>gas_gw</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>biomass_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[biomass_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>biomass_gw</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>hydro_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[hydro_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>hydro_gw</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>imports_net_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[imports_net_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>imports_net_gw</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>other_gw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[other_gw]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>other_gw</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>clean_share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[clean_share_pct]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>clean_share_pct</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_mwh]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wasted_wind_mwh</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_other_clean_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_other_clean_mwh]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wasted_other_clean_mwh</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_clean_total_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_clean_total_mwh]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wasted_clean_total_mwh</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_gbp]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wasted_wind_gbp</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wasted_wind_paid_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wasted_wind_paid_gbp]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wasted_wind_paid_gbp</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wind_curtailment_rate_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wind_curtailment_rate_pct]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wind_curtailment_rate_pct</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wind_farms_curtailed</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[wind_farms_curtailed]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>wind_farms_curtailed</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>system_price_gbp_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[system_price_gbp_mwh]</local-name>
+            <parent-name>[grid_timeseries_24h#csv]</parent-name>
+            <remote-alias>system_price_gbp_mwh</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Timestamp UTC" datatype="datetime" name="[timestamp_utc]" role="dimension" type="quantitative" />
+      <column caption="Settlement Date" datatype="date" name="[settlement_date]" role="dimension" type="ordinal" />
+      <column caption="Settlement Period" datatype="integer" name="[settlement_period]" role="dimension" type="ordinal" />
+      <column caption="Is Current Hour" datatype="string" name="[is_current_hour]" role="dimension" type="nominal" />
+      <column caption="Is Latest Curtail Hour" datatype="string" name="[is_latest_curtail_hour]" role="dimension" type="nominal" />
+      <column caption="GB Carbon Intensity (g/kWh)" datatype="real" name="[gb_intensity_g_kwh]" role="measure" type="quantitative" />
+      <column caption="Grid Index" datatype="string" name="[gb_intensity_index]" role="dimension" type="nominal" />
+      <column caption="Total Generation (GW)" datatype="real" name="[total_generation_gw]" role="measure" type="quantitative" />
+      <column caption="Wind (GW)" datatype="real" name="[wind_gw]" role="measure" type="quantitative" />
+      <column caption="Solar (GW)" datatype="real" name="[solar_gw]" role="measure" type="quantitative" />
+      <column caption="Nuclear (GW)" datatype="real" name="[nuclear_gw]" role="measure" type="quantitative" />
+      <column caption="Gas (GW)" datatype="real" name="[gas_gw]" role="measure" type="quantitative" />
+      <column caption="Biomass (GW)" datatype="real" name="[biomass_gw]" role="measure" type="quantitative" />
+      <column caption="Hydro (GW)" datatype="real" name="[hydro_gw]" role="measure" type="quantitative" />
+      <column caption="Net Imports (GW)" datatype="real" name="[imports_net_gw]" role="measure" type="quantitative" />
+      <column caption="Other (GW)" datatype="real" name="[other_gw]" role="measure" type="quantitative" />
+      <column caption="Clean Share (%)" datatype="real" name="[clean_share_pct]" role="measure" type="quantitative" />
+      <column caption="Wasted Wind (MWh)" datatype="real" name="[wasted_wind_mwh]" role="measure" type="quantitative" />
+      <column caption="Wasted Other Clean (MWh)" datatype="real" name="[wasted_other_clean_mwh]" role="measure" type="quantitative" />
+      <column caption="Total Wasted Clean (MWh)" datatype="real" name="[wasted_clean_total_mwh]" role="measure" type="quantitative" />
+      <column caption="Wasted Wind Net Cost (£)" datatype="real" name="[wasted_wind_gbp]" role="measure" type="quantitative" />
+      <column caption="Paid to Turn Off Wind (£)" datatype="real" name="[wasted_wind_paid_gbp]" role="measure" type="quantitative" />
+      <column caption="Wind Curtailment Rate (%)" datatype="real" name="[wind_curtailment_rate_pct]" role="measure" type="quantitative" />
+      <column caption="Wind Farms Curtailed" datatype="integer" name="[wind_farms_curtailed]" role="measure" type="quantitative" />
+      <column caption="System Price (£/MWh)" datatype="real" name="[system_price_gbp_mwh]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="Wasted Wind by Farm" inline="true" name="federated.farms" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="wasted_wind_farms" name="textscan.farms">
+            <connection class="textscan" directory="../data" filename="wasted_wind_farms.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.farms" name="wasted_wind_farms.csv" table="[wasted_wind_farms#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_GB" separator=",">
+            <column datatype="datetime" name="timestamp_utc" ordinal="0" />
+            <column datatype="date" name="settlement_date" ordinal="1" />
+            <column datatype="integer" name="settlement_period" ordinal="2" />
+            <column datatype="string" name="is_latest_hour" ordinal="3" />
+            <column datatype="string" name="bm_unit" ordinal="4" />
+            <column datatype="string" name="ng_bm_unit" ordinal="5" />
+            <column datatype="string" name="wind_farm_name" ordinal="6" />
+            <column datatype="real" name="capacity_mw" ordinal="7" />
+            <column datatype="real" name="curtailed_mwh" ordinal="8" />
+            <column datatype="real" name="constraint_cost_gbp" ordinal="9" />
+            <column datatype="real" name="avg_bid_price_gbp_mwh" ordinal="10" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>timestamp_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[timestamp_utc]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>timestamp_utc</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>settlement_date</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[settlement_date]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>settlement_date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>settlement_period</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[settlement_period]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>settlement_period</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>is_latest_hour</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[is_latest_hour]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>is_latest_hour</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>bm_unit</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bm_unit]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>bm_unit</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>ng_bm_unit</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[ng_bm_unit]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>ng_bm_unit</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wind_farm_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[wind_farm_name]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>wind_farm_name</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>capacity_mw</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[capacity_mw]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>capacity_mw</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>curtailed_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[curtailed_mwh]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>curtailed_mwh</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>constraint_cost_gbp</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[constraint_cost_gbp]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>constraint_cost_gbp</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_bid_price_gbp_mwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_bid_price_gbp_mwh]</local-name>
+            <parent-name>[wasted_wind_farms#csv]</parent-name>
+            <remote-alias>avg_bid_price_gbp_mwh</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Timestamp UTC" datatype="datetime" name="[timestamp_utc]" role="dimension" type="ordinal" />
+      <column caption="Settlement Date" datatype="date" name="[settlement_date]" role="dimension" type="ordinal" />
+      <column caption="Settlement Period" datatype="integer" name="[settlement_period]" role="dimension" type="ordinal" />
+      <column caption="Latest Settled Hour" datatype="string" name="[is_latest_hour]" role="dimension" type="nominal" />
+      <column caption="BM Unit" datatype="string" name="[bm_unit]" role="dimension" type="nominal" />
+      <column caption="National Grid Unit" datatype="string" name="[ng_bm_unit]" role="dimension" type="nominal" />
+      <column caption="Wind Farm" datatype="string" name="[wind_farm_name]" role="dimension" type="nominal" />
+      <column caption="Capacity (MW)" datatype="real" name="[capacity_mw]" role="measure" type="quantitative" />
+      <column caption="Curtailed Wind (MWh)" datatype="real" name="[curtailed_mwh]" role="measure" type="quantitative" />
+      <column caption="Constraint Cost (£)" datatype="real" name="[constraint_cost_gbp]" role="measure" type="quantitative" />
+      <column caption="Avg Bid Price (£/MWh)" datatype="real" name="[avg_bid_price_gbp_mwh]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+    <datasource caption="UK Regional Carbon" inline="true" name="federated.regions" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="regional_carbon_current" name="textscan.regions">
+            <connection class="textscan" directory="../data" filename="regional_carbon_current.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.regions" name="regional_carbon_current.csv" table="[regional_carbon_current#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_GB" separator=",">
+            <column datatype="datetime" name="updated_utc" ordinal="0" />
+            <column datatype="integer" name="region_id" ordinal="1" />
+            <column datatype="string" name="region_name" ordinal="2" />
+            <column datatype="string" name="dno_region" ordinal="3" />
+            <column datatype="real" name="intensity_g_kwh" ordinal="4" />
+            <column datatype="string" name="intensity_index" ordinal="5" />
+            <column datatype="real" name="wind_pct" ordinal="6" />
+            <column datatype="real" name="solar_pct" ordinal="7" />
+            <column datatype="real" name="nuclear_pct" ordinal="8" />
+            <column datatype="real" name="gas_pct" ordinal="9" />
+            <column datatype="real" name="imports_pct" ordinal="10" />
+            <column datatype="real" name="biomass_pct" ordinal="11" />
+            <column datatype="real" name="hydro_pct" ordinal="12" />
+            <column datatype="real" name="clean_share_pct" ordinal="13" />
+            <column datatype="real" name="latitude" ordinal="14" />
+            <column datatype="real" name="longitude" ordinal="15" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>updated_utc</remote-name>
+            <remote-type>135</remote-type>
+            <local-name>[updated_utc]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>updated_utc</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>datetime</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>region_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[region_id]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>region_id</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>region_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[region_name]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>region_name</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>dno_region</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[dno_region]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>dno_region</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>intensity_g_kwh</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[intensity_g_kwh]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>intensity_g_kwh</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>intensity_index</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[intensity_index]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>intensity_index</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>wind_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wind_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>wind_pct</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>solar_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[solar_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>solar_pct</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>nuclear_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[nuclear_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>nuclear_pct</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>gas_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[gas_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>gas_pct</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>imports_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[imports_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>imports_pct</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>biomass_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[biomass_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>biomass_pct</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>hydro_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[hydro_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>hydro_pct</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>clean_share_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[clean_share_pct]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>clean_share_pct</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>latitude</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[latitude]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>latitude</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>longitude</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[longitude]</local-name>
+            <parent-name>[regional_carbon_current#csv]</parent-name>
+            <remote-alias>longitude</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="Updated UTC" datatype="datetime" name="[updated_utc]" role="dimension" type="ordinal" />
+      <column caption="Region ID" datatype="integer" name="[region_id]" role="dimension" type="ordinal" />
+      <column caption="Region" datatype="string" name="[region_name]" role="dimension" type="nominal" />
+      <column caption="DNO Operator" datatype="string" name="[dno_region]" role="dimension" type="nominal" />
+      <column caption="Carbon Intensity (g/kWh)" datatype="real" name="[intensity_g_kwh]" role="measure" type="quantitative" />
+      <column caption="Grid Status" datatype="string" name="[intensity_index]" role="dimension" type="nominal" />
+      <column caption="Wind (%)" datatype="real" name="[wind_pct]" role="measure" type="quantitative" />
+      <column caption="Solar (%)" datatype="real" name="[solar_pct]" role="measure" type="quantitative" />
+      <column caption="Nuclear (%)" datatype="real" name="[nuclear_pct]" role="measure" type="quantitative" />
+      <column caption="Gas (%)" datatype="real" name="[gas_pct]" role="measure" type="quantitative" />
+      <column caption="Imports (%)" datatype="real" name="[imports_pct]" role="measure" type="quantitative" />
+      <column caption="Biomass (%)" datatype="real" name="[biomass_pct]" role="measure" type="quantitative" />
+      <column caption="Hydro (%)" datatype="real" name="[hydro_pct]" role="measure" type="quantitative" />
+      <column caption="Clean Share (%)" datatype="real" name="[clean_share_pct]" role="measure" type="quantitative" />
+      <column caption="Latitude" datatype="real" name="[latitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Latitude]" />
+      <column caption="Longitude" datatype="real" name="[longitude]" role="measure" type="quantitative" semantic-role="[Geographical].[Longitude]" />
+      <layout dim-ordering="alphabetic" dim-percentage="0.5" measure-ordering="alphabetic" measure-percentage="0.4" show-structure="true" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Current Hour KPIs">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">UK Live Grid Vitals &amp; Wasted Wind — Current Hour</run>
+            <run>
+</run>
+            <run fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">Sources: NESO Carbon Intensity · Elexon Insights (BMRS) · Sheffield Solar PV Live</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Current Hour KPIs" name="federated.kpis" />
+          </datasources>
+          <datasource-dependencies datasource="federated.kpis">
+            <column caption="Generation Hour" datatype="string" name="[generation_hour_window_utc]" role="dimension" type="nominal" />
+            <column-instance column="[generation_hour_window_utc]" derivation="Attribute" name="[attr:generation_hour_window_utc:nk]" pivot="key" type="nominal" />
+            <column caption="Curtailment Hour" datatype="string" name="[curtailment_hour_window_utc]" role="dimension" type="nominal" />
+            <column-instance column="[curtailment_hour_window_utc]" derivation="Attribute" name="[attr:curtailment_hour_window_utc:nk]" pivot="key" type="nominal" />
+            <column caption="GB Grid Status" datatype="string" name="[gb_intensity_index]" role="dimension" type="nominal" />
+            <column-instance column="[gb_intensity_index]" derivation="Attribute" name="[attr:gb_intensity_index:nk]" pivot="key" type="nominal" />
+            <column caption="GB Carbon Intensity (g/kWh)" datatype="real" name="[gb_carbon_intensity_g_kwh]" role="measure" type="quantitative" />
+            <column-instance column="[gb_carbon_intensity_g_kwh]" derivation="Sum" name="[sum:gb_carbon_intensity_g_kwh:qk]" pivot="key" type="quantitative" />
+            <column caption="London Carbon Intensity (g/kWh)" datatype="real" name="[london_carbon_intensity_g_kwh]" role="measure" type="quantitative" />
+            <column-instance column="[london_carbon_intensity_g_kwh]" derivation="Sum" name="[sum:london_carbon_intensity_g_kwh:qk]" pivot="key" type="quantitative" />
+            <column caption="Total Generation (GW)" datatype="real" name="[total_generation_gw]" role="measure" type="quantitative" />
+            <column-instance column="[total_generation_gw]" derivation="Sum" name="[sum:total_generation_gw:qk]" pivot="key" type="quantitative" />
+            <column caption="Clean Share (%)" datatype="real" name="[clean_share_pct]" role="measure" type="quantitative" />
+            <column-instance column="[clean_share_pct]" derivation="Sum" name="[sum:clean_share_pct:qk]" pivot="key" type="quantitative" />
+            <column caption="Grid Frequency (Hz)" datatype="real" name="[grid_frequency_hz]" role="measure" type="quantitative" />
+            <column-instance column="[grid_frequency_hz]" derivation="Sum" name="[sum:grid_frequency_hz:qk]" pivot="key" type="quantitative" />
+            <column caption="Wasted Wind This Hour (MWh)" datatype="real" name="[wasted_wind_current_hour_mwh]" role="measure" type="quantitative" />
+            <column-instance column="[wasted_wind_current_hour_mwh]" derivation="Sum" name="[sum:wasted_wind_current_hour_mwh:qk]" pivot="key" type="quantitative" />
+            <column caption="Paid to Turn Off Wind This Hour (£)" datatype="real" name="[wasted_wind_current_hour_paid_gbp]" role="measure" type="quantitative" />
+            <column-instance column="[wasted_wind_current_hour_paid_gbp]" derivation="Sum" name="[sum:wasted_wind_current_hour_paid_gbp:qk]" pivot="key" type="quantitative" />
+            <column caption="Curtailed Wind Farms (Current Hr)" datatype="integer" name="[curtailed_wind_farms_current_hour]" role="measure" type="quantitative" />
+            <column-instance column="[curtailed_wind_farms_current_hour]" derivation="Sum" name="[sum:curtailed_wind_farms_current_hour:qk]" pivot="key" type="quantitative" />
+            <column caption="Wasted Wind 24h (MWh)" datatype="real" name="[wasted_wind_24h_mwh]" role="measure" type="quantitative" />
+            <column-instance column="[wasted_wind_24h_mwh]" derivation="Sum" name="[sum:wasted_wind_24h_mwh:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="display-field-labels" scope="rows" value="false" />
+            <format attr="display-field-labels" scope="cols" value="false" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[federated.kpis].[attr:generation_hour_window_utc:nk]" />
+              <text column="[federated.kpis].[attr:curtailment_hour_window_utc:nk]" />
+              <text column="[federated.kpis].[attr:gb_intensity_index:nk]" />
+              <text column="[federated.kpis].[sum:gb_carbon_intensity_g_kwh:qk]" />
+              <text column="[federated.kpis].[sum:london_carbon_intensity_g_kwh:qk]" />
+              <text column="[federated.kpis].[sum:total_generation_gw:qk]" />
+              <text column="[federated.kpis].[sum:clean_share_pct:qk]" />
+              <text column="[federated.kpis].[sum:grid_frequency_hz:qk]" />
+              <text column="[federated.kpis].[sum:wasted_wind_current_hour_mwh:qk]" />
+              <text column="[federated.kpis].[sum:wasted_wind_current_hour_paid_gbp:qk]" />
+              <text column="[federated.kpis].[sum:curtailed_wind_farms_current_hour:qk]" />
+              <text column="[federated.kpis].[sum:wasted_wind_24h_mwh:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run bold="false" fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">GB GRID NOW   </run>
+                <run bold="true" fontcolor="#1F5B3A" fontname="Tableau Semibold" fontsize="16">&lt;[federated.kpis].[sum:gb_carbon_intensity_g_kwh:qk]&gt; g/kWh (&lt;[federated.kpis].[attr:gb_intensity_index:nk]&gt;)</run>
+                <run bold="false" fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">     |     LONDON   </run>
+                <run bold="true" fontcolor="#9A5B13" fontname="Tableau Semibold" fontsize="16">&lt;[federated.kpis].[sum:london_carbon_intensity_g_kwh:qk]&gt; g/kWh</run>
+                <run bold="false" fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">     |     DEMAND   </run>
+                <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="15">&lt;[federated.kpis].[sum:total_generation_gw:qk]&gt; GW (&lt;[federated.kpis].[sum:clean_share_pct:qk]&gt;% Clean)</run>
+                <run bold="false" fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">     |     FREQ   </run>
+                <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">&lt;[federated.kpis].[sum:grid_frequency_hz:qk]&gt; Hz
+</run>
+                <run bold="false" fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">WASTED WIND (&lt;[federated.kpis].[attr:curtailment_hour_window_utc:nk]&gt;)   </run>
+                <run bold="true" fontcolor="#B43E2E" fontname="Tableau Semibold" fontsize="16">&lt;[federated.kpis].[sum:wasted_wind_current_hour_mwh:qk]&gt; MWh</run>
+                <run bold="false" fontcolor="#5B6B62" fontname="Tableau Book" fontsize="10">  (£&lt;[federated.kpis].[sum:wasted_wind_current_hour_paid_gbp:qk]&gt; paid across &lt;[federated.kpis].[sum:curtailed_wind_farms_current_hour:qk]&gt; wind farms)     |     24H WASTED WIND   </run>
+                <run bold="true" fontcolor="#B43E2E" fontname="Tableau Semibold" fontsize="14">&lt;[federated.kpis].[sum:wasted_wind_24h_mwh:qk]&gt; MWh</run>
+              </formatted-text>
+            </customized-label>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name="Current Hour Fuel Mix">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">Current Hour UK Fuel Mix (GW &amp; Share %)</run>
+            <run>
+</run>
+            <run fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">Elexon Generation Outturn + Sheffield Embedded Solar</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Current Hour Fuel Mix" name="federated.fuel" />
+          </datasources>
+          <datasource-dependencies datasource="federated.fuel">
+            <column caption="Fuel Source" datatype="string" name="[fuel_name]" role="dimension" type="nominal" />
+            <column caption="Category" datatype="string" name="[category]" role="dimension" type="nominal" />
+            <column caption="Generation (GW)" datatype="real" name="[generation_gw]" role="measure" type="quantitative" />
+            <column caption="Share (%)" datatype="real" name="[share_pct]" role="measure" type="quantitative" />
+            <column-instance column="[fuel_name]" derivation="None" name="[none:fuel_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[category]" derivation="None" name="[none:category:nk]" pivot="key" type="nominal" />
+            <column-instance column="[generation_gw]" derivation="Sum" name="[sum:generation_gw:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[share_pct]" derivation="Sum" name="[sum:share_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <sort class="computed" column="[federated.fuel].[none:fuel_name:nk]" direction="DESC" using="[federated.fuel].[sum:generation_gw:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <encoding attr="color" field="[federated.fuel].[none:category:nk]" type="palette">
+              <map to="#2E7D4F">
+                <bucket>"Renewable"</bucket>
+              </map>
+              <map to="#2B6CB0">
+                <bucket>"Low Carbon"</bucket>
+              </map>
+              <map to="#D97724">
+                <bucket>"Interconnector"</bucket>
+              </map>
+              <map to="#9B3D5E">
+                <bucket>"Fossil"</bucket>
+              </map>
+              <map to="#319795">
+                <bucket>"Storage"</bucket>
+              </map>
+              <map to="#718096">
+                <bucket>"Other"</bucket>
+              </map>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.fuel].[none:category:nk]" />
+              <text column="[federated.fuel].[sum:generation_gw:qk]" />
+              <text column="[federated.fuel].[sum:share_pct:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontsize="9">&lt;[federated.fuel].[sum:generation_gw:qk]&gt; GW (&lt;[federated.fuel].[sum:share_pct:qk]&gt;%)</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.fuel].[none:fuel_name:nk]</rows>
+        <cols>[federated.fuel].[sum:generation_gw:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="24h Grid vs Wasted Wind">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">24-Hour UK Grid Carbon Intensity, Wind Output &amp; Wasted Wind</run>
+            <run>
+</run>
+            <run fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">Synchronized 30-min timeline — watch how wind curtailment spikes when wind surges past grid capacity</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="24h Grid &amp; Curtailment Timeseries" name="federated.ts" />
+          </datasources>
+          <datasource-dependencies datasource="federated.ts">
+            <column caption="Timestamp UTC" datatype="datetime" name="[timestamp_utc]" role="dimension" type="quantitative" />
+            <column caption="GB Carbon Intensity (g/kWh)" datatype="real" name="[gb_intensity_g_kwh]" role="measure" type="quantitative" />
+            <column caption="Wind (GW)" datatype="real" name="[wind_gw]" role="measure" type="quantitative" />
+            <column caption="Wasted Wind (MWh)" datatype="real" name="[wasted_wind_mwh]" role="measure" type="quantitative" />
+            <column caption="Wind Curtailment Rate (%)" datatype="real" name="[wind_curtailment_rate_pct]" role="measure" type="quantitative" />
+            <column caption="System Price (£/MWh)" datatype="real" name="[system_price_gbp_mwh]" role="measure" type="quantitative" />
+            <column-instance column="[timestamp_utc]" derivation="None" name="[none:timestamp_utc:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[gb_intensity_g_kwh]" derivation="Avg" name="[avg:gb_intensity_g_kwh:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wind_gw]" derivation="Avg" name="[avg:wind_gw:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wasted_wind_mwh]" derivation="Sum" name="[sum:wasted_wind_mwh:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wind_curtailment_rate_pct]" derivation="Avg" name="[avg:wind_curtailment_rate_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[system_price_gbp_mwh]" derivation="Avg" name="[avg:system_price_gbp_mwh:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane id="1" y-axis-name="[federated.ts].[avg:gb_intensity_g_kwh:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <tooltip column="[federated.ts].[avg:wind_curtailment_rate_pct:qk]" />
+              <tooltip column="[federated.ts].[avg:system_price_gbp_mwh:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#2C5282" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="2" y-axis-name="[federated.ts].[avg:wind_gw:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Area" />
+            <encodings>
+              <tooltip column="[federated.ts].[avg:wind_curtailment_rate_pct:qk]" />
+              <tooltip column="[federated.ts].[avg:system_price_gbp_mwh:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#2E7D4F" />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id="3" y-axis-name="[federated.ts].[sum:wasted_wind_mwh:qk]">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <tooltip column="[federated.ts].[avg:wind_curtailment_rate_pct:qk]" />
+              <tooltip column="[federated.ts].[avg:system_price_gbp_mwh:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#C53030" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.ts].[avg:gb_intensity_g_kwh:qk] + ([federated.ts].[avg:wind_gw:qk] + [federated.ts].[sum:wasted_wind_mwh:qk]))</rows>
+        <cols>[federated.ts].[none:timestamp_utc:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Wasted Wind by Farm">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">Curtailed Wind Farms (MWh &amp; £ Cost)</run>
+            <run>
+</run>
+            <run fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">Elexon BOAV accepted turn-downs — filterable by Latest Hour or Full 24h</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="Wasted Wind by Farm" name="federated.farms" />
+          </datasources>
+          <datasource-dependencies datasource="federated.farms">
+            <column caption="Wind Farm" datatype="string" name="[wind_farm_name]" role="dimension" type="nominal" />
+            <column caption="Latest Settled Hour" datatype="string" name="[is_latest_hour]" role="dimension" type="nominal" />
+            <column caption="Curtailed Wind (MWh)" datatype="real" name="[curtailed_mwh]" role="measure" type="quantitative" />
+            <column caption="Constraint Cost (£)" datatype="real" name="[constraint_cost_gbp]" role="measure" type="quantitative" />
+            <column-instance column="[wind_farm_name]" derivation="None" name="[none:wind_farm_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[is_latest_hour]" derivation="None" name="[none:is_latest_hour:nk]" pivot="key" type="nominal" />
+            <column-instance column="[curtailed_mwh]" derivation="Sum" name="[sum:curtailed_mwh:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[constraint_cost_gbp]" derivation="Sum" name="[sum:constraint_cost_gbp:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.farms].[none:is_latest_hour:nk]">
+            <groupfilter function="member" level="[none:is_latest_hour:nk]" member="&quot;TRUE&quot;" user:ui-domain="relevant" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <sort class="computed" column="[federated.farms].[none:wind_farm_name:nk]" direction="DESC" using="[federated.farms].[sum:curtailed_mwh:qk]" />
+          <slices>
+            <column>[federated.farms].[none:is_latest_hour:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <text column="[federated.farms].[sum:curtailed_mwh:qk]" />
+              <text column="[federated.farms].[sum:constraint_cost_gbp:qk]" />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontsize="9">&lt;[federated.farms].[sum:curtailed_mwh:qk]&gt; MWh (£&lt;[federated.farms].[sum:constraint_cost_gbp:qk]&gt;)</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#C53030" />
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.farms].[none:wind_farm_name:nk]</rows>
+        <cols>[federated.farms].[sum:curtailed_mwh:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="UK Regional Carbon">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">Live Regional Carbon Intensity Across GB (gCO₂/kWh)</run>
+            <run>
+</run>
+            <run fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">North Scotland (0 g) vs Southern England &amp; London</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="UK Regional Carbon" name="federated.regions" />
+          </datasources>
+          <datasource-dependencies datasource="federated.regions">
+            <column caption="Region" datatype="string" name="[region_name]" role="dimension" type="nominal" />
+            <column caption="Carbon Intensity (g/kWh)" datatype="real" name="[intensity_g_kwh]" role="measure" type="quantitative" />
+            <column caption="Wind (%)" datatype="real" name="[wind_pct]" role="measure" type="quantitative" />
+            <column caption="Imports (%)" datatype="real" name="[imports_pct]" role="measure" type="quantitative" />
+            <column caption="Gas (%)" datatype="real" name="[gas_pct]" role="measure" type="quantitative" />
+            <column-instance column="[region_name]" derivation="None" name="[none:region_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[intensity_g_kwh]" derivation="Avg" name="[avg:intensity_g_kwh:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[wind_pct]" derivation="Avg" name="[avg:wind_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[imports_pct]" derivation="Avg" name="[avg:imports_pct:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[gas_pct]" derivation="Avg" name="[avg:gas_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <sort class="computed" column="[federated.regions].[none:region_name:nk]" direction="ASC" using="[federated.regions].[avg:intensity_g_kwh:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <encoding attr="color" field="[federated.regions].[avg:intensity_g_kwh:qk]" palette="red_green_diverging_10_0" reverse="true" type="interpolated" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[federated.regions].[avg:intensity_g_kwh:qk]" />
+              <text column="[federated.regions].[avg:intensity_g_kwh:qk]" />
+              <tooltip column="[federated.regions].[avg:wind_pct:qk]" />
+              <tooltip column="[federated.regions].[avg:imports_pct:qk]" />
+              <tooltip column="[federated.regions].[avg:gas_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.regions].[none:region_name:nk]</rows>
+        <cols>[federated.regions].[avg:intensity_g_kwh:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="UK Regional Map">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold="true" fontcolor="#1B2A22" fontname="Tableau Semibold" fontsize="13">GB Regional Carbon Map (Live gCO₂/kWh)</run>
+            <run>
+</run>
+            <run fontcolor="#5B6B62" fontname="Tableau Book" fontsize="9">14 DNO regions — emerald = clean wind, red = fossil/import heavy</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="UK Regional Carbon" name="federated.regions" />
+          </datasources>
+          <datasource-dependencies datasource="federated.regions">
+            <column caption="Region" datatype="string" name="[region_name]" role="dimension" type="nominal" />
+            <column caption="Latitude" datatype="real" name="[latitude]" role="measure" type="quantitative" />
+            <column caption="Longitude" datatype="real" name="[longitude]" role="measure" type="quantitative" />
+            <column caption="Carbon Intensity (g/kWh)" datatype="real" name="[intensity_g_kwh]" role="measure" type="quantitative" />
+            <column-instance column="[region_name]" derivation="None" name="[none:region_name:nk]" pivot="key" type="nominal" />
+            <column-instance column="[latitude]" derivation="Avg" name="[avg:latitude:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[longitude]" derivation="Avg" name="[avg:longitude:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[intensity_g_kwh]" derivation="Avg" name="[avg:intensity_g_kwh:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <encoding attr="color" field="[federated.regions].[avg:intensity_g_kwh:qk]" palette="red_green_diverging_10_0" reverse="true" type="interpolated" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane>
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <lod column="[federated.regions].[none:region_name:nk]" />
+              <color column="[federated.regions].[avg:intensity_g_kwh:qk]" />
+              <size column="[federated.regions].[avg:intensity_g_kwh:qk]" />
+              <text column="[federated.regions].[none:region_name:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.regions].[avg:latitude:qk]</rows>
+        <cols>[federated.regions].[avg:longitude:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="UK Live Grid &amp; Wasted Energy">
+      <size maxheight="940" maxwidth="1440" minheight="940" minwidth="1440" />
+      <zones>
+        <zone h="100000" id="1" type="layout-basic" w="100000" x="0" y="0">
+          <zone h="98000" id="2" param="vert" type="layout-flow" w="98400" x="800" y="1000">
+            <zone h="18000" id="3" name="Current Hour KPIs" w="98400" x="800" y="1000" />
+            <zone h="44000" id="4" param="horz" type="layout-flow" w="98400" x="800" y="19000">
+              <zone h="44000" id="5" name="Current Hour Fuel Mix" w="46000" x="800" y="19000" />
+              <zone h="44000" id="6" name="24h Grid vs Wasted Wind" w="52400" x="46800" y="19000" />
+            </zone>
+            <zone h="36000" id="7" param="horz" type="layout-flow" w="98400" x="800" y="63000">
+              <zone h="36000" id="8" name="Wasted Wind by Farm" w="46000" x="800" y="63000" />
+              <zone h="36000" id="9" mode="checkdropdown" name="Wasted Wind by Farm" param="[federated.farms].[none:is_latest_hour:nk]" type="filter" w="12000" x="46800" y="63000" />
+              <zone h="36000" id="10" name="UK Regional Carbon" w="40400" x="58800" y="63000" />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height="30">
+    <window class="worksheet" name="Current Hour KPIs">
+      <cards />
+    </window>
+    <window class="worksheet" name="Current Hour Fuel Mix">
+      <cards />
+    </window>
+    <window class="worksheet" name="24h Grid vs Wasted Wind">
+      <cards />
+    </window>
+    <window class="worksheet" name="Wasted Wind by Farm">
+      <cards />
+    </window>
+    <window class="worksheet" name="UK Regional Carbon">
+      <cards />
+    </window>
+    <window class="worksheet" name="UK Regional Map">
+      <cards />
+    </window>
+    <window class="dashboard" maximized="true" name="UK Live Grid &amp; Wasted Energy">
+      <viewpoints>
+        <viewpoint name="Current Hour KPIs">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Current Hour Fuel Mix">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="24h Grid vs Wasted Wind">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Wasted Wind by Farm">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="UK Regional Carbon">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <device-preview />
+    </window>
+  </windows>
+</workbook>

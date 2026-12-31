@@ -1,0 +1,16 @@
+updated_utc,hour_window_utc,fuel_code,fuel_name,category,is_clean,generation_mw,generation_gw,share_pct
+2026-12-31 20:30:00,20:00–21:00 UTC,WIND,Wind,Renewable,Clean,16559.0,16.559,49.44
+2026-12-31 20:30:00,20:00–21:00 UTC,NUCLEAR,Nuclear,Low Carbon,Clean,4694.0,4.694,14.02
+2026-12-31 20:30:00,20:00–21:00 UTC,CCGT,Natural Gas (CCGT),Fossil,Fossil / Mixed,2480.5,2.481,7.41
+2026-12-31 20:30:00,20:00–21:00 UTC,INTFR,France (IFA),Interconnector,Fossil / Mixed,2002.0,2.002,5.98
+2026-12-31 20:30:00,20:00–21:00 UTC,INTVKL,Denmark (Viking Link),Interconnector,Clean,1428.0,1.428,4.26
+2026-12-31 20:30:00,20:00–21:00 UTC,INTNED,Netherlands (BritNed),Interconnector,Fossil / Mixed,1058.0,1.058,3.16
+2026-12-31 20:30:00,20:00–21:00 UTC,INTELEC,France (ElecLink),Interconnector,Fossil / Mixed,998.0,0.998,2.98
+2026-12-31 20:30:00,20:00–21:00 UTC,INTNEM,Belgium (Nemo Link),Interconnector,Fossil / Mixed,998.0,0.998,2.98
+2026-12-31 20:30:00,20:00–21:00 UTC,INTIFA2,France (IFA2),Interconnector,Fossil / Mixed,992.0,0.992,2.96
+2026-12-31 20:30:00,20:00–21:00 UTC,NPSHYD,Hydro,Renewable,Clean,917.0,0.917,2.74
+2026-12-31 20:30:00,20:00–21:00 UTC,BIOMASS,Biomass,Low Carbon,Clean,723.5,0.724,2.16
+2026-12-31 20:30:00,20:00–21:00 UTC,OTHER,Other / Batteries,Other,Fossil / Mixed,457.0,0.457,1.36
+2026-12-31 20:30:00,20:00–21:00 UTC,INTNSL,Norway (North Sea Link),Interconnector,Clean,133.0,0.133,0.4
+2026-12-31 20:30:00,20:00–21:00 UTC,PS,Pumped Storage,Storage,Clean,50.0,0.05,0.15
+2026-12-31 20:30:00,20:00–21:00 UTC,SOLAR,Solar (Embedded),Renewable,Clean,0.0,0.0,0.0

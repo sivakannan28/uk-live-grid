@@ -1,0 +1,80 @@
+name: Refresh UK Grid & Wasted Wind (Hourly)
+
+on:
+  schedule:
+    # Runs every hour at :10 UTC (after Elexon settles the prior 30-min period)
+    - cron: "10 * * * *"
+  workflow_dispatch:
+    inputs:
+      max_file_mb:
+        description: "Auto-prune any CSV exceeding this size in MB (GitHub warns at 50 MB)"
+        required: false
+        default: "25"
+      prune_before_date:
+        description: "Optional manual deletion: delete history before YYYY-MM-DD (leave blank for automatic size check)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uk-grid-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-uk-grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live UK Grid, Fuel Mix & Wasted Wind (NESO + Elexon + Sheffield Solar)
+        run: python scripts/fetch_uk_grid.py
+
+      - name: Enforce GitHub size limit (auto-prune oldest rows only if over cap)
+        env:
+          MAX_FILE_MB: ${{ github.event.inputs.max_file_mb || '25' }}
+          PRUNE_BEFORE: ${{ github.event.inputs.prune_before_date || '' }}
+        run: |
+          if [ -n "$PRUNE_BEFORE" ]; then
+            python scripts/prune_data.py --before "$PRUNE_BEFORE"
+          fi
+          python scripts/prune_data.py --max-file-mb "$MAX_FILE_MB" --max-total-mb 40
+
+      - name: Rebuild Tableau Public workbooks (.twb & .twbx)
+        run: python scripts/build_tableau_workbook.py
+
+      - name: Upload fresh packaged .twbx artifact (avoids hourly binary git bloat)
+        uses: actions/upload-artifact@v4
+        with:
+          name: UK_Live_Grid_Dashboard_twbx
+          path: tableau/UK_Live_Grid_Dashboard.twbx
+          retention-days: 7
+
+      - name: Optional — Sync CSVs to Google Sheets for Tableau Public 24h Web Auto-Refresh
+        if: ${{ secrets.GOOGLE_SHEET_ID != '' && secrets.GOOGLE_SHEETS_CREDENTIALS != '' }}
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SHEETS_CREDENTIALS: ${{ secrets.GOOGLE_SHEETS_CREDENTIALS }}
+        run: |
+          python -m pip install --quiet gspread google-auth
+          python scripts/sync_to_gsheets.py
+
+      - name: Commit refreshed plain-text CSVs & .twb (zero binary bloat)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.csv tableau/UK_Live_Grid_Dashboard.twb
+          if git diff --staged --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore(data): hourly UK grid, fuel mix & wasted wind refresh ($(date -u +'%Y-%m-%d %H:%MZ'))"
+            git push
+          fi
