@@ -1,137 +1,119 @@
 {
-  "updated_utc": "2026-12-31 23:40:08",
-  "generation_window_utc": "22:30\u201323:30 UTC",
-  "curtailment_window_utc": "22:00\u201323:00 UTC",
+  "updated_utc": "2027-01-01 01:08:35",
+  "generation_window_utc": "00:00\u201301:00 UTC",
+  "curtailment_window_utc": "23:30\u201300:30 UTC",
   "kpis": {
-    "gb_g_kwh": 55.0,
+    "gb_g_kwh": 59.0,
     "gb_band": "Optimal",
     "gb_neso_index": "Low",
     "gb_24h_min": 45.0,
     "gb_24h_max": 81.0,
-    "london_g_kwh": 87.0,
+    "london_g_kwh": 82.0,
     "london_band": "Moderate",
-    "total_gw": 33.02,
-    "wind_gw": 17.53,
-    "wind_transmission_gw": 15.5,
-    "wind_embedded_gw": 2.03,
-    "clean_share_pct": 72.0,
-    "frequency_hz": 49.874,
-    "system_price_gbp_mwh": 149.67,
-    "wasted_hour_mwh": 872.0,
-    "wasted_hour_paid_gbp": 1794.0,
+    "total_gw": 31.76,
+    "wind_gw": 15.85,
+    "wind_transmission_gw": 14.05,
+    "wind_embedded_gw": 1.8,
+    "clean_share_pct": 71.2,
+    "frequency_hz": 50.045,
+    "system_price_gbp_mwh": 142.3,
+    "wasted_hour_mwh": 775.0,
+    "wasted_hour_paid_gbp": 15874.0,
     "wasted_hour_farms": 2,
-    "wasted_hour_homes": 117834,
-    "wasted_24h_mwh": 25910.0,
-    "wasted_24h_paid_gbp": 351907.0,
-    "wasted_24h_net_gbp": 181275.0,
+    "wasted_hour_homes": 104730,
+    "wasted_24h_mwh": 27106.0,
+    "wasted_24h_paid_gbp": 373302.0,
+    "wasted_24h_net_gbp": 202669.0,
     "wasted_24h_farms": 18,
-    "wasted_24h_homes": 3501369
+    "wasted_24h_homes": 3662991
   },
   "forecast_24h": {
     "best_window": {
-      "from_utc": "2026-12-31 23:00:00",
-      "label": "23:00\u201323:30 UTC",
-      "short_time": "23:00",
-      "intensity_g_kwh": 55.0
+      "from_utc": "2027-01-01 00:30:00",
+      "label": "00:30\u201301:00 UTC",
+      "short_time": "00:30",
+      "intensity_g_kwh": 59.0
     },
     "peak_window": {
-      "from_utc": "2027-01-01 10:30:00",
-      "label": "10:30\u201311:00 UTC",
-      "short_time": "10:30",
+      "from_utc": "2027-01-01 11:30:00",
+      "label": "11:30\u201312:00 UTC",
+      "short_time": "11:30",
       "intensity_g_kwh": 152.0
     },
-    "min_g_kwh": 55.0,
+    "min_g_kwh": 59.0,
     "max_g_kwh": 152.0,
     "slots": [
-      {
-        "from_utc": "2026-12-31 23:00:00",
-        "label": "23:00\u201323:30 UTC",
-        "short_time": "23:00",
-        "intensity_g_kwh": 55.0
-      },
-      {
-        "from_utc": "2026-12-31 23:30:00",
-        "label": "23:30\u201300:00 UTC",
-        "short_time": "23:30",
-        "intensity_g_kwh": 63.0
-      },
-      {
-        "from_utc": "2027-01-01 00:00:00",
-        "label": "00:00\u201300:30 UTC",
-        "short_time": "00:00",
-        "intensity_g_kwh": 72.0
-      },
       {
         "from_utc": "2027-01-01 00:30:00",
         "label": "00:30\u201301:00 UTC",
         "short_time": "00:30",
-        "intensity_g_kwh": 76.0
+        "intensity_g_kwh": 59.0
       },
       {
         "from_utc": "2027-01-01 01:00:00",
         "label": "01:00\u201301:30 UTC",
         "short_time": "01:00",
-        "intensity_g_kwh": 85.0
+        "intensity_g_kwh": 68.0
       },
       {
         "from_utc": "2027-01-01 01:30:00",
         "label": "01:30\u201302:00 UTC",
         "short_time": "01:30",
-        "intensity_g_kwh": 86.0
+        "intensity_g_kwh": 76.0
       },
       {
         "from_utc": "2027-01-01 02:00:00",
         "label": "02:00\u201302:30 UTC",
         "short_time": "02:00",
-        "intensity_g_kwh": 86.0
+        "intensity_g_kwh": 75.0
       },
       {
         "from_utc": "2027-01-01 02:30:00",
         "label": "02:30\u201303:00 UTC",
         "short_time": "02:30",
-        "intensity_g_kwh": 87.0
+        "intensity_g_kwh": 75.0
       },
       {
         "from_utc": "2027-01-01 03:00:00",
         "label": "03:00\u201303:30 UTC",
         "short_time": "03:00",
-        "intensity_g_kwh": 88.0
+        "intensity_g_kwh": 76.0
       },
       {
         "from_utc": "2027-01-01 03:30:00",
         "label": "03:30\u201304:00 UTC",
         "short_time": "03:30",
-        "intensity_g_kwh": 90.0
+        "intensity_g_kwh": 78.0
       },
       {
         "from_utc": "2027-01-01 04:00:00",
         "label": "04:00\u201304:30 UTC",
         "short_time": "04:00",
-        "intensity_g_kwh": 94.0
+        "intensity_g_kwh": 83.0
       },
       {
         "from_utc": "2027-01-01 04:30:00",
         "label": "04:30\u201305:00 UTC",
         "short_time": "04:30",
-        "intensity_g_kwh": 98.0
+        "intensity_g_kwh": 88.0
       },
       {
         "from_utc": "2027-01-01 05:00:00",
         "label": "05:00\u201305:30 UTC",
         "short_time": "05:00",
-        "intensity_g_kwh": 103.0
+        "intensity_g_kwh": 96.0
       },
       {
         "from_utc": "2027-01-01 05:30:00",
         "label": "05:30\u201306:00 UTC",
         "short_time": "05:30",
-        "intensity_g_kwh": 112.0
+        "intensity_g_kwh": 107.0
       },
       {
         "from_utc": "2027-01-01 06:00:00",
         "label": "06:00\u201306:30 UTC",
         "short_time": "06:00",
-        "intensity_g_kwh": 115.0
+        "intensity_g_kwh": 114.0
       },
       {
         "from_utc": "2027-01-01 06:30:00",
@@ -143,67 +125,67 @@
         "from_utc": "2027-01-01 07:00:00",
         "label": "07:00\u201307:30 UTC",
         "short_time": "07:00",
-        "intensity_g_kwh": 130.0
+        "intensity_g_kwh": 131.0
       },
       {
         "from_utc": "2027-01-01 07:30:00",
         "label": "07:30\u201308:00 UTC",
         "short_time": "07:30",
-        "intensity_g_kwh": 137.0
+        "intensity_g_kwh": 139.0
       },
       {
         "from_utc": "2027-01-01 08:00:00",
         "label": "08:00\u201308:30 UTC",
         "short_time": "08:00",
-        "intensity_g_kwh": 142.0
+        "intensity_g_kwh": 143.0
       },
       {
         "from_utc": "2027-01-01 08:30:00",
         "label": "08:30\u201309:00 UTC",
         "short_time": "08:30",
-        "intensity_g_kwh": 144.0
+        "intensity_g_kwh": 143.0
       },
       {
         "from_utc": "2027-01-01 09:00:00",
         "label": "09:00\u201309:30 UTC",
         "short_time": "09:00",
-        "intensity_g_kwh": 147.0
+        "intensity_g_kwh": 144.0
       },
       {
         "from_utc": "2027-01-01 09:30:00",
         "label": "09:30\u201310:00 UTC",
         "short_time": "09:30",
-        "intensity_g_kwh": 147.0
+        "intensity_g_kwh": 144.0
       },
       {
         "from_utc": "2027-01-01 10:00:00",
         "label": "10:00\u201310:30 UTC",
         "short_time": "10:00",
-        "intensity_g_kwh": 151.0
+        "intensity_g_kwh": 147.0
       },
       {
         "from_utc": "2027-01-01 10:30:00",
         "label": "10:30\u201311:00 UTC",
         "short_time": "10:30",
-        "intensity_g_kwh": 152.0
+        "intensity_g_kwh": 150.0
       },
       {
         "from_utc": "2027-01-01 11:00:00",
         "label": "11:00\u201311:30 UTC",
         "short_time": "11:00",
-        "intensity_g_kwh": 149.0
+        "intensity_g_kwh": 150.0
       },
       {
         "from_utc": "2027-01-01 11:30:00",
         "label": "11:30\u201312:00 UTC",
         "short_time": "11:30",
-        "intensity_g_kwh": 151.0
+        "intensity_g_kwh": 152.0
       },
       {
         "from_utc": "2027-01-01 12:00:00",
         "label": "12:00\u201312:30 UTC",
         "short_time": "12:00",
-        "intensity_g_kwh": 148.0
+        "intensity_g_kwh": 149.0
       },
       {
         "from_utc": "2027-01-01 12:30:00",
@@ -215,13 +197,13 @@
         "from_utc": "2027-01-01 13:00:00",
         "label": "13:00\u201313:30 UTC",
         "short_time": "13:00",
-        "intensity_g_kwh": 146.0
+        "intensity_g_kwh": 147.0
       },
       {
         "from_utc": "2027-01-01 13:30:00",
         "label": "13:30\u201314:00 UTC",
         "short_time": "13:30",
-        "intensity_g_kwh": 140.0
+        "intensity_g_kwh": 141.0
       },
       {
         "from_utc": "2027-01-01 14:00:00",
@@ -233,19 +215,19 @@
         "from_utc": "2027-01-01 14:30:00",
         "label": "14:30\u201315:00 UTC",
         "short_time": "14:30",
-        "intensity_g_kwh": 124.0
+        "intensity_g_kwh": 122.0
       },
       {
         "from_utc": "2027-01-01 15:00:00",
         "label": "15:00\u201315:30 UTC",
         "short_time": "15:00",
-        "intensity_g_kwh": 114.0
+        "intensity_g_kwh": 115.0
       },
       {
         "from_utc": "2027-01-01 15:30:00",
         "label": "15:30\u201316:00 UTC",
         "short_time": "15:30",
-        "intensity_g_kwh": 113.0
+        "intensity_g_kwh": 112.0
       },
       {
         "from_utc": "2027-01-01 16:00:00",
@@ -263,13 +245,13 @@
         "from_utc": "2027-01-01 17:00:00",
         "label": "17:00\u201317:30 UTC",
         "short_time": "17:00",
-        "intensity_g_kwh": 90.0
+        "intensity_g_kwh": 91.0
       },
       {
         "from_utc": "2027-01-01 17:30:00",
         "label": "17:30\u201318:00 UTC",
         "short_time": "17:30",
-        "intensity_g_kwh": 87.0
+        "intensity_g_kwh": 89.0
       },
       {
         "from_utc": "2027-01-01 18:00:00",
@@ -287,19 +269,19 @@
         "from_utc": "2027-01-01 19:00:00",
         "label": "19:00\u201319:30 UTC",
         "short_time": "19:00",
-        "intensity_g_kwh": 85.0
+        "intensity_g_kwh": 86.0
       },
       {
         "from_utc": "2027-01-01 19:30:00",
         "label": "19:30\u201320:00 UTC",
         "short_time": "19:30",
-        "intensity_g_kwh": 85.0
+        "intensity_g_kwh": 86.0
       },
       {
         "from_utc": "2027-01-01 20:00:00",
         "label": "20:00\u201320:30 UTC",
         "short_time": "20:00",
-        "intensity_g_kwh": 84.0
+        "intensity_g_kwh": 85.0
       },
       {
         "from_utc": "2027-01-01 20:30:00",
@@ -335,7 +317,25 @@
         "from_utc": "2027-01-01 23:00:00",
         "label": "23:00\u201323:30 UTC",
         "short_time": "23:00",
-        "intensity_g_kwh": 94.0
+        "intensity_g_kwh": 95.0
+      },
+      {
+        "from_utc": "2027-01-01 23:30:00",
+        "label": "23:30\u201300:00 UTC",
+        "short_time": "23:30",
+        "intensity_g_kwh": 97.0
+      },
+      {
+        "from_utc": "2027-01-02 00:00:00",
+        "label": "00:00\u201300:30 UTC",
+        "short_time": "00:00",
+        "intensity_g_kwh": 97.0
+      },
+      {
+        "from_utc": "2027-01-02 00:30:00",
+        "label": "00:30\u201301:00 UTC",
+        "short_time": "00:30",
+        "intensity_g_kwh": 98.0
       }
     ]
   },
@@ -345,29 +345,29 @@
       "name": "Wind",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 17531.5,
-      "gw": 17.53,
-      "share_pct": 53.1,
-      "note": "15.50 GW transmission + 2.03 GW embedded"
+      "mw": 15846.0,
+      "gw": 15.85,
+      "share_pct": 49.9,
+      "note": "14.05 GW transmission + 1.80 GW embedded"
     },
     {
       "code": "IMPORTS",
       "name": "Imports",
       "category": "Interconnector",
       "is_clean": false,
-      "mw": 6599.0,
-      "gw": 6.6,
-      "share_pct": 20.0,
-      "note": "6 subsea interconnectors"
+      "mw": 6035.0,
+      "gw": 6.04,
+      "share_pct": 19.0,
+      "note": "7 subsea interconnectors"
     },
     {
       "code": "NUCLEAR",
       "name": "Nuclear",
       "category": "Low Carbon",
       "is_clean": true,
-      "mw": 4700.5,
+      "mw": 4703.0,
       "gw": 4.7,
-      "share_pct": 14.2,
+      "share_pct": 14.8,
       "note": "Baseload zero-carbon"
     },
     {
@@ -375,9 +375,9 @@
       "name": "Natural Gas",
       "category": "Fossil",
       "is_clean": false,
-      "mw": 2057.0,
-      "gw": 2.06,
-      "share_pct": 6.2,
+      "mw": 1921.5,
+      "gw": 1.92,
+      "share_pct": 6.1,
       "note": "CCGT + OCGT"
     },
     {
@@ -385,30 +385,30 @@
       "name": "Biomass",
       "category": "Low Carbon",
       "is_clean": true,
-      "mw": 927.5,
-      "gw": 0.93,
-      "share_pct": 2.8,
+      "mw": 1496.5,
+      "gw": 1.5,
+      "share_pct": 4.7,
       "note": "Thermal biomass"
-    },
-    {
-      "code": "HYDRO",
-      "name": "Hydro",
-      "category": "Renewable",
-      "is_clean": true,
-      "mw": 633.0,
-      "gw": 0.63,
-      "share_pct": 1.9,
-      "note": "Non-pumped hydro"
     },
     {
       "code": "OTHER",
       "name": "Other & Storage",
       "category": "Other",
       "is_clean": false,
-      "mw": 567.5,
-      "gw": 0.57,
-      "share_pct": 1.7,
+      "mw": 1187.0,
+      "gw": 1.19,
+      "share_pct": 3.7,
       "note": "Pumped storage & batteries"
+    },
+    {
+      "code": "HYDRO",
+      "name": "Hydro",
+      "category": "Renewable",
+      "is_clean": true,
+      "mw": 568.5,
+      "gw": 0.57,
+      "share_pct": 1.8,
+      "note": "Non-pumped hydro"
     },
     {
       "code": "SOLAR",
@@ -425,86 +425,54 @@
     {
       "code": "INTFR",
       "name": "France (IFA)",
-      "gw": 1.85,
+      "gw": 1.71,
       "direction": "Import",
       "clean_grid": false
     },
     {
       "code": "INTVKL",
       "name": "Denmark (Viking Link)",
-      "gw": 1.24,
+      "gw": 1.14,
       "direction": "Import",
       "clean_grid": true
     },
     {
-      "code": "INTELEC",
-      "name": "France (ElecLink)",
+      "code": "INTNEM",
+      "name": "Belgium (Nemo Link)",
       "gw": 0.92,
       "direction": "Import",
       "clean_grid": false
     },
     {
-      "code": "INTNEM",
-      "name": "Belgium (Nemo Link)",
-      "gw": 0.88,
+      "code": "INTELEC",
+      "name": "France (ElecLink)",
+      "gw": 0.78,
       "direction": "Import",
       "clean_grid": false
     },
     {
       "code": "INTNED",
       "name": "Netherlands (BritNed)",
-      "gw": 0.86,
+      "gw": 0.76,
       "direction": "Import",
       "clean_grid": false
     },
     {
       "code": "INTIFA2",
       "name": "France (IFA2)",
-      "gw": 0.85,
+      "gw": 0.71,
       "direction": "Import",
       "clean_grid": false
+    },
+    {
+      "code": "INTNSL",
+      "name": "Norway (North Sea Link)",
+      "gw": 0.02,
+      "direction": "Import",
+      "clean_grid": true
     }
   ],
   "timeseries_24h": [
-    {
-      "t": "2026-12-31 00:00:00",
-      "hhmm": "00:00",
-      "g": 53.0,
-      "gw": 29.196,
-      "wind_gw": 15.244,
-      "solar_gw": 0.0,
-      "gas_gw": 2.213,
-      "clean_pct": 75.2,
-      "wasted_mwh": 0.0,
-      "wasted_gbp": 0.0,
-      "price": 60.5
-    },
-    {
-      "t": "2026-12-31 00:30:00",
-      "hhmm": "00:30",
-      "g": 52.0,
-      "gw": 29.008,
-      "wind_gw": 14.908,
-      "solar_gw": 0.0,
-      "gas_gw": 2.206,
-      "clean_pct": 74.5,
-      "wasted_mwh": 0.0,
-      "wasted_gbp": 0.0,
-      "price": 60.1
-    },
-    {
-      "t": "2026-12-31 01:00:00",
-      "hhmm": "01:00",
-      "g": 53.0,
-      "gw": 29.289,
-      "wind_gw": 15.233,
-      "solar_gw": 0.0,
-      "gas_gw": 2.225,
-      "clean_pct": 74.8,
-      "wasted_mwh": 0.0,
-      "wasted_gbp": 0.0,
-      "price": 56.52
-    },
     {
       "t": "2026-12-31 01:30:00",
       "hhmm": "01:30",
@@ -1067,12 +1035,51 @@
     {
       "t": "2026-12-31 23:00:00",
       "hhmm": "23:00",
-      "g": 55.0,
+      "g": 54.0,
       "gw": 30.82,
       "wind_gw": 15.374,
       "solar_gw": 0.0,
       "gas_gw": 2.156,
       "clean_pct": 73.8,
+      "wasted_mwh": 421.0,
+      "wasted_gbp": 5520.16,
+      "price": 149.67
+    },
+    {
+      "t": "2026-12-31 23:30:00",
+      "hhmm": "23:30",
+      "g": 55.0,
+      "gw": 30.816,
+      "wind_gw": 14.918,
+      "solar_gw": 0.0,
+      "gas_gw": 1.916,
+      "clean_pct": 72.7,
+      "wasted_mwh": 400.5,
+      "wasted_gbp": 5289.08,
+      "price": 149.67
+    },
+    {
+      "t": "2027-01-01 00:00:00",
+      "hhmm": "00:00",
+      "g": 57.0,
+      "gw": 29.978,
+      "wind_gw": 14.435,
+      "solar_gw": 0.0,
+      "gas_gw": 1.805,
+      "clean_pct": 74.0,
+      "wasted_mwh": 374.5,
+      "wasted_gbp": 10584.95,
+      "price": 142.3
+    },
+    {
+      "t": "2027-01-01 00:30:00",
+      "hhmm": "00:30",
+      "g": 59.0,
+      "gw": 29.923,
+      "wind_gw": 13.661,
+      "solar_gw": 0.0,
+      "gas_gw": 2.038,
+      "clean_pct": 72.6,
       "wasted_mwh": null,
       "wasted_gbp": null,
       "price": null
@@ -1082,17 +1089,17 @@
     "24h": [
       {
         "name": "Moray East Offshore",
-        "curtailed_mwh": 6877.0,
-        "paid_gbp": 176609.0,
-        "net_cost_gbp": 168766.0,
+        "curtailed_mwh": 7598.0,
+        "paid_gbp": 188299.0,
+        "net_cost_gbp": 180456.0,
         "units_count": 3,
         "capacity_mw": 900.0
       },
       {
         "name": "Moray West Offshore",
-        "curtailed_mwh": 6848.4,
-        "paid_gbp": 168789.0,
-        "net_cost_gbp": 168173.0,
+        "curtailed_mwh": 7323.4,
+        "paid_gbp": 178493.0,
+        "net_cost_gbp": 177877.0,
         "units_count": 4,
         "capacity_mw": 860.0
       },
@@ -1228,19 +1235,19 @@
     "latest_hour": [
       {
         "name": "Moray East Offshore",
-        "curtailed_mwh": 562.5,
-        "paid_gbp": 0.0,
-        "net_cost_gbp": -7097.0,
+        "curtailed_mwh": 460.5,
+        "paid_gbp": 8919.0,
+        "net_cost_gbp": 8919.0,
         "units_count": 3,
         "capacity_mw": 900.0
       },
       {
         "name": "Moray West Offshore",
-        "curtailed_mwh": 309.5,
-        "paid_gbp": 1794.0,
-        "net_cost_gbp": 1794.0,
-        "units_count": 4,
-        "capacity_mw": 860.0
+        "curtailed_mwh": 314.5,
+        "paid_gbp": 6955.0,
+        "net_cost_gbp": 6955.0,
+        "units_count": 2,
+        "capacity_mw": 430.0
       }
     ],
     "total_24h_count": 18,
@@ -1264,9 +1271,9 @@
       "name": "South Scotland",
       "g": 0.0,
       "band": "Optimal",
-      "wind_pct": 80.6,
+      "wind_pct": 80.1,
       "solar_pct": 0.0,
-      "nuclear_pct": 19.4,
+      "nuclear_pct": 19.9,
       "gas_pct": 0.0,
       "imports_pct": 0.0,
       "biomass_pct": 0.0,
@@ -1277,176 +1284,176 @@
       "name": "North East England",
       "g": 0.0,
       "band": "Optimal",
-      "wind_pct": 64.7,
+      "wind_pct": 62.4,
       "solar_pct": 0.0,
-      "nuclear_pct": 35.3,
+      "nuclear_pct": 37.5,
       "gas_pct": 0.0,
       "imports_pct": 0.0,
       "biomass_pct": 0.0,
       "hydro_pct": 0.0,
-      "clean_pct": 100.0
-    },
-    {
-      "name": "North West England",
-      "g": 1.0,
-      "band": "Optimal",
-      "wind_pct": 64.0,
-      "solar_pct": 0.0,
-      "nuclear_pct": 35.6,
-      "gas_pct": 0.4,
-      "imports_pct": 0.0,
-      "biomass_pct": 0.0,
-      "hydro_pct": 0.0,
-      "clean_pct": 99.6
+      "clean_pct": 99.9
     },
     {
       "name": "North Wales & Merseyside",
-      "g": 3.0,
+      "g": 4.0,
       "band": "Optimal",
-      "wind_pct": 82.1,
+      "wind_pct": 79.2,
       "solar_pct": 0.0,
-      "nuclear_pct": 17.2,
-      "gas_pct": 0.7,
+      "nuclear_pct": 19.8,
+      "gas_pct": 1.0,
       "imports_pct": 0.0,
       "biomass_pct": 0.0,
       "hydro_pct": 0.0,
-      "clean_pct": 99.3
+      "clean_pct": 99.0
+    },
+    {
+      "name": "North West England",
+      "g": 5.0,
+      "band": "Optimal",
+      "wind_pct": 59.3,
+      "solar_pct": 0.0,
+      "nuclear_pct": 39.3,
+      "gas_pct": 1.4,
+      "imports_pct": 0.0,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
+      "clean_pct": 98.6
     },
     {
       "name": "West Midlands",
-      "g": 9.0,
+      "g": 15.0,
       "band": "Optimal",
-      "wind_pct": 73.5,
+      "wind_pct": 70.2,
       "solar_pct": 0.0,
-      "nuclear_pct": 23.9,
-      "gas_pct": 2.3,
+      "nuclear_pct": 26.1,
+      "gas_pct": 3.7,
       "imports_pct": 0.0,
-      "biomass_pct": 0.3,
+      "biomass_pct": 0.0,
       "hydro_pct": 0.0,
-      "clean_pct": 97.7
+      "clean_pct": 96.3
     },
     {
       "name": "Yorkshire",
-      "g": 26.0,
+      "g": 27.0,
       "band": "Optimal",
-      "wind_pct": 83.6,
+      "wind_pct": 83.2,
       "solar_pct": 0.0,
-      "nuclear_pct": 7.4,
-      "gas_pct": 5.6,
+      "nuclear_pct": 9.7,
+      "gas_pct": 6.9,
       "imports_pct": 0.0,
-      "biomass_pct": 3.4,
+      "biomass_pct": 0.1,
       "hydro_pct": 0.0,
-      "clean_pct": 94.4
+      "clean_pct": 93.0
     },
     {
       "name": "East Midlands",
-      "g": 61.0,
+      "g": 73.0,
       "band": "Optimal",
-      "wind_pct": 77.4,
+      "wind_pct": 75.0,
       "solar_pct": 0.0,
-      "nuclear_pct": 5.3,
-      "gas_pct": 14.8,
+      "nuclear_pct": 6.4,
+      "gas_pct": 18.5,
       "imports_pct": 0.0,
-      "biomass_pct": 2.4,
+      "biomass_pct": 0.1,
       "hydro_pct": 0.0,
-      "clean_pct": 85.1
+      "clean_pct": 81.5
+    },
+    {
+      "name": "East England",
+      "g": 78.0,
+      "band": "Moderate",
+      "wind_pct": 57.9,
+      "solar_pct": 0.0,
+      "nuclear_pct": 22.3,
+      "gas_pct": 1.9,
+      "imports_pct": 17.9,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.0,
+      "clean_pct": 80.2
+    },
+    {
+      "name": "London",
+      "g": 82.0,
+      "band": "Moderate",
+      "wind_pct": 34.5,
+      "solar_pct": 0.0,
+      "nuclear_pct": 10.0,
+      "gas_pct": 3.7,
+      "imports_pct": 51.7,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.2,
+      "clean_pct": 44.7
     },
     {
       "name": "South East England",
       "g": 85.0,
       "band": "Moderate",
-      "wind_pct": 13.4,
+      "wind_pct": 14.3,
       "solar_pct": 0.0,
       "nuclear_pct": 0.0,
-      "gas_pct": 5.7,
-      "imports_pct": 80.6,
+      "gas_pct": 5.2,
+      "imports_pct": 80.2,
       "biomass_pct": 0.0,
-      "hydro_pct": 0.3,
-      "clean_pct": 13.7
-    },
-    {
-      "name": "London",
-      "g": 87.0,
-      "band": "Moderate",
-      "wind_pct": 31.6,
-      "solar_pct": 0.0,
-      "nuclear_pct": 9.0,
-      "gas_pct": 4.4,
-      "imports_pct": 54.7,
-      "biomass_pct": 0.1,
-      "hydro_pct": 0.2,
-      "clean_pct": 40.9
+      "hydro_pct": 0.4,
+      "clean_pct": 14.7
     },
     {
       "name": "South England",
-      "g": 89.0,
+      "g": 102.0,
       "band": "Moderate",
-      "wind_pct": 34.3,
+      "wind_pct": 38.9,
       "solar_pct": 0.0,
-      "nuclear_pct": 5.8,
-      "gas_pct": 15.2,
-      "imports_pct": 44.0,
-      "biomass_pct": 0.7,
+      "nuclear_pct": 5.7,
+      "gas_pct": 19.1,
+      "imports_pct": 36.2,
+      "biomass_pct": 0.0,
       "hydro_pct": 0.1,
-      "clean_pct": 40.9
-    },
-    {
-      "name": "East England",
-      "g": 92.0,
-      "band": "Moderate",
-      "wind_pct": 56.9,
-      "solar_pct": 0.0,
-      "nuclear_pct": 19.9,
-      "gas_pct": 2.7,
-      "imports_pct": 20.3,
-      "biomass_pct": 0.2,
-      "hydro_pct": 0.0,
-      "clean_pct": 77.0
+      "clean_pct": 44.7
     },
     {
       "name": "South West England",
-      "g": 112.0,
+      "g": 113.0,
       "band": "Moderate",
-      "wind_pct": 47.9,
+      "wind_pct": 51.2,
       "solar_pct": 0.0,
-      "nuclear_pct": 3.3,
-      "gas_pct": 24.5,
-      "imports_pct": 23.9,
-      "biomass_pct": 0.4,
-      "hydro_pct": 0.0,
-      "clean_pct": 51.6
+      "nuclear_pct": 3.1,
+      "gas_pct": 24.7,
+      "imports_pct": 20.9,
+      "biomass_pct": 0.0,
+      "hydro_pct": 0.1,
+      "clean_pct": 54.4
     },
     {
       "name": "South Wales",
-      "g": 183.0,
+      "g": 266.0,
       "band": "High",
-      "wind_pct": 44.3,
+      "wind_pct": 27.0,
       "solar_pct": 0.0,
-      "nuclear_pct": 9.1,
-      "gas_pct": 46.5,
+      "nuclear_pct": 5.6,
+      "gas_pct": 67.4,
       "imports_pct": 0.0,
-      "biomass_pct": 0.1,
+      "biomass_pct": 0.0,
       "hydro_pct": 0.0,
-      "clean_pct": 53.5
+      "clean_pct": 32.6
     }
   ],
   "accuracy": {
     "status": "Verified",
-    "fuel_share_sum_pct": 99.9,
+    "fuel_share_sum_pct": 100.0,
     "embedded_wind_included": true,
-    "embedded_wind_gw": 2.03,
+    "embedded_wind_gw": 1.8,
     "embedded_wind_capacity_gw": 5.91,
-    "freshness_minutes": 40,
+    "freshness_minutes": 39,
     "neso_crosscheck": {
-      "our_wind_pct": 53.1,
-      "neso_wind_pct": 59.3,
-      "wind_delta_pp": -6.2,
-      "our_nuclear_pct": 14.2,
-      "neso_nuclear_pct": 15.7,
+      "our_wind_pct": 49.9,
+      "neso_wind_pct": 54.6,
+      "wind_delta_pp": -4.7,
+      "our_nuclear_pct": 14.8,
+      "neso_nuclear_pct": 16.3,
       "nuclear_delta_pp": -1.5,
-      "our_gas_pct": 6.2,
-      "neso_gas_pct": 7.8,
-      "gas_delta_pp": -1.6
+      "our_gas_pct": 6.1,
+      "neso_gas_pct": 8.4,
+      "gas_delta_pp": -2.3
     },
     "sources": [
       {
@@ -1467,5 +1474,5 @@
       }
     ]
   },
-  "history_snapshots": 2
+  "history_snapshots": 3
 }
