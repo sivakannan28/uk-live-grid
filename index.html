@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F6F7F3" />
   <meta name="description" content="Live UK electricity grid carbon intensity, fuel mix (including embedded wind & solar), and curtailed wasted wind — updated hourly from official NESO, Elexon Insights & Sheffield Solar feeds." />
   <title>UK Live Grid · Carbon, Fuel Mix &amp; Wasted Wind</title>
-  <link rel="stylesheet" href="assets/styles.css?v=7" />
+  <link rel="stylesheet" href="assets/styles.css?v=8" />
 </head>
 <body>
   <div class="shell">
@@ -82,6 +82,7 @@
           <span id="gbVal">—</span>
           <span class="unit">g/kWh</span>
         </div>
+        <p class="kpi-delta" id="gbYday">Same hr yday —</p>
         <p class="kpi-foot" id="gbFoot">24h range —</p>
       </article>
 
@@ -94,6 +95,7 @@
           <span id="lonVal">—</span>
           <span class="unit">g/kWh</span>
         </div>
+        <p class="kpi-delta" id="lonYday">Same hr yday —</p>
         <p class="kpi-foot" id="lonFoot">Next 24h best —</p>
       </article>
 
@@ -106,6 +108,7 @@
           <span id="totalGw">—</span>
           <span class="unit">GW</span>
         </div>
+        <p class="kpi-delta" id="powerYday">Same hr yday —</p>
         <p class="kpi-foot" id="powerFoot">Wind — · Freq —</p>
       </article>
 
@@ -118,6 +121,7 @@
           <span id="wastedMwh">—</span>
           <span class="unit">MWh</span>
         </div>
+        <p class="kpi-delta" id="wastedYday">Same hr yday —</p>
         <p class="kpi-foot" id="wastedFoot">Latest settled hour · 24h —</p>
       </article>
     </section>
@@ -277,6 +281,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

@@ -87,34 +87,69 @@
 
   function renderKPIs(d) {
     const k = d.kpis;
+    const s = (d.yesterday_vs_today && d.yesterday_vs_today.same_hour) || {};
     $("updatedLabel").textContent = `Updated ${d.updated_utc.slice(0, 16)} UTC · hourly auto-sync`;
 
-    // GB Carbon
+    const setDelta = (elId, text, cls) => {
+      const el = $(elId);
+      if (!el) return;
+      el.textContent = text;
+      el.className = `kpi-delta${cls ? ` ${cls}` : ""}`;
+    };
+
+    // 1. GB Carbon + same hour yesterday
     $("gbVal").textContent = k.gb_g_kwh != null ? Math.round(k.gb_g_kwh) : "—";
     const gbB = $("gbBand");
     gbB.textContent = k.gb_band || "—";
     gbB.className = `badge ${bandClass(k.gb_band)}`;
+    if (s.g_yesterday != null && s.g_diff != null) {
+      const sign = s.g_diff > 0 ? "+" : "";
+      const pct = s.g_pct != null ? ` (${s.g_pct > 0 ? "+" : ""}${Math.round(s.g_pct)}%)` : "";
+      setDelta("gbYday", `Yday: ${Math.round(s.g_yesterday)} g · ${sign}${Math.round(s.g_diff)} g${pct}`, s.g_diff <= 0 ? "good" : "bad");
+    } else {
+      setDelta("gbYday", "Same hr yday —", "");
+    }
     const minMax = k.gb_24h_min != null && k.gb_24h_max != null ? `${Math.round(k.gb_24h_min)}–${Math.round(k.gb_24h_max)} g` : "—";
     $("gbFoot").textContent = `24h range ${minMax}`;
 
-    // London Carbon
+    // 2. London Carbon + same hour yesterday
     $("lonVal").textContent = k.london_g_kwh != null ? Math.round(k.london_g_kwh) : "—";
     const lonB = $("lonBand");
     lonB.textContent = k.london_band || "—";
     lonB.className = `badge ${bandClass(k.london_band)}`;
+    if (k.london_yday_g_kwh != null && k.london_diff_g != null) {
+      const sign = k.london_diff_g > 0 ? "+" : "";
+      const pct = k.london_diff_pct != null ? ` (${k.london_diff_pct > 0 ? "+" : ""}${Math.round(k.london_diff_pct)}%)` : "";
+      setDelta("lonYday", `Yday: ${Math.round(k.london_yday_g_kwh)} g · ${sign}${Math.round(k.london_diff_g)} g${pct}`, k.london_diff_g <= 0 ? "good" : "bad");
+    } else {
+      setDelta("lonYday", "Same hr yday —", "");
+    }
     const best = d.forecast_24h && d.forecast_24h.best_window;
     $("lonFoot").textContent = best
       ? `Next 24h best: ${Math.round(best.intensity_g_kwh)} g (${best.short_time} UTC)`
       : "UKPN London regional grid";
 
-    // Power & Clean
+    // 3. Power & Clean + same hour yesterday
     $("totalGw").textContent = fmt1(k.total_gw);
     $("cleanPct").textContent = `${fmt1(k.clean_share_pct)}% Clean`;
+    if (k.total_yday_gw != null && k.total_diff_gw != null) {
+      const sign = k.total_diff_gw > 0 ? "+" : "";
+      const pct = k.total_diff_pct != null ? ` (${k.total_diff_pct > 0 ? "+" : ""}${Math.round(k.total_diff_pct)}%)` : "";
+      setDelta("powerYday", `Yday: ${fmt1(k.total_yday_gw)} GW · ${sign}${fmt1(k.total_diff_gw)} GW${pct}`, "");
+    } else {
+      setDelta("powerYday", "Same hr yday —", "");
+    }
     $("powerFoot").textContent = `Wind ${fmt1(k.wind_gw)} GW · ${Number(k.frequency_hz || 50).toFixed(2)} Hz`;
 
-    // Wasted Wind
+    // 4. Wasted Wind + same hour yesterday
     $("wastedMwh").textContent = fmtInt(k.wasted_hour_mwh);
     $("wastedCost").textContent = fmtGBP(k.wasted_hour_paid_gbp);
+    if (k.wasted_hour_yday_mwh != null && k.wasted_hour_diff_mwh != null) {
+      const sign = k.wasted_hour_diff_mwh > 0 ? "+" : "";
+      setDelta("wastedYday", `Yday: ${fmtInt(k.wasted_hour_yday_mwh)} MWh · ${sign}${fmtInt(k.wasted_hour_diff_mwh)} MWh`, k.wasted_hour_diff_mwh <= 0 ? "good" : "bad");
+    } else {
+      setDelta("wastedYday", "Same hr yday —", "");
+    }
     $("wastedFoot").textContent = `24h: ${fmtInt(k.wasted_24h_mwh)} MWh (${fmtGBP(k.wasted_24h_paid_gbp)})`;
   }
 
@@ -756,20 +791,31 @@
           cmp.current_hour_label = `${natEntry.from.slice(11, 16)} UTC`;
           cmp.same_hour.g_today = liveVal;
 
-          // Fetch yesterday's exact same 30-min slot from NESO
+          // Fetch yesterday's exact same 30-min slot for GB & London from NESO
           try {
             const yFrom = new Date(slotFrom.getTime() - 24 * 3600 * 1000);
             const yTo = new Date(yFrom.getTime() + 30 * 60 * 1000);
             const iso = (dt) => dt.toISOString().slice(0, 16) + "Z";
-            const yRes = await fetch(
-              `https://api.carbonintensity.org.uk/intensity/${iso(yFrom)}/${iso(yTo)}`,
-              { cache: "no-store" }
-            );
+            const [yRes, yLonRes] = await Promise.all([
+              fetch(`https://api.carbonintensity.org.uk/intensity/${iso(yFrom)}/${iso(yTo)}`, { cache: "no-store" }),
+              fetch(`https://api.carbonintensity.org.uk/regional/intensity/${iso(yFrom)}/${iso(yTo)}/regionid/13`, { cache: "no-store" }),
+            ]);
             if (yRes.ok) {
               const yJson = await yRes.json();
               const yEntry = yJson?.data?.[0]?.intensity;
               const yVal = yEntry?.actual ?? yEntry?.forecast;
               if (yVal != null) cmp.same_hour.g_yesterday = Number(yVal);
+            }
+            if (yLonRes.ok && liveLon != null) {
+              const yLonJson = await yLonRes.json();
+              const yLonVal = yLonJson?.data?.data?.[0]?.intensity?.forecast;
+              if (yLonVal != null) {
+                const yl = Number(yLonVal);
+                const lDiff = Math.round((Number(liveLon) - yl) * 10) / 10;
+                state.data.kpis.london_yday_g_kwh = yl;
+                state.data.kpis.london_diff_g = lDiff;
+                state.data.kpis.london_diff_pct = Math.abs(yl) > 1e-6 ? Math.round((lDiff / yl) * 1000) / 10 : null;
+              }
             }
           } catch {
             // Keep snapshot yesterday value on network hiccup

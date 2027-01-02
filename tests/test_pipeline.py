@@ -160,6 +160,8 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         self.assertIn('data-range="vs_yday"', html_txt)
         self.assertIn("ydayStrip", html_txt)
         self.assertIn("chartLegend", html_txt)
+        for tid in ("gbYday", "lonYday", "powerYday", "wastedYday"):
+            self.assertIn(tid, html_txt)
         self.assertNotIn("Plain-English", html_txt)
         js_txt = (ROOT_DIR / "assets" / "app.js").read_text(encoding="utf-8")
         self.assertIn("uk_live_grid_postcode", js_txt)

@@ -387,9 +387,25 @@ body {
   color: var(--muted);
 }
 
-.kpi-foot {
+.kpi-delta {
   margin: 0;
   font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-delta.good {
+  color: var(--green);
+}
+
+.kpi-delta.bad {
+  color: var(--red);
+}
+
+.kpi-foot {
+  margin: 0;
+  font-size: 0.71rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }

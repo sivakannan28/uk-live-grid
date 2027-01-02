@@ -243,6 +243,56 @@ def fetch_bmu_lookup() -> dict[str, dict[str, Any]]:
     return lookup
 
 
+def fetch_neso_london_yesterday(slot_dt: datetime) -> float | None:
+    """Fetch London (regionid/13) carbon intensity at the exact same 30-min slot 24h earlier."""
+    y_from = slot_dt - timedelta(days=1)
+    y_to = y_from + timedelta(minutes=30)
+    url = (
+        f"https://api.carbonintensity.org.uk/regional/intensity/"
+        f"{y_from.strftime('%Y-%m-%dT%H:%MZ')}/{y_to.strftime('%Y-%m-%dT%H:%MZ')}/regionid/13"
+    )
+    try:
+        payload = fetch_json(url, timeout=20)
+        entries = payload.get("data", {}).get("data", [])
+        if entries:
+            val = entries[0].get("intensity", {}).get("forecast")
+            return round(float(val), 1) if val is not None else None
+    except Exception as exc:
+        print(f"[warn] NESO London yesterday fetch failed: {exc}", file=sys.stderr)
+    return None
+
+
+def fetch_elexon_total_yesterday_gw(
+    target_dts: set[datetime], solar_by_dt: dict[datetime, float]
+) -> float | None:
+    """Fetch yesterday's average total generation (GW) across the exact same 30-min slots."""
+    if not target_dts:
+        return None
+    y_dts = {dt - timedelta(days=1) for dt in target_dts}
+    y_dates = sorted({dt.strftime("%Y-%m-%d") for dt in y_dts})
+    url = (
+        "https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH/stream"
+        f"?settlementDateFrom={y_dates[0]}&settlementDateTo={y_dates[-1]}"
+    )
+    try:
+        rows = fetch_json(url, timeout=30)
+        sums_mw: dict[datetime, float] = defaultdict(float)
+        for r in rows:
+            st = r.get("startTime")
+            if not st:
+                continue
+            dt = floor_half_hour(parse_iso_utc(st))
+            if dt in y_dts:
+                sums_mw[dt] += float(r.get("generation") or 0.0)
+        if not sums_mw:
+            return None
+        totals = [mw + solar_by_dt.get(dt, 0.0) for dt, mw in sums_mw.items()]
+        return round((sum(totals) / len(totals)) / 1000.0, 2)
+    except Exception as exc:
+        print(f"[warn] Elexon FUELHH yesterday total fetch failed: {exc}", file=sys.stderr)
+        return None
+
+
 def fetch_elexon_wind_7d(start_date: str, end_date: str) -> dict[datetime, float]:
     """Fetch 7-day half-hourly transmission wind generation (MW) in one Elexon FUELHH call."""
     url = (
@@ -836,6 +886,9 @@ def run_pipeline() -> dict[str, Any]:
         latest_gen_dt, latest_boav_dt, intensity_by_dt, wind_7d_mw, curtail_by_dt
     )
 
+    # Exact same-hour yesterday readings for London (Tile 2) and Total Power (Tile 3)
+    london_yday_g = fetch_neso_london_yesterday(latest_gen_dt)
+
     # Latest settled 1-hour curtailment window (2 consecutive 30-min periods)
     if latest_boav_dt is not None:
         latest_hour_curtail_dts = {latest_boav_dt, latest_boav_dt - timedelta(minutes=30)}
@@ -990,6 +1043,28 @@ def run_pipeline() -> dict[str, Any]:
     clean_share_incl_emb = round(sum(item["share_pct"] for item in grouped_fuel_mix if item["is_clean"]), 1)
 
     wasted_curr_hr_mwh = sum(float(curtail_by_dt.get(dt, {}).get("wasted_wind_mwh", 0.0)) for dt in latest_hour_curtail_dts)
+    wasted_yday_same_hr_mwh = (
+        sum(float(curtail_by_dt.get(dt - timedelta(days=1), {}).get("wasted_wind_mwh", 0.0)) for dt in latest_hour_curtail_dts)
+        if latest_hour_curtail_dts
+        else None
+    )
+    total_yday_gw = fetch_elexon_total_yesterday_gw(latest_two_gen_dts, solar_by_dt)
+    if total_yday_gw is not None and embedded_wind_mw > 0:
+        # Compare apples-to-apples transmission GW when embedded history isn't available,
+        # OR report transmission-only delta cleanly via total_trans_gw
+        pass
+    total_trans_now_gw = round(sum(avg_fuels_mw.values()) / 1000.0, 2)
+    london_diff_g = round(london_intensity - london_yday_g, 1) if (london_intensity is not None and london_yday_g is not None) else None
+    london_diff_pct = round((london_diff_g / london_yday_g) * 100.0, 1) if (london_diff_g is not None and abs(london_yday_g) > 1e-6) else None
+    # Compare transmission + solar yesterday vs transmission + solar today so embedded-wind gap never skews the delta
+    total_diff_gw = round(total_trans_now_gw - total_yday_gw, 2) if total_yday_gw is not None else None
+    total_diff_pct = round((total_diff_gw / total_yday_gw) * 100.0, 1) if (total_diff_gw is not None and abs(total_yday_gw) > 1e-6) else None
+    wasted_hr_diff_mwh = round(wasted_curr_hr_mwh - wasted_yday_same_hr_mwh, 1) if wasted_yday_same_hr_mwh is not None else None
+    wasted_hr_diff_pct = (
+        round((wasted_hr_diff_mwh / wasted_yday_same_hr_mwh) * 100.0, 1)
+        if (wasted_hr_diff_mwh is not None and wasted_yday_same_hr_mwh and abs(wasted_yday_same_hr_mwh) > 1e-6)
+        else None
+    )
     wasted_curr_hr_other_mwh = sum(float(curtail_by_dt.get(dt, {}).get("wasted_other_clean_mwh", 0.0)) for dt in latest_hour_curtail_dts)
     wasted_curr_hr_gbp = sum(float(curtail_by_dt.get(dt, {}).get("wasted_wind_gbp", 0.0)) for dt in latest_hour_curtail_dts)
     wasted_curr_hr_paid_gbp = sum(float(curtail_by_dt.get(dt, {}).get("wasted_wind_paid_gbp", 0.0)) for dt in latest_hour_curtail_dts)
@@ -1131,7 +1206,14 @@ def run_pipeline() -> dict[str, Any]:
             "gb_24h_max": ts_24h_max,
             "london_g_kwh": round(london_intensity, 1) if london_intensity is not None else None,
             "london_band": london_band,
+            "london_yday_g_kwh": london_yday_g,
+            "london_diff_g": london_diff_g,
+            "london_diff_pct": london_diff_pct,
             "total_gw": total_gen_with_embedded_gw,
+            "total_trans_gw": total_trans_now_gw,
+            "total_yday_gw": total_yday_gw,
+            "total_diff_gw": total_diff_gw,
+            "total_diff_pct": total_diff_pct,
             "wind_gw": total_wind_gw,
             "wind_transmission_gw": trans_wind_gw,
             "wind_embedded_gw": emb_wind_gw,
@@ -1139,6 +1221,9 @@ def run_pipeline() -> dict[str, Any]:
             "frequency_hz": grid_freq_hz,
             "system_price_gbp_mwh": latest_price if latest_price != "" else None,
             "wasted_hour_mwh": round(wasted_curr_hr_mwh, 1),
+            "wasted_hour_yday_mwh": round(wasted_yday_same_hr_mwh, 1) if wasted_yday_same_hr_mwh is not None else None,
+            "wasted_hour_diff_mwh": wasted_hr_diff_mwh,
+            "wasted_hour_diff_pct": wasted_hr_diff_pct,
             "wasted_hour_paid_gbp": round(wasted_curr_hr_paid_gbp, 0),
             "wasted_hour_farms": len(latest_hour_farms_set),
             "wasted_hour_homes": homes_powered_hr,
