@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2027-01-02 10:14:41",
+  "updated_utc": "2027-01-02 10:26:39",
   "generation_window_utc": "09:00\u201310:00 UTC",
-  "curtailment_window_utc": "08:30\u201309:30 UTC",
+  "curtailment_window_utc": "09:00\u201310:00 UTC",
   "kpis": {
     "gb_g_kwh": 101.0,
     "gb_band": "Moderate",
@@ -10,22 +10,32 @@
     "gb_24h_max": 136.0,
     "london_g_kwh": 108.0,
     "london_band": "Moderate",
-    "total_gw": 34.19,
-    "wind_gw": 11.28,
+    "london_yday_g_kwh": 103.0,
+    "london_diff_g": 5.0,
+    "london_diff_pct": 4.9,
+    "total_gw": 34.14,
+    "total_trans_gw": 32.63,
+    "total_yday_gw": 28.58,
+    "total_diff_gw": 4.05,
+    "total_diff_pct": 14.2,
+    "wind_gw": 11.23,
     "wind_transmission_gw": 9.72,
-    "wind_embedded_gw": 1.56,
-    "clean_share_pct": 58.8,
-    "frequency_hz": 49.999,
-    "system_price_gbp_mwh": 165.65,
-    "wasted_hour_mwh": 2686.5,
-    "wasted_hour_paid_gbp": 57301.0,
+    "wind_embedded_gw": 1.51,
+    "clean_share_pct": 58.7,
+    "frequency_hz": 50.036,
+    "system_price_gbp_mwh": 158.9,
+    "wasted_hour_mwh": 2456.1,
+    "wasted_hour_yday_mwh": 0.0,
+    "wasted_hour_diff_mwh": 2456.1,
+    "wasted_hour_diff_pct": null,
+    "wasted_hour_paid_gbp": 64552.0,
     "wasted_hour_farms": 4,
-    "wasted_hour_homes": 363038,
-    "wasted_24h_mwh": 21954.0,
-    "wasted_24h_paid_gbp": 386504.0,
-    "wasted_24h_net_gbp": 285497.0,
+    "wasted_hour_homes": 331904,
+    "wasted_24h_mwh": 23127.0,
+    "wasted_24h_paid_gbp": 418925.0,
+    "wasted_24h_net_gbp": 312499.0,
     "wasted_24h_farms": 5,
-    "wasted_24h_homes": 2966804
+    "wasted_24h_homes": 3125242
   },
   "forecast_24h": {
     "best_window": {
@@ -345,10 +355,10 @@
       "name": "Wind",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 11278.5,
-      "gw": 11.28,
-      "share_pct": 33.0,
-      "note": "9.72 GW transmission + 1.56 GW embedded"
+      "mw": 11232.5,
+      "gw": 11.23,
+      "share_pct": 32.9,
+      "note": "9.72 GW transmission + 1.51 GW embedded"
     },
     {
       "code": "IMPORTS",
@@ -415,7 +425,7 @@
       "name": "Solar",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 710.9,
+      "mw": 709.5,
       "gw": 0.71,
       "share_pct": 2.1,
       "note": "Sheffield PV Live (embedded)"
@@ -1075,14 +1085,14 @@
       "t": "2027-01-02 09:30:00",
       "hhmm": "09:30",
       "g": 101.0,
-      "gw": 33.003,
+      "gw": 33.0,
       "wind_gw": 9.978,
-      "solar_gw": 1.165,
+      "solar_gw": 1.162,
       "gas_gw": 4.437,
       "clean_pct": 64.0,
-      "wasted_mwh": null,
-      "wasted_gbp": null,
-      "price": null
+      "wasted_mwh": 1172.44,
+      "wasted_gbp": 32420.89,
+      "price": 158.9
     }
   ],
   "timeseries_7d": [
@@ -2428,7 +2438,7 @@
       "hhmm": "09:00",
       "g": 101.5,
       "wind_gw": 9.72,
-      "wasted_mwh": 1283.7
+      "wasted_mwh": 2456.1
     }
   ],
   "yesterday_vs_today": {
@@ -2448,9 +2458,9 @@
       "wind_yesterday_gw": 5.31,
       "wind_diff_gw": 4.41,
       "wind_pct": 83.1,
-      "wasted_today_mwh": 1283.7,
+      "wasted_today_mwh": 2456.1,
       "wasted_yesterday_mwh": 0.0,
-      "wasted_diff_mwh": 1283.7,
+      "wasted_diff_mwh": 2456.1,
       "wasted_pct": null
     },
     "hourly": [
@@ -2551,7 +2561,7 @@
         "yday_g": 136.0,
         "today_wind_gw": 9.72,
         "yday_wind_gw": 5.31,
-        "today_wasted_mwh": 1283.7,
+        "today_wasted_mwh": 2456.1,
         "yday_wasted_mwh": 0.0
       },
       {
@@ -2700,33 +2710,33 @@
     "24h": [
       {
         "name": "Moray West Offshore",
-        "curtailed_mwh": 7524.6,
-        "paid_gbp": 230343.0,
-        "net_cost_gbp": 230343.0,
+        "curtailed_mwh": 7902.6,
+        "paid_gbp": 246881.0,
+        "net_cost_gbp": 246881.0,
         "units_count": 4,
         "capacity_mw": 860.0
       },
       {
         "name": "Moray East Offshore",
-        "curtailed_mwh": 7144.0,
-        "paid_gbp": 156161.0,
-        "net_cost_gbp": 156161.0,
+        "curtailed_mwh": 7542.0,
+        "paid_gbp": 172044.0,
+        "net_cost_gbp": 172044.0,
         "units_count": 3,
         "capacity_mw": 900.0
       },
       {
         "name": "Seagreen Offshore",
-        "curtailed_mwh": 6773.5,
+        "curtailed_mwh": 7158.5,
         "paid_gbp": 0.0,
-        "net_cost_gbp": -91598.0,
+        "net_cost_gbp": -96805.0,
         "units_count": 6,
         "capacity_mw": 1773.0
       },
       {
         "name": "Viking Energy Wind Farm LLP",
-        "curtailed_mwh": 483.2,
+        "curtailed_mwh": 494.6,
         "paid_gbp": 0.0,
-        "net_cost_gbp": -9006.0,
+        "net_cost_gbp": -9218.0,
         "units_count": 2,
         "capacity_mw": 244.0
       },
@@ -2742,35 +2752,35 @@
     "latest_hour": [
       {
         "name": "Seagreen Offshore",
-        "curtailed_mwh": 989.3,
+        "curtailed_mwh": 861.9,
         "paid_gbp": 0.0,
-        "net_cost_gbp": -13378.0,
+        "net_cost_gbp": -11655.0,
         "units_count": 6,
         "capacity_mw": 1773.0
       },
       {
         "name": "Moray East Offshore",
-        "curtailed_mwh": 845.5,
-        "paid_gbp": 28364.0,
-        "net_cost_gbp": 28364.0,
+        "curtailed_mwh": 814.5,
+        "paid_gbp": 32504.0,
+        "net_cost_gbp": 32504.0,
         "units_count": 3,
         "capacity_mw": 900.0
       },
       {
         "name": "Moray West Offshore",
-        "curtailed_mwh": 739.5,
-        "paid_gbp": 28937.0,
-        "net_cost_gbp": 28937.0,
+        "curtailed_mwh": 732.5,
+        "paid_gbp": 32048.0,
+        "net_cost_gbp": 32048.0,
         "units_count": 4,
         "capacity_mw": 860.0
       },
       {
         "name": "Viking Energy Wind Farm LLP",
-        "curtailed_mwh": 112.2,
+        "curtailed_mwh": 47.2,
         "paid_gbp": 0.0,
-        "net_cost_gbp": -2091.0,
-        "units_count": 2,
-        "capacity_mw": 244.0
+        "net_cost_gbp": -880.0,
+        "units_count": 1,
+        "capacity_mw": 122.0
       }
     ],
     "total_24h_count": 5,
@@ -2962,15 +2972,15 @@
   ],
   "accuracy": {
     "status": "Verified",
-    "fuel_share_sum_pct": 100.1,
+    "fuel_share_sum_pct": 100.0,
     "embedded_wind_included": true,
-    "embedded_wind_gw": 1.56,
+    "embedded_wind_gw": 1.51,
     "embedded_wind_capacity_gw": 5.91,
-    "freshness_minutes": 45,
+    "freshness_minutes": 57,
     "neso_crosscheck": {
-      "our_wind_pct": 33.0,
+      "our_wind_pct": 32.9,
       "neso_wind_pct": 39.3,
-      "wind_delta_pp": -6.3,
+      "wind_delta_pp": -6.4,
       "our_nuclear_pct": 13.8,
       "neso_nuclear_pct": 15.9,
       "nuclear_delta_pp": -2.1,
