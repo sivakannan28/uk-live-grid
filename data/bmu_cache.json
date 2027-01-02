@@ -1,0 +1,2064 @@
+{
+  "updated_utc": "2027-01-02 11:15:53",
+  "count": 294,
+  "units": {
+    "T_ABRBO-1": {
+      "bm_unit": "T_ABRBO-1",
+      "ng_bm_unit": "ABRBO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Aberdeen Offshore Wind Farm",
+      "capacity_mw": 99.0
+    },
+    "E_ABRTW-1": {
+      "bm_unit": "E_ABRTW-1",
+      "ng_bm_unit": "ABRTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Npower Commercial Gas Limited",
+      "capacity_mw": 36.0
+    },
+    "C__PSMAR001": {
+      "bm_unit": "C__PSMAR001",
+      "ng_bm_unit": "ACHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 11.28
+    },
+    "T_ACHRW-1": {
+      "bm_unit": "T_ACHRW-1",
+      "ng_bm_unit": "ACHRW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Mobius Renewables Gen. (GB2",
+      "capacity_mw": 42.6
+    },
+    "T_AFTOW-1": {
+      "bm_unit": "T_AFTOW-1",
+      "ng_bm_unit": "AFTOW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Afton Wind Farm Limited",
+      "capacity_mw": 50.0
+    },
+    "2__BLOND003": {
+      "bm_unit": "2__BLOND003",
+      "ng_bm_unit": "AG-BEDF03",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 20.0
+    },
+    "2__PSMAR001": {
+      "bm_unit": "2__PSMAR001",
+      "ng_bm_unit": "AG-PSMA01",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 50.0
+    },
+    "E_AIRSW-1": {
+      "bm_unit": "E_AIRSW-1",
+      "ng_bm_unit": "AIRSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "ENGIE Power Limited",
+      "capacity_mw": 38.0
+    },
+    "T_AKGLW-2": {
+      "bm_unit": "T_AKGLW-2",
+      "ng_bm_unit": "AKGLW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Aikengall 2 CWCL",
+      "capacity_mw": 63.84
+    },
+    "T_AKGLW-3": {
+      "bm_unit": "T_AKGLW-3",
+      "ng_bm_unit": "AKGLW-3",
+      "fuel_type": "WIND",
+      "farm_name": "AIK2A Sustainable Energy Ltd",
+      "capacity_mw": 163.4
+    },
+    "T_ANSUW-1": {
+      "bm_unit": "T_ANSUW-1",
+      "ng_bm_unit": "ANSUW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 19.36
+    },
+    "T_ARCHW-1": {
+      "bm_unit": "T_ARCHW-1",
+      "ng_bm_unit": "ARCHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 114.0
+    },
+    "E_ASHWW-1": {
+      "bm_unit": "E_ASHWW-1",
+      "ng_bm_unit": "ASHWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 35.0
+    },
+    "E_ASLVW-1": {
+      "bm_unit": "E_ASLVW-1",
+      "ng_bm_unit": "ASLVW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Npower Commercial Gas Limited",
+      "capacity_mw": 26.0
+    },
+    "E_BABAW-1": {
+      "bm_unit": "E_BABAW-1",
+      "ng_bm_unit": "BABAW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 52.5
+    },
+    "T_BDCHW-1": {
+      "bm_unit": "T_BDCHW-1",
+      "ng_bm_unit": "BDCHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "RWE Generation UK plc",
+      "capacity_mw": 27.0
+    },
+    "T_BEATO-1": {
+      "bm_unit": "T_BEATO-1",
+      "ng_bm_unit": "BEATO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Beatrice Offshore Windfarm Ltd",
+      "capacity_mw": 184.0
+    },
+    "T_BEATO-2": {
+      "bm_unit": "T_BEATO-2",
+      "ng_bm_unit": "BEATO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Beatrice Offshore Windfarm Ltd",
+      "capacity_mw": 166.0
+    },
+    "T_BEATO-3": {
+      "bm_unit": "T_BEATO-3",
+      "ng_bm_unit": "BEATO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Beatrice Offshore Windfarm Ltd",
+      "capacity_mw": 166.0
+    },
+    "T_BEATO-4": {
+      "bm_unit": "T_BEATO-4",
+      "ng_bm_unit": "BEATO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Beatrice Offshore Windfarm Ltd",
+      "capacity_mw": 165.53
+    },
+    "T_BEINW-1": {
+      "bm_unit": "T_BEINW-1",
+      "ng_bm_unit": "BEINW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Beinneun Wind Farm Ltd",
+      "capacity_mw": 108.8
+    },
+    "T_BENBW-1": {
+      "bm_unit": "T_BENBW-1",
+      "ng_bm_unit": "BENBW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Benbrack Wind Farm",
+      "capacity_mw": 67.0
+    },
+    "E_BETHW-1": {
+      "bm_unit": "E_BETHW-1",
+      "ng_bm_unit": "BETHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 29.75
+    },
+    "T_BHLAW-1": {
+      "bm_unit": "T_BHLAW-1",
+      "ng_bm_unit": "BHLAW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 108.11
+    },
+    "E_BLARW-1": {
+      "bm_unit": "E_BLARW-1",
+      "ng_bm_unit": "BLARW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Erova Energy Limited",
+      "capacity_mw": 35.0
+    },
+    "T_BLKWW-1": {
+      "bm_unit": "T_BLKWW-1",
+      "ng_bm_unit": "BLKWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Blackcraig Wind Farm Limited",
+      "capacity_mw": 56.22
+    },
+    "T_BLLA-1": {
+      "bm_unit": "T_BLLA-1",
+      "ng_bm_unit": "BLLA-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 118.0
+    },
+    "T_BLLA-2": {
+      "bm_unit": "T_BLLA-2",
+      "ng_bm_unit": "BLLA-2",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 69.0
+    },
+    "E_BNWKW-1": {
+      "bm_unit": "E_BNWKW-1",
+      "ng_bm_unit": "BNWKW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 22.5
+    },
+    "T_BOWLW-1": {
+      "bm_unit": "T_BOWLW-1",
+      "ng_bm_unit": "BOWLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Barrow Offshore Wind Limited",
+      "capacity_mw": 90.0
+    },
+    "T_BRBEO-1": {
+      "bm_unit": "T_BRBEO-1",
+      "ng_bm_unit": "BRBEO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Burbo Extension Limited",
+      "capacity_mw": 257.7
+    },
+    "E_BRDUW-1": {
+      "bm_unit": "E_BRDUW-1",
+      "ng_bm_unit": "BRDUW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Erova Energy Limited",
+      "capacity_mw": 74.0
+    },
+    "E_BRNLW-1": {
+      "bm_unit": "E_BRNLW-1",
+      "ng_bm_unit": "BRNLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "ENGIE Power Limited",
+      "capacity_mw": 7.5
+    },
+    "T_BROCW-1": {
+      "bm_unit": "T_BROCW-1",
+      "ng_bm_unit": "BROCW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 48.0
+    },
+    "E_BRYBW-1": {
+      "bm_unit": "E_BRYBW-1",
+      "ng_bm_unit": "BRYBW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 62.71
+    },
+    "E_BTUIW-2": {
+      "bm_unit": "E_BTUIW-2",
+      "ng_bm_unit": "BTUIW-2",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 43.7
+    },
+    "E_BTUIW-3": {
+      "bm_unit": "E_BTUIW-3",
+      "ng_bm_unit": "BTUIW-3",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 52.0
+    },
+    "E_BURBO": {
+      "bm_unit": "E_BURBO",
+      "ng_bm_unit": "BURBW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Orsted Burbo (UK) Limited",
+      "capacity_mw": 90.0
+    },
+    "2__PSTAT001": {
+      "bm_unit": "2__PSTAT001",
+      "ng_bm_unit": "CAIRW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 42.0
+    },
+    "M_CAS-BEU01": {
+      "bm_unit": "M_CAS-BEU01",
+      "ng_bm_unit": "CAS-BEU01",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 93.51
+    },
+    "M_CAS-CLU01": {
+      "bm_unit": "M_CAS-CLU01",
+      "ng_bm_unit": "CAS-CLU01",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 76.2
+    },
+    "M_CAS-CON01": {
+      "bm_unit": "M_CAS-CON01",
+      "ng_bm_unit": "CAS-CON01",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 95.23
+    },
+    "M_CAS-GAR01": {
+      "bm_unit": "M_CAS-GAR01",
+      "ng_bm_unit": "CAS-GAR01",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 40.0
+    },
+    "M_CAS-KIL01": {
+      "bm_unit": "M_CAS-KIL01",
+      "ng_bm_unit": "CAS-KIL01",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 70.0
+    },
+    "M_CAS-MOR01": {
+      "bm_unit": "M_CAS-MOR01",
+      "ng_bm_unit": "CAS-MOR01",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 74.0
+    },
+    "2__PSMAE001": {
+      "bm_unit": "2__PSMAE001",
+      "ng_bm_unit": "CAUSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 0.0
+    },
+    "T_CGTHW-1": {
+      "bm_unit": "T_CGTHW-1",
+      "ng_bm_unit": "CGTHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Corriegarth Wind Energy LTD",
+      "capacity_mw": 69.0
+    },
+    "E_CLAC-1": {
+      "bm_unit": "E_CLAC-1",
+      "ng_bm_unit": "CLAC-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 43.38
+    },
+    "T_CLDCW-1": {
+      "bm_unit": "T_CLDCW-1",
+      "ng_bm_unit": "CLDCW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Clyde Windfarm (Scotland) Ltd",
+      "capacity_mw": 200.0
+    },
+    "T_CLDNW-1": {
+      "bm_unit": "T_CLDNW-1",
+      "ng_bm_unit": "CLDNW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Clyde Windfarm (Scotland) Ltd",
+      "capacity_mw": 200.0
+    },
+    "E_CLDRW-1": {
+      "bm_unit": "E_CLDRW-1",
+      "ng_bm_unit": "CLDRW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Vattenfall Energy Trading",
+      "capacity_mw": 39.0
+    },
+    "T_CLDSW-1": {
+      "bm_unit": "T_CLDSW-1",
+      "ng_bm_unit": "CLDSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Clyde Windfarm (Scotland) Ltd",
+      "capacity_mw": 150.0
+    },
+    "E_CLFLW-1": {
+      "bm_unit": "E_CLFLW-1",
+      "ng_bm_unit": "CLFLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 15.0
+    },
+    "2__PEDGE003": {
+      "bm_unit": "2__PEDGE003",
+      "ng_bm_unit": "CMSTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Edgware Energy Limited",
+      "capacity_mw": 55.75
+    },
+    "E_CMSTW-2": {
+      "bm_unit": "E_CMSTW-2",
+      "ng_bm_unit": "CMSTW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Edgware Energy Limited",
+      "capacity_mw": 36.0
+    },
+    "E_CNCLW-1": {
+      "bm_unit": "E_CNCLW-1",
+      "ng_bm_unit": "CNCLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 30.52
+    },
+    "T_COUWW-1": {
+      "bm_unit": "T_COUWW-1",
+      "ng_bm_unit": "COUWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Cour Wind farm (Scotland) Ltd",
+      "capacity_mw": 20.5
+    },
+    "T_CRDEW-1": {
+      "bm_unit": "T_CRDEW-1",
+      "ng_bm_unit": "CRDEW-1",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 24.0
+    },
+    "T_CRDEW-2": {
+      "bm_unit": "T_CRDEW-2",
+      "ng_bm_unit": "CRDEW-2",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 24.0
+    },
+    "T_CREAW-1": {
+      "bm_unit": "T_CREAW-1",
+      "ng_bm_unit": "CREAW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Creag Riabhach Wind Farm Ltd",
+      "capacity_mw": 93.0
+    },
+    "T_CRGHW-1": {
+      "bm_unit": "T_CRGHW-1",
+      "ng_bm_unit": "CRGHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 46.0
+    },
+    "E_CRGTW-1": {
+      "bm_unit": "E_CRGTW-1",
+      "ng_bm_unit": "CRGTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "British Gas Trading Ltd",
+      "capacity_mw": 4.7
+    },
+    "T_CRMLW-1": {
+      "bm_unit": "T_CRMLW-1",
+      "ng_bm_unit": "CRMLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 50.0
+    },
+    "T_CRYRW-2": {
+      "bm_unit": "T_CRYRW-2",
+      "ng_bm_unit": "CRYRW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 150.62
+    },
+    "T_CRYRW-3": {
+      "bm_unit": "T_CRYRW-3",
+      "ng_bm_unit": "CRYRW-3",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 13.8
+    },
+    "T_CRYRW-4": {
+      "bm_unit": "T_CRYRW-4",
+      "ng_bm_unit": "CRYRW-4",
+      "fuel_type": "WIND",
+      "farm_name": "Erova Energy Limited",
+      "capacity_mw": 48.2
+    },
+    "T_CUMHW-1": {
+      "bm_unit": "T_CUMHW-1",
+      "ng_bm_unit": "CUMHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Uniper UK Limited",
+      "capacity_mw": 52.0
+    },
+    "T_CUMHW-2": {
+      "bm_unit": "T_CUMHW-2",
+      "ng_bm_unit": "CUMHW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Cumberhead West",
+      "capacity_mw": 126.0
+    },
+    "T_DALQW-1": {
+      "bm_unit": "T_DALQW-1",
+      "ng_bm_unit": "DALQW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 42.85
+    },
+    "E_DALSW-1": {
+      "bm_unit": "E_DALSW-1",
+      "ng_bm_unit": "DALSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Mobius Renewables Gen. (GB)",
+      "capacity_mw": 30.0
+    },
+    "T_DBAWO-1": {
+      "bm_unit": "T_DBAWO-1",
+      "ng_bm_unit": "DBAWO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 1",
+      "capacity_mw": 302.4
+    },
+    "T_DBAWO-2": {
+      "bm_unit": "T_DBAWO-2",
+      "ng_bm_unit": "DBAWO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 1",
+      "capacity_mw": 304.0
+    },
+    "T_DBAWO-3": {
+      "bm_unit": "T_DBAWO-3",
+      "ng_bm_unit": "DBAWO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 1",
+      "capacity_mw": 302.8
+    },
+    "T_DBAWO-4": {
+      "bm_unit": "T_DBAWO-4",
+      "ng_bm_unit": "DBAWO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 1",
+      "capacity_mw": 152.6
+    },
+    "T_DBAWO-5": {
+      "bm_unit": "T_DBAWO-5",
+      "ng_bm_unit": "DBAWO-5",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 1",
+      "capacity_mw": 138.2
+    },
+    "T_DBBWO-1": {
+      "bm_unit": "T_DBBWO-1",
+      "ng_bm_unit": "DBBWO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 2",
+      "capacity_mw": 302.4
+    },
+    "T_DBBWO-2": {
+      "bm_unit": "T_DBBWO-2",
+      "ng_bm_unit": "DBBWO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 2",
+      "capacity_mw": 304.4
+    },
+    "T_DBBWO-3": {
+      "bm_unit": "T_DBBWO-3",
+      "ng_bm_unit": "DBBWO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 2",
+      "capacity_mw": 302.3
+    },
+    "T_DBBWO-4": {
+      "bm_unit": "T_DBBWO-4",
+      "ng_bm_unit": "DBBWO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 2",
+      "capacity_mw": 152.2
+    },
+    "T_DBBWO-5": {
+      "bm_unit": "T_DBBWO-5",
+      "ng_bm_unit": "DBBWO-5",
+      "fuel_type": "WIND",
+      "farm_name": "Doggerbank OWF Project 2",
+      "capacity_mw": 138.7
+    },
+    "T_DDGNO-1": {
+      "bm_unit": "T_DDGNO-1",
+      "ng_bm_unit": "DDGNO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Dudgeon Offshore Wind Ltd",
+      "capacity_mw": 108.0
+    },
+    "T_DDGNO-2": {
+      "bm_unit": "T_DDGNO-2",
+      "ng_bm_unit": "DDGNO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Dudgeon Offshore Wind Ltd",
+      "capacity_mw": 90.0
+    },
+    "T_DDGNO-3": {
+      "bm_unit": "T_DDGNO-3",
+      "ng_bm_unit": "DDGNO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Dudgeon Offshore Wind Ltd",
+      "capacity_mw": 102.0
+    },
+    "T_DDGNO-4": {
+      "bm_unit": "T_DDGNO-4",
+      "ng_bm_unit": "DDGNO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Dudgeon Offshore Wind Ltd",
+      "capacity_mw": 102.0
+    },
+    "2__NSMAE001": {
+      "bm_unit": "2__NSMAE001",
+      "ng_bm_unit": "DNBAR-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 33.39
+    },
+    "T_DNGB21": {
+      "bm_unit": "T_DNGB21",
+      "ng_bm_unit": "DNGB21",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 0.0
+    },
+    "T_DNGB22": {
+      "bm_unit": "T_DNGB22",
+      "ng_bm_unit": "DNGB22",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 0.0
+    },
+    "T_DNLWW-1": {
+      "bm_unit": "T_DNLWW-1",
+      "ng_bm_unit": "DNLWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 29.75
+    },
+    "T_DOREW-1": {
+      "bm_unit": "T_DOREW-1",
+      "ng_bm_unit": "DOREW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Dorenell Windfarm Limited",
+      "capacity_mw": 114.0
+    },
+    "T_DOREW-2": {
+      "bm_unit": "T_DOREW-2",
+      "ng_bm_unit": "DOREW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Dorenell Windfarm Limited",
+      "capacity_mw": 114.0
+    },
+    "T_DOUGW-1": {
+      "bm_unit": "T_DOUGW-1",
+      "ng_bm_unit": "DOUGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Erova Energy Limited",
+      "capacity_mw": 45.0
+    },
+    "T_DRAXX-1": {
+      "bm_unit": "T_DRAXX-1",
+      "ng_bm_unit": "DRAXX-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Drax Power Ltd",
+      "capacity_mw": 665.25
+    },
+    "T_DRAXX-2": {
+      "bm_unit": "T_DRAXX-2",
+      "ng_bm_unit": "DRAXX-2",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Drax Power Ltd",
+      "capacity_mw": 669.4
+    },
+    "T_DRAXX-3": {
+      "bm_unit": "T_DRAXX-3",
+      "ng_bm_unit": "DRAXX-3",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Drax Power Ltd",
+      "capacity_mw": 661.4
+    },
+    "T_DRAXX-4": {
+      "bm_unit": "T_DRAXX-4",
+      "ng_bm_unit": "DRAXX-4",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Drax Power Ltd",
+      "capacity_mw": 645.0
+    },
+    "T_DRSLW-1": {
+      "bm_unit": "T_DRSLW-1",
+      "ng_bm_unit": "DRSLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 70.9
+    },
+    "T_DUNGW-1": {
+      "bm_unit": "T_DUNGW-1",
+      "ng_bm_unit": "DUNGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Dunmaglass Wind Farm Limited",
+      "capacity_mw": 100.0
+    },
+    "T_DWEXW-1": {
+      "bm_unit": "T_DWEXW-1",
+      "ng_bm_unit": "DWEXW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Douglas West Extension Ltd",
+      "capacity_mw": 65.51
+    },
+    "T_EAAO-1": {
+      "bm_unit": "T_EAAO-1",
+      "ng_bm_unit": "EAAO-1",
+      "fuel_type": "WIND",
+      "farm_name": "East Anglia One Limited",
+      "capacity_mw": 358.0
+    },
+    "T_EAAO-2": {
+      "bm_unit": "T_EAAO-2",
+      "ng_bm_unit": "EAAO-2",
+      "fuel_type": "WIND",
+      "farm_name": "East Anglia One Limited",
+      "capacity_mw": 367.0
+    },
+    "T_EDINW-1": {
+      "bm_unit": "T_EDINW-1",
+      "ng_bm_unit": "EDINW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Vattenfall Wind Power Ltd",
+      "capacity_mw": 41.4
+    },
+    "T_ENHLW-1": {
+      "bm_unit": "T_ENHLW-1",
+      "ng_bm_unit": "ENHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "RWE Generation UK plc",
+      "capacity_mw": 70.0
+    },
+    "T_ERRO-1": {
+      "bm_unit": "T_ERRO-1",
+      "ng_bm_unit": "ERRO-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 25.3
+    },
+    "T_ERRO-2": {
+      "bm_unit": "T_ERRO-2",
+      "ng_bm_unit": "ERRO-2",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 25.26
+    },
+    "T_ERRO-3": {
+      "bm_unit": "T_ERRO-3",
+      "ng_bm_unit": "ERRO-3",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 25.66
+    },
+    "T_EWHLW-1": {
+      "bm_unit": "T_EWHLW-1",
+      "ng_bm_unit": "EWHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 38.0
+    },
+    "T_FARR-1": {
+      "bm_unit": "T_FARR-1",
+      "ng_bm_unit": "FAARW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 92.0
+    },
+    "T_FARR-2": {
+      "bm_unit": "T_FARR-2",
+      "ng_bm_unit": "FAARW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 92.0
+    },
+    "T_FALGW-1": {
+      "bm_unit": "T_FALGW-1",
+      "ng_bm_unit": "FALGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Fallago Rig Wind Farm Limited",
+      "capacity_mw": 144.0
+    },
+    "T_FASN-1": {
+      "bm_unit": "T_FASN-1",
+      "ng_bm_unit": "FASN-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 23.04
+    },
+    "E_FASN-4": {
+      "bm_unit": "E_FASN-4",
+      "ng_bm_unit": "FASN-4",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 8.32
+    },
+    "T_FASN-2": {
+      "bm_unit": "T_FASN-2",
+      "ng_bm_unit": "FASN2",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 23.28
+    },
+    "E_FASN-3": {
+      "bm_unit": "E_FASN-3",
+      "ng_bm_unit": "FASN3",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 24.2
+    },
+    "T_FINL-1": {
+      "bm_unit": "T_FINL-1",
+      "ng_bm_unit": "FINL-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 85.79
+    },
+    "T_FSDLW-1": {
+      "bm_unit": "T_FSDLW-1",
+      "ng_bm_unit": "FSDLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Freasdail Energy Limited",
+      "capacity_mw": 22.2
+    },
+    "T_GANW-11": {
+      "bm_unit": "T_GANW-11",
+      "ng_bm_unit": "GAOFO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Galloper Offshore WindFarm Ltd",
+      "capacity_mw": 88.0
+    },
+    "T_GANW-22": {
+      "bm_unit": "T_GANW-22",
+      "ng_bm_unit": "GAOFO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Galloper Offshore WindFarm Ltd",
+      "capacity_mw": 385.82
+    },
+    "T_GANW-13": {
+      "bm_unit": "T_GANW-13",
+      "ng_bm_unit": "GAOFO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Galloper Offshore WindFarm Ltd",
+      "capacity_mw": 88.0
+    },
+    "T_GANW-24": {
+      "bm_unit": "T_GANW-24",
+      "ng_bm_unit": "GAOFO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Galloper Offshore WindFarm Ltd",
+      "capacity_mw": 88.0
+    },
+    "E_GDSTW-1": {
+      "bm_unit": "E_GDSTW-1",
+      "ng_bm_unit": "GDSTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Mobius Renewables Gen. (GB)",
+      "capacity_mw": 13.29
+    },
+    "E_GLCHW-1": {
+      "bm_unit": "E_GLCHW-1",
+      "ng_bm_unit": "GLCHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "ENGIE Power Limited",
+      "capacity_mw": 27.44
+    },
+    "T_GLNDO-1": {
+      "bm_unit": "T_GLNDO-1",
+      "ng_bm_unit": "GLNDO-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 100.0
+    },
+    "T_GLNKW-1": {
+      "bm_unit": "T_GLNKW-1",
+      "ng_bm_unit": "GLNKW-1",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 52.0
+    },
+    "E_GLOFW-1": {
+      "bm_unit": "E_GLOFW-1",
+      "ng_bm_unit": "GLOFW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Glens of Foudland Ltd",
+      "capacity_mw": 26.7
+    },
+    "T_GLWSW-1": {
+      "bm_unit": "T_GLWSW-1",
+      "ng_bm_unit": "GLWSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "GALAWHISTLE WIND FARM",
+      "capacity_mw": 55.2
+    },
+    "T_GNAPW-1": {
+      "bm_unit": "T_GNAPW-1",
+      "ng_bm_unit": "GNAPW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 22.0
+    },
+    "T_GNFSW-1": {
+      "bm_unit": "T_GNFSW-1",
+      "ng_bm_unit": "GNFSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Gunfleet Sands Limited",
+      "capacity_mw": 108.0
+    },
+    "T_GNFSW-2": {
+      "bm_unit": "T_GNFSW-2",
+      "ng_bm_unit": "GNFSW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Gunfleet Sands II Limited",
+      "capacity_mw": 64.48
+    },
+    "T_GORDW-1": {
+      "bm_unit": "T_GORDW-1",
+      "ng_bm_unit": "GORDW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 86.76
+    },
+    "T_GORDW-2": {
+      "bm_unit": "T_GORDW-2",
+      "ng_bm_unit": "GORDW-2",
+      "fuel_type": "WIND",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 58.73
+    },
+    "T_GRGBW-1": {
+      "bm_unit": "T_GRGBW-1",
+      "ng_bm_unit": "GRGBW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Greater Gabbard Offshore Winds",
+      "capacity_mw": 205.0
+    },
+    "T_GRGBW-2": {
+      "bm_unit": "T_GRGBW-2",
+      "ng_bm_unit": "GRGBW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Greater Gabbard Offshore Winds",
+      "capacity_mw": 167.0
+    },
+    "T_GRGBW-3": {
+      "bm_unit": "T_GRGBW-3",
+      "ng_bm_unit": "GRGBW-3",
+      "fuel_type": "WIND",
+      "farm_name": "Greater Gabbard Offshore Winds",
+      "capacity_mw": 167.0
+    },
+    "E_GRGRW-1": {
+      "bm_unit": "E_GRGRW-1",
+      "ng_bm_unit": "GRGRW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Evolve Energy Supply Limited",
+      "capacity_mw": 37.65
+    },
+    "T_GRIFW-1": {
+      "bm_unit": "T_GRIFW-1",
+      "ng_bm_unit": "GRIFW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Griffin Wind Farm Ltd",
+      "capacity_mw": 102.0
+    },
+    "T_GRIFW-2": {
+      "bm_unit": "T_GRIFW-2",
+      "ng_bm_unit": "GRIFW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Griffin Wind Farm Ltd",
+      "capacity_mw": 104.0
+    },
+    "T_GYMR-15": {
+      "bm_unit": "T_GYMR-15",
+      "ng_bm_unit": "GYMRO-15",
+      "fuel_type": "WIND",
+      "farm_name": "Gwynt y Mor Offshore Wind Farm",
+      "capacity_mw": 148.0
+    },
+    "T_GYMR-17": {
+      "bm_unit": "T_GYMR-17",
+      "ng_bm_unit": "GYMRO-17",
+      "fuel_type": "WIND",
+      "farm_name": "Gwynt y Mor Offshore Wind Farm",
+      "capacity_mw": 148.0
+    },
+    "T_GYMR-26": {
+      "bm_unit": "T_GYMR-26",
+      "ng_bm_unit": "GYMRO-26",
+      "fuel_type": "WIND",
+      "farm_name": "Gwynt y Mor Offshore Wind Farm",
+      "capacity_mw": 148.0
+    },
+    "T_GYMR-28": {
+      "bm_unit": "T_GYMR-28",
+      "ng_bm_unit": "GYMRO-28",
+      "fuel_type": "WIND",
+      "farm_name": "Gwynt y Mor Offshore Wind Farm",
+      "capacity_mw": 148.0
+    },
+    "T_HADHW-1": {
+      "bm_unit": "T_HADHW-1",
+      "ng_bm_unit": "HADHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SSE Renewables Wind Farms",
+      "capacity_mw": 130.0
+    },
+    "T_HAGHW-2": {
+      "bm_unit": "T_HAGHW-2",
+      "ng_bm_unit": "HAGHW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Hagshaw Hill",
+      "capacity_mw": 51.3
+    },
+    "T_HAHAW-1": {
+      "bm_unit": "T_HAHAW-1",
+      "ng_bm_unit": "HAHAW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Hagshaw Hill",
+      "capacity_mw": 30.26
+    },
+    "T_HALSW-1": {
+      "bm_unit": "T_HALSW-1",
+      "ng_bm_unit": "HALSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 30.0
+    },
+    "E_HBHDW-1": {
+      "bm_unit": "E_HBHDW-1",
+      "ng_bm_unit": "HBHDW-1",
+      "fuel_type": "WIND",
+      "farm_name": "LDV Harburnhead Ltd",
+      "capacity_mw": 51.7
+    },
+    "T_HEYM11": {
+      "bm_unit": "T_HEYM11",
+      "ng_bm_unit": "HEYM11",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 610.0
+    },
+    "T_HEYM12": {
+      "bm_unit": "T_HEYM12",
+      "ng_bm_unit": "HEYM12",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 585.0
+    },
+    "T_HEYM27": {
+      "bm_unit": "T_HEYM27",
+      "ng_bm_unit": "HEYM27",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 660.0
+    },
+    "T_HEYM28": {
+      "bm_unit": "T_HEYM28",
+      "ng_bm_unit": "HEYM28",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 676.15
+    },
+    "T_HINB-7": {
+      "bm_unit": "T_HINB-7",
+      "ng_bm_unit": "HINB-7",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 0.0
+    },
+    "T_HINB-8": {
+      "bm_unit": "T_HINB-8",
+      "ng_bm_unit": "HINB-8",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 0.0
+    },
+    "E_HLGLW-1": {
+      "bm_unit": "E_HLGLW-1",
+      "ng_bm_unit": "HLGLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "ENGIE Power Limited",
+      "capacity_mw": 28.0
+    },
+    "E_HLTWW-1": {
+      "bm_unit": "E_HLTWW-1",
+      "ng_bm_unit": "HLTWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "ScottishPower Energy Retail",
+      "capacity_mw": 48.0
+    },
+    "T_HMGTO-1": {
+      "bm_unit": "T_HMGTO-1",
+      "ng_bm_unit": "HMGTO-1",
+      "fuel_type": "WIND",
+      "farm_name": "RWE Renewables UK Humber Wind",
+      "capacity_mw": 108.0
+    },
+    "T_HMGTO-2": {
+      "bm_unit": "T_HMGTO-2",
+      "ng_bm_unit": "HMGTO-2",
+      "fuel_type": "WIND",
+      "farm_name": "RWE Renewables UK Humber Wind",
+      "capacity_mw": 111.0
+    },
+    "T_HOWAO-1": {
+      "bm_unit": "T_HOWAO-1",
+      "ng_bm_unit": "HOWAO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Hornsea 1 Limited",
+      "capacity_mw": 400.0
+    },
+    "T_HOWAO-2": {
+      "bm_unit": "T_HOWAO-2",
+      "ng_bm_unit": "HOWAO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Hornsea 1 Limited",
+      "capacity_mw": 400.0
+    },
+    "T_HOWAO-3": {
+      "bm_unit": "T_HOWAO-3",
+      "ng_bm_unit": "HOWAO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Hornsea 1 Limited",
+      "capacity_mw": 400.0
+    },
+    "T_HOWBO-1": {
+      "bm_unit": "T_HOWBO-1",
+      "ng_bm_unit": "HOWBO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Hornsea 2 (Breesea)",
+      "capacity_mw": 440.0
+    },
+    "T_HOWBO-2": {
+      "bm_unit": "T_HOWBO-2",
+      "ng_bm_unit": "HOWBO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Hornsea 2 (Sonningmay)",
+      "capacity_mw": 440.0
+    },
+    "T_HOWBO-3": {
+      "bm_unit": "T_HOWBO-3",
+      "ng_bm_unit": "HOWBO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Hornsea 2 (Soundmark)",
+      "capacity_mw": 440.0
+    },
+    "E_HRHLW-1": {
+      "bm_unit": "E_HRHLW-1",
+      "ng_bm_unit": "HRHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 30.0
+    },
+    "T_HRSTW-1": {
+      "bm_unit": "T_HRSTW-1",
+      "ng_bm_unit": "HRSTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 142.3
+    },
+    "T_HRTL-1": {
+      "bm_unit": "T_HRTL-1",
+      "ng_bm_unit": "HRTL-1",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 620.0
+    },
+    "T_HRTL-2": {
+      "bm_unit": "T_HRTL-2",
+      "ng_bm_unit": "HRTL-2",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 620.0
+    },
+    "T_HUNB-7": {
+      "bm_unit": "T_HUNB-7",
+      "ng_bm_unit": "HUNB-7",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 510.0
+    },
+    "T_HUNB-8": {
+      "bm_unit": "T_HUNB-8",
+      "ng_bm_unit": "HUNB-8",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 510.0
+    },
+    "E_HYWDW-1": {
+      "bm_unit": "E_HYWDW-1",
+      "ng_bm_unit": "HYWDW-1",
+      "fuel_type": "WIND",
+      "farm_name": "HYWINDSC",
+      "capacity_mw": 30.0
+    },
+    "T_INCWO-1": {
+      "bm_unit": "T_INCWO-1",
+      "ng_bm_unit": "INCWO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Inch CAPE Offshore Ltd",
+      "capacity_mw": 450.0
+    },
+    "T_INCWO-2": {
+      "bm_unit": "T_INCWO-2",
+      "ng_bm_unit": "INCWO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Inch CAPE Offshore Ltd",
+      "capacity_mw": 90.0
+    },
+    "T_INCWO-3": {
+      "bm_unit": "T_INCWO-3",
+      "ng_bm_unit": "INCWO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Inch CAPE Offshore Ltd",
+      "capacity_mw": 360.0
+    },
+    "T_INCWO-4": {
+      "bm_unit": "T_INCWO-4",
+      "ng_bm_unit": "INCWO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Inch CAPE Offshore Ltd",
+      "capacity_mw": 180.0
+    },
+    "T_JGPR-1": {
+      "bm_unit": "T_JGPR-1",
+      "ng_bm_unit": "JGPR-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "JG Pears Power Ltd",
+      "capacity_mw": 13.0
+    },
+    "T_KENNW-1": {
+      "bm_unit": "T_KENNW-1",
+      "ng_bm_unit": "KENNW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Kennoxhead Wind Farm",
+      "capacity_mw": 60.0
+    },
+    "E_KHLLW-1": {
+      "bm_unit": "E_KHLLW-1",
+      "ng_bm_unit": "KHLLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Unify Energy Limited",
+      "capacity_mw": 18.8
+    },
+    "T_KILBW-1": {
+      "bm_unit": "T_KILBW-1",
+      "ng_bm_unit": "KILBW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Kilbraur Wind Energy Ltd",
+      "capacity_mw": 68.51
+    },
+    "E_KINCW-1": {
+      "bm_unit": "E_KINCW-1",
+      "ng_bm_unit": "KINCW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 49.6
+    },
+    "T_KLGLW-1": {
+      "bm_unit": "T_KLGLW-1",
+      "ng_bm_unit": "KLGLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 228.0
+    },
+    "T_KLGLW-2": {
+      "bm_unit": "T_KLGLW-2",
+      "ng_bm_unit": "KLGLW-2",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 225.0
+    },
+    "T_KPMRW-1": {
+      "bm_unit": "T_KPMRW-1",
+      "ng_bm_unit": "KPMRW-1",
+      "fuel_type": "WIND",
+      "farm_name": "KYPE MUIR WIND FARM LIMITED",
+      "capacity_mw": 89.0
+    },
+    "T_KTHLW-1": {
+      "bm_unit": "T_KTHLW-1",
+      "ng_bm_unit": "KTHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 4.54
+    },
+    "T_KYPEW-1": {
+      "bm_unit": "T_KYPEW-1",
+      "ng_bm_unit": "KYPEW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Kype Extension Wind Farm Ltd",
+      "capacity_mw": 67.0
+    },
+    "T_LARYW-1": {
+      "bm_unit": "T_LARYW-1",
+      "ng_bm_unit": "LARYO-1",
+      "fuel_type": "WIND",
+      "farm_name": "London Array Limited",
+      "capacity_mw": 171.0
+    },
+    "T_LARYW-2": {
+      "bm_unit": "T_LARYW-2",
+      "ng_bm_unit": "LARYO-2",
+      "fuel_type": "WIND",
+      "farm_name": "London Array Limited",
+      "capacity_mw": 171.0
+    },
+    "T_LARYW-3": {
+      "bm_unit": "T_LARYW-3",
+      "ng_bm_unit": "LARYO-3",
+      "fuel_type": "WIND",
+      "farm_name": "London Array Limited",
+      "capacity_mw": 171.0
+    },
+    "T_LARYW-4": {
+      "bm_unit": "T_LARYW-4",
+      "ng_bm_unit": "LARYO-4",
+      "fuel_type": "WIND",
+      "farm_name": "London Array Limited",
+      "capacity_mw": 191.1
+    },
+    "T_LCLTW-1": {
+      "bm_unit": "T_LCLTW-1",
+      "ng_bm_unit": "LCLTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 69.0
+    },
+    "2__PMARB001": {
+      "bm_unit": "2__PMARB001",
+      "ng_bm_unit": "LCSMH-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "Marble Power Limited",
+      "capacity_mw": 80.0
+    },
+    "T_LIMKW-1": {
+      "bm_unit": "T_LIMKW-1",
+      "ng_bm_unit": "LIMKW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Limekiln Extension Ltd",
+      "capacity_mw": 106.0
+    },
+    "T_LNCSW-1": {
+      "bm_unit": "T_LNCSW-1",
+      "ng_bm_unit": "LNCSO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Lincs Wind Farm Ltd",
+      "capacity_mw": 150.0
+    },
+    "T_LNCSW-2": {
+      "bm_unit": "T_LNCSW-2",
+      "ng_bm_unit": "LNCSO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Lincs Wind Farm Ltd",
+      "capacity_mw": 150.0
+    },
+    "E_LYNE1": {
+      "bm_unit": "E_LYNE1",
+      "ng_bm_unit": "LNMTH-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "EP UK INVESTMENTS LIMITED",
+      "capacity_mw": 140.0
+    },
+    "E_LYNE2": {
+      "bm_unit": "E_LYNE2",
+      "ng_bm_unit": "LNMTH-2",
+      "fuel_type": "BIOMASS",
+      "farm_name": "EP UK INVESTMENTS LIMITED",
+      "capacity_mw": 140.0
+    },
+    "E_LYNE3": {
+      "bm_unit": "E_LYNE3",
+      "ng_bm_unit": "LNMTH-3",
+      "fuel_type": "BIOMASS",
+      "farm_name": "EP UK INVESTMENTS LIMITED",
+      "capacity_mw": 140.0
+    },
+    "E_MARK-1": {
+      "bm_unit": "E_MARK-1",
+      "ng_bm_unit": "MARK-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Edgware Energy Limited",
+      "capacity_mw": 86.14
+    },
+    "2__PSTAT002": {
+      "bm_unit": "2__PSTAT002",
+      "ng_bm_unit": "MDHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 76.0
+    },
+    "T_MIDMW-1": {
+      "bm_unit": "T_MIDMW-1",
+      "ng_bm_unit": "MIDMW-1",
+      "fuel_type": "WIND",
+      "farm_name": "MIDDLE MUIR WIND FARM LIMITED",
+      "capacity_mw": 51.0
+    },
+    "T_MILWW-1": {
+      "bm_unit": "T_MILWW-1",
+      "ng_bm_unit": "MILWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Millennium Wind Energy Ltd",
+      "capacity_mw": 65.0
+    },
+    "E_MINSW-1": {
+      "bm_unit": "E_MINSW-1",
+      "ng_bm_unit": "MINSW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Mobius Renewables Gen. (GB)",
+      "capacity_mw": 38.12
+    },
+    "T_MKHLW-1": {
+      "bm_unit": "T_MKHLW-1",
+      "ng_bm_unit": "MKHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 53.0
+    },
+    "T_MOWEO-1": {
+      "bm_unit": "T_MOWEO-1",
+      "ng_bm_unit": "MOWEO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Moray East Offshore",
+      "capacity_mw": 300.0
+    },
+    "T_MOWEO-2": {
+      "bm_unit": "T_MOWEO-2",
+      "ng_bm_unit": "MOWEO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Moray East Offshore",
+      "capacity_mw": 300.0
+    },
+    "T_MOWEO-3": {
+      "bm_unit": "T_MOWEO-3",
+      "ng_bm_unit": "MOWEO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Moray East Offshore",
+      "capacity_mw": 300.0
+    },
+    "T_MOWWO-1": {
+      "bm_unit": "T_MOWWO-1",
+      "ng_bm_unit": "MOWWO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Moray West Offshore",
+      "capacity_mw": 215.0
+    },
+    "T_MOWWO-2": {
+      "bm_unit": "T_MOWWO-2",
+      "ng_bm_unit": "MOWWO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Moray West Offshore",
+      "capacity_mw": 215.0
+    },
+    "T_MOWWO-3": {
+      "bm_unit": "T_MOWWO-3",
+      "ng_bm_unit": "MOWWO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Moray West Offshore",
+      "capacity_mw": 143.0
+    },
+    "T_MOWWO-4": {
+      "bm_unit": "T_MOWWO-4",
+      "ng_bm_unit": "MOWWO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Moray West Offshore",
+      "capacity_mw": 287.0
+    },
+    "E_MOYEW-1": {
+      "bm_unit": "E_MOYEW-1",
+      "ng_bm_unit": "MOYEW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 60.0
+    },
+    "T_MYGPW-1": {
+      "bm_unit": "T_MYGPW-1",
+      "ng_bm_unit": "MYGPW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Minnygap Energy Limited",
+      "capacity_mw": 25.0
+    },
+    "T_NANT-1": {
+      "bm_unit": "T_NANT-1",
+      "ng_bm_unit": "NANT-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 20.0
+    },
+    "T_NNGAO-1": {
+      "bm_unit": "T_NNGAO-1",
+      "ng_bm_unit": "NNGAO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Neart Na Gaoithe Offshore Wind",
+      "capacity_mw": 224.0
+    },
+    "T_NNGAO-2": {
+      "bm_unit": "T_NNGAO-2",
+      "ng_bm_unit": "NNGAO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Neart Na Gaoithe Offshore Wind",
+      "capacity_mw": 224.0
+    },
+    "2__NNATP001": {
+      "bm_unit": "2__NNATP001",
+      "ng_bm_unit": "NNPW01",
+      "fuel_type": "WIND",
+      "farm_name": "Npower Commercial Gas Limited",
+      "capacity_mw": 50.0
+    },
+    "T_NOKYW-1": {
+      "bm_unit": "T_NOKYW-1",
+      "ng_bm_unit": "NOKYW-1",
+      "fuel_type": "WIND",
+      "farm_name": "North Kyle Wind Farm",
+      "capacity_mw": 106.0
+    },
+    "T_NOKYW-2": {
+      "bm_unit": "T_NOKYW-2",
+      "ng_bm_unit": "NOKYW-2",
+      "fuel_type": "WIND",
+      "farm_name": "North Kyle Wind Farm",
+      "capacity_mw": 106.0
+    },
+    "T_OMNDW-1": {
+      "bm_unit": "T_OMNDW-1",
+      "ng_bm_unit": "OMNDO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Ormonde Energy Ltd",
+      "capacity_mw": 150.76
+    },
+    "2__PENEC002": {
+      "bm_unit": "2__PENEC002",
+      "ng_bm_unit": "PAUHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 70.17
+    },
+    "T_PGBIW-1": {
+      "bm_unit": "T_PGBIW-1",
+      "ng_bm_unit": "PGBIW-1",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 16.0
+    },
+    "E_PIBUW-1": {
+      "bm_unit": "E_PIBUW-1",
+      "ng_bm_unit": "PIBUW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Npower Commercial Gas Limited",
+      "capacity_mw": 36.0
+    },
+    "T_PLOEW-1": {
+      "bm_unit": "T_PLOEW-1",
+      "ng_bm_unit": "PLOEW-1",
+      "fuel_type": "WIND",
+      "farm_name": "PENCLOE WIND ENERGY LIMITED",
+      "capacity_mw": 81.0
+    },
+    "T_PNYCW-1": {
+      "bm_unit": "T_PNYCW-1",
+      "ng_bm_unit": "PNYCW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Pen y Cymoedd Wind Farm LTD",
+      "capacity_mw": 228.0
+    },
+    "T_PRSTW-1": {
+      "bm_unit": "T_PRSTW-1",
+      "ng_bm_unit": "PRSTW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Priestgill Wind Farm",
+      "capacity_mw": 43.63
+    },
+    "T_RCBKO-1": {
+      "bm_unit": "T_RCBKO-1",
+      "ng_bm_unit": "RCBKO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Race Bank Wind Farm Ltd",
+      "capacity_mw": 284.0
+    },
+    "T_RCBKO-2": {
+      "bm_unit": "T_RCBKO-2",
+      "ng_bm_unit": "RCBKO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Race Bank Wind Farm Ltd",
+      "capacity_mw": 290.0
+    },
+    "T_RMPNO-1": {
+      "bm_unit": "T_RMPNO-1",
+      "ng_bm_unit": "RMPNO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Rampion Offshore Windfarm Ltd",
+      "capacity_mw": 200.1
+    },
+    "T_RMPNO-2": {
+      "bm_unit": "T_RMPNO-2",
+      "ng_bm_unit": "RMPNO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Rampion Offshore Windfarm Ltd",
+      "capacity_mw": 202.88
+    },
+    "2__PENEC001": {
+      "bm_unit": "2__PENEC001",
+      "ng_bm_unit": "ROTHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 54.5
+    },
+    "T_RREW-1": {
+      "bm_unit": "T_RREW-1",
+      "ng_bm_unit": "RREW-1",
+      "fuel_type": "WIND",
+      "farm_name": "RWE Renewables UK Robin Rigg",
+      "capacity_mw": 114.29
+    },
+    "T_RRWW-1": {
+      "bm_unit": "T_RRWW-1",
+      "ng_bm_unit": "RRWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "RWE Renewables UK Robin Rigg",
+      "capacity_mw": 90.84
+    },
+    "2__PEDGE004": {
+      "bm_unit": "2__PEDGE004",
+      "ng_bm_unit": "RSHLW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Edgware Energy Limited",
+      "capacity_mw": 27.38
+    },
+    "T_SAKNW-1": {
+      "bm_unit": "T_SAKNW-1",
+      "ng_bm_unit": "SAKNW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Sandy Knowe Wind Farm Ltd",
+      "capacity_mw": 87.0
+    },
+    "T_SANQW-1": {
+      "bm_unit": "T_SANQW-1",
+      "ng_bm_unit": "SANQW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SANQUHAR CWCL",
+      "capacity_mw": 32.08
+    },
+    "T_SANQW-2": {
+      "bm_unit": "T_SANQW-2",
+      "ng_bm_unit": "SANQW-2",
+      "fuel_type": "WIND",
+      "farm_name": "SANQUHAR II COMMUNITY WIND CO",
+      "capacity_mw": 83.4
+    },
+    "T_SANQW-3": {
+      "bm_unit": "T_SANQW-3",
+      "ng_bm_unit": "SANQW-3",
+      "fuel_type": "WIND",
+      "farm_name": "SANQUHAR II COMMUNITY WIND CO",
+      "capacity_mw": 186.0
+    },
+    "T_SGRWO-1": {
+      "bm_unit": "T_SGRWO-1",
+      "ng_bm_unit": "SGRWO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Seagreen Offshore",
+      "capacity_mw": 358.0
+    },
+    "T_SGRWO-2": {
+      "bm_unit": "T_SGRWO-2",
+      "ng_bm_unit": "SGRWO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Seagreen Offshore",
+      "capacity_mw": 220.0
+    },
+    "T_SGRWO-3": {
+      "bm_unit": "T_SGRWO-3",
+      "ng_bm_unit": "SGRWO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Seagreen Offshore",
+      "capacity_mw": 374.62
+    },
+    "T_SGRWO-4": {
+      "bm_unit": "T_SGRWO-4",
+      "ng_bm_unit": "SGRWO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Seagreen Offshore",
+      "capacity_mw": 140.0
+    },
+    "T_SGRWO-5": {
+      "bm_unit": "T_SGRWO-5",
+      "ng_bm_unit": "SGRWO-5",
+      "fuel_type": "WIND",
+      "farm_name": "Seagreen Offshore",
+      "capacity_mw": 300.0
+    },
+    "T_SGRWO-6": {
+      "bm_unit": "T_SGRWO-6",
+      "ng_bm_unit": "SGRWO-6",
+      "fuel_type": "WIND",
+      "farm_name": "Seagreen Offshore",
+      "capacity_mw": 380.0
+    },
+    "T_SHRSW-1": {
+      "bm_unit": "T_SHRSW-1",
+      "ng_bm_unit": "SHRSO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Scira Offshore Energy Limited",
+      "capacity_mw": 158.4
+    },
+    "T_SHRSW-2": {
+      "bm_unit": "T_SHRSW-2",
+      "ng_bm_unit": "SHRSO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Scira Offshore Energy Limited",
+      "capacity_mw": 158.4
+    },
+    "T_SIZB-1": {
+      "bm_unit": "T_SIZB-1",
+      "ng_bm_unit": "SIZB-1",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 656.92
+    },
+    "T_SIZB-2": {
+      "bm_unit": "T_SIZB-2",
+      "ng_bm_unit": "SIZB-2",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 630.0
+    },
+    "M_SLOY-1": {
+      "bm_unit": "M_SLOY-1",
+      "ng_bm_unit": "SLOY-1",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 50.0
+    },
+    "T_SLOY-2": {
+      "bm_unit": "T_SLOY-2",
+      "ng_bm_unit": "SLOY-2",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 41.0
+    },
+    "T_SLOY-3": {
+      "bm_unit": "T_SLOY-3",
+      "ng_bm_unit": "SLOY-3",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 41.46
+    },
+    "M_SLOY-4": {
+      "bm_unit": "M_SLOY-4",
+      "ng_bm_unit": "SLOY-4",
+      "fuel_type": "NPSHYD",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 40.0
+    },
+    "T_SOFOW-11": {
+      "bm_unit": "T_SOFOW-11",
+      "ng_bm_unit": "SOFWO-11",
+      "fuel_type": "WIND",
+      "farm_name": "Sofia Offshore Wind Farm Ltd",
+      "capacity_mw": 457.0
+    },
+    "T_SOFOW-12": {
+      "bm_unit": "T_SOFOW-12",
+      "ng_bm_unit": "SOFWO-12",
+      "fuel_type": "WIND",
+      "farm_name": "Sofia Offshore Wind Farm Ltd",
+      "capacity_mw": 457.0
+    },
+    "T_SOFOW-21": {
+      "bm_unit": "T_SOFOW-21",
+      "ng_bm_unit": "SOFWO-21",
+      "fuel_type": "WIND",
+      "farm_name": "Sofia Offshore Wind Farm Ltd",
+      "capacity_mw": 457.0
+    },
+    "T_SOFOW-22": {
+      "bm_unit": "T_SOFOW-22",
+      "ng_bm_unit": "SOFWO-22",
+      "fuel_type": "WIND",
+      "farm_name": "Sofia Offshore Wind Farm Ltd",
+      "capacity_mw": 457.0
+    },
+    "T_SOKYW-1": {
+      "bm_unit": "T_SOKYW-1",
+      "ng_bm_unit": "SOKYW-1",
+      "fuel_type": "WIND",
+      "farm_name": "South Kyle Wind Farm Limited",
+      "capacity_mw": 426.92
+    },
+    "T_STLGW-1": {
+      "bm_unit": "T_STLGW-1",
+      "ng_bm_unit": "STLGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Stronelairg Windfarm Limited",
+      "capacity_mw": 108.0
+    },
+    "T_STLGW-2": {
+      "bm_unit": "T_STLGW-2",
+      "ng_bm_unit": "STLGW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Stronelairg Windfarm Limited",
+      "capacity_mw": 108.0
+    },
+    "T_STLGW-3": {
+      "bm_unit": "T_STLGW-3",
+      "ng_bm_unit": "STLGW-3",
+      "fuel_type": "WIND",
+      "farm_name": "Stronelairg Windfarm Limited",
+      "capacity_mw": 108.0
+    },
+    "E_STRHW-1": {
+      "bm_unit": "E_STRHW-1",
+      "ng_bm_unit": "STRHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "ENGIE Power Limited",
+      "capacity_mw": 36.67
+    },
+    "T_STRNW-1": {
+      "bm_unit": "T_STRNW-1",
+      "ng_bm_unit": "STRNW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Strathy Wind Farm Limited",
+      "capacity_mw": 70.0
+    },
+    "E_SWBKW-1": {
+      "bm_unit": "E_SWBKW-1",
+      "ng_bm_unit": "SWBKW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Vattenfall Energy Trading",
+      "capacity_mw": 34.0
+    },
+    "2__PSMAE003": {
+      "bm_unit": "2__PSMAE003",
+      "ng_bm_unit": "TACHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 12.9
+    },
+    "T_TDBNW-1": {
+      "bm_unit": "T_TDBNW-1",
+      "ng_bm_unit": "TDBNW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SSE Generation Ltd",
+      "capacity_mw": 31.6
+    },
+    "T_THNTO-1": {
+      "bm_unit": "T_THNTO-1",
+      "ng_bm_unit": "THNTO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Thanet Offshore Wind Limited",
+      "capacity_mw": 287.7
+    },
+    "T_THNTO-2": {
+      "bm_unit": "T_THNTO-2",
+      "ng_bm_unit": "THNTO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Thanet Offshore Wind Limited",
+      "capacity_mw": 230.16
+    },
+    "T_TKNEW-1": {
+      "bm_unit": "T_TKNEW-1",
+      "ng_bm_unit": "TKNEW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Triton Knoll Offshore Wind",
+      "capacity_mw": 412.0
+    },
+    "T_TKNWW-1": {
+      "bm_unit": "T_TKNWW-1",
+      "ng_bm_unit": "TKNWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Triton Knoll Offshore Wind",
+      "capacity_mw": 412.0
+    },
+    "E_TLYMW-1": {
+      "bm_unit": "E_TLYMW-1",
+      "ng_bm_unit": "TLYMW-1",
+      "fuel_type": "WIND",
+      "farm_name": "EDF Energy Customers Limited",
+      "capacity_mw": 20.0
+    },
+    "C__PSTAT011": {
+      "bm_unit": "C__PSTAT011",
+      "ng_bm_unit": "TMNCW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Statkraft Markets Gmbh",
+      "capacity_mw": 40.0
+    },
+    "T_TORN-1": {
+      "bm_unit": "T_TORN-1",
+      "ng_bm_unit": "TORN-1",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 652.0
+    },
+    "T_TORN-2": {
+      "bm_unit": "T_TORN-2",
+      "ng_bm_unit": "TORN-2",
+      "fuel_type": "NUCLEAR",
+      "farm_name": "EDF Energy Nuclear Generation",
+      "capacity_mw": 700.0
+    },
+    "T_TRLGW-1": {
+      "bm_unit": "T_TRLGW-1",
+      "ng_bm_unit": "TRLGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Smartestenergy Limited",
+      "capacity_mw": 18.74
+    },
+    "T_TSREP-1": {
+      "bm_unit": "T_TSREP-1",
+      "ng_bm_unit": "TSREP-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "MGT TEESSIDE LTD.",
+      "capacity_mw": 285.0
+    },
+    "E_TULWW-1": {
+      "bm_unit": "E_TULWW-1",
+      "ng_bm_unit": "TULWW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 17.0
+    },
+    "E_TULWW-2": {
+      "bm_unit": "E_TULWW-2",
+      "ng_bm_unit": "TULWW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Eneco Energy Trade",
+      "capacity_mw": 25.0
+    },
+    "T_TWSHW-1": {
+      "bm_unit": "T_TWSHW-1",
+      "ng_bm_unit": "TWSHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Twentyshilling Limited",
+      "capacity_mw": 37.8
+    },
+    "T_USKM-13": {
+      "bm_unit": "T_USKM-13",
+      "ng_bm_unit": "USKM-13",
+      "fuel_type": "BIOMASS",
+      "farm_name": "SIMEC Uskmouth Power Limited",
+      "capacity_mw": 14.0
+    },
+    "T_USKM-14": {
+      "bm_unit": "T_USKM-14",
+      "ng_bm_unit": "USKM-14",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Marble Power Limited",
+      "capacity_mw": 0.0
+    },
+    "T_USKM-15": {
+      "bm_unit": "T_USKM-15",
+      "ng_bm_unit": "USKM-15",
+      "fuel_type": "BIOMASS",
+      "farm_name": "Marble Power Limited",
+      "capacity_mw": 0.0
+    },
+    "T_VKNGW-1": {
+      "bm_unit": "T_VKNGW-1",
+      "ng_bm_unit": "VKNGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Viking Energy Wind Farm LLP",
+      "capacity_mw": 121.8
+    },
+    "T_VKNGW-2": {
+      "bm_unit": "T_VKNGW-2",
+      "ng_bm_unit": "VKNGW-2",
+      "fuel_type": "WIND",
+      "farm_name": "Viking Energy Wind Farm LLP",
+      "capacity_mw": 121.8
+    },
+    "T_VKNGW-3": {
+      "bm_unit": "T_VKNGW-3",
+      "ng_bm_unit": "VKNGW-3",
+      "fuel_type": "WIND",
+      "farm_name": "Viking Energy Wind Farm LLP",
+      "capacity_mw": 121.8
+    },
+    "T_VKNGW-4": {
+      "bm_unit": "T_VKNGW-4",
+      "ng_bm_unit": "VKNGW-4",
+      "fuel_type": "WIND",
+      "farm_name": "Viking Energy Wind Farm LLP",
+      "capacity_mw": 121.8
+    },
+    "T_WDNSO-1": {
+      "bm_unit": "T_WDNSO-1",
+      "ng_bm_unit": "WDNSO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Morecambe Wind Limited",
+      "capacity_mw": 197.0
+    },
+    "T_WDNSO-2": {
+      "bm_unit": "T_WDNSO-2",
+      "ng_bm_unit": "WDNSO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Morecambe Wind Limited",
+      "capacity_mw": 201.0
+    },
+    "T_WDRGW-1": {
+      "bm_unit": "T_WDRGW-1",
+      "ng_bm_unit": "WDRGW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Windy Rig Wind Farm Limited",
+      "capacity_mw": 42.8
+    },
+    "T_WHIHW-1": {
+      "bm_unit": "T_WHIHW-1",
+      "ng_bm_unit": "WHIHW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Whiteside Hill",
+      "capacity_mw": 27.52
+    },
+    "T_WHILW-1": {
+      "bm_unit": "T_WHILW-1",
+      "ng_bm_unit": "WHILW-1",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 309.0
+    },
+    "T_WHILW-2": {
+      "bm_unit": "T_WHILW-2",
+      "ng_bm_unit": "WHILW-2",
+      "fuel_type": "WIND",
+      "farm_name": "SP Renewables (UK) Limited",
+      "capacity_mw": 206.0
+    },
+    "T_WILCT-1": {
+      "bm_unit": "T_WILCT-1",
+      "ng_bm_unit": "WILCT-1",
+      "fuel_type": "BIOMASS",
+      "farm_name": "SembCorp Utilities (UK) Ltd",
+      "capacity_mw": 182.0
+    },
+    "T_WISTW-2": {
+      "bm_unit": "T_WISTW-2",
+      "ng_bm_unit": "WISTW-2",
+      "fuel_type": "WIND",
+      "farm_name": "BROCKLOCH RIG WINDFARM LTD",
+      "capacity_mw": 61.5
+    },
+    "T_WLNYO-2": {
+      "bm_unit": "T_WLNYO-2",
+      "ng_bm_unit": "WLNYO-2",
+      "fuel_type": "WIND",
+      "farm_name": "Walney Offshore Windfarms Ltd",
+      "capacity_mw": 183.6
+    },
+    "T_WLNYO-3": {
+      "bm_unit": "T_WLNYO-3",
+      "ng_bm_unit": "WLNYO-3",
+      "fuel_type": "WIND",
+      "farm_name": "Walney Extension Ltd",
+      "capacity_mw": 345.22
+    },
+    "T_WLNYO-4": {
+      "bm_unit": "T_WLNYO-4",
+      "ng_bm_unit": "WLNYO-4",
+      "fuel_type": "WIND",
+      "farm_name": "Walney Extension Ltd",
+      "capacity_mw": 330.0
+    },
+    "T_WLNYW-1": {
+      "bm_unit": "T_WLNYW-1",
+      "ng_bm_unit": "WLNYW-1",
+      "fuel_type": "WIND",
+      "farm_name": "Walney Offshore Windfarms Ltd",
+      "capacity_mw": 182.0
+    },
+    "T_WTMSO-1": {
+      "bm_unit": "T_WTMSO-1",
+      "ng_bm_unit": "WTMSO-1",
+      "fuel_type": "WIND",
+      "farm_name": "Westermost Rough Limited",
+      "capacity_mw": 205.0
+    }
+  }
+}
