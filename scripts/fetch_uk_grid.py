@@ -27,6 +27,8 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import random
 import sys
 import time
 import urllib.error
@@ -104,10 +106,13 @@ REGION_COORDS: dict[int, tuple[float, float]] = {
 }
 
 CLEAN_BMU_FUELS = {"WIND", "NPSHYD", "NUCLEAR", "BIOMASS"}
+RETRYABLE_HTTP_CODES = {408, 425, 429, 500, 502, 503, 504}
+BACKOFF_SCHEDULE_SEC = (2.0, 6.0, 15.0)
+BMU_CACHE_TTL_HOURS = 24.0
 
 
 def fetch_json(url: str, timeout: int = 25, retries: int = 3) -> Any:
-    """HTTP GET JSON with exponential backoff."""
+    """HTTP GET JSON with status-aware exponential backoff + jitter (skips retries on 404/400)."""
     last_err: Exception | None = None
     for attempt in range(retries):
         try:
@@ -117,10 +122,17 @@ def fetch_json(url: str, timeout: int = 25, retries: int = 3) -> Any:
             )
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except urllib.error.HTTPError as exc:
             last_err = exc
-            if attempt < retries - 1:
-                time.sleep(1.5 * (2**attempt))
+            if exc.code not in RETRYABLE_HTTP_CODES:
+                # Permanent 4xx (e.g. 400, 404) — fail fast without wasting retries
+                raise RuntimeError(f"HTTP {exc.code} fetching {url}: {exc.reason}") from exc
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            last_err = exc
+
+        if attempt < retries - 1:
+            base = BACKOFF_SCHEDULE_SEC[min(attempt, len(BACKOFF_SCHEDULE_SEC) - 1)]
+            time.sleep(base + random.uniform(0.0, 0.75))
     raise RuntimeError(f"Failed fetching {url}: {last_err}")
 
 
@@ -219,28 +231,67 @@ def fetch_neso_forecast_24h(now_utc: datetime) -> dict[str, Any]:
         return {}
 
 
-def fetch_bmu_lookup() -> dict[str, dict[str, Any]]:
-    rows = fetch_json("https://data.elexon.co.uk/bmrs/api/v1/reference/bmunits/all", timeout=30)
-    lookup: dict[str, dict[str, Any]] = {}
-    for row in rows:
-        bmu_id = row.get("elexonBmUnit")
-        if not bmu_id:
-            continue
-        fuel = str(row.get("fuelType") or "OTHER").upper()
+def fetch_bmu_lookup(
+    cache_path: Path | None = None, max_age_hours: float = BMU_CACHE_TTL_HOURS
+) -> dict[str, dict[str, Any]]:
+    """
+    Load clean-generation Elexon BM Units with 24h local cache (data/bmu_cache.json).
+    Falls back gracefully to stale cache if Elexon's reference endpoint is temporarily unavailable.
+    """
+    cpath = cache_path or (DATA_DIR / "bmu_cache.json")
+    cached: dict[str, dict[str, Any]] | None = None
+
+    if cpath.exists():
         try:
-            cap = float(row.get("generationCapacity") or 0.0)
-        except (TypeError, ValueError):
-            cap = 0.0
-        raw_name = (row.get("leadPartyName") or row.get("bmUnitName") or bmu_id).strip()
-        friendly = FRIENDLY_FARM_NAMES.get(raw_name, raw_name)
-        lookup[bmu_id] = {
-            "bm_unit": bmu_id,
-            "ng_bm_unit": (row.get("nationalGridBmUnit") or "").strip(),
-            "fuel_type": fuel,
-            "farm_name": friendly,
-            "capacity_mw": round(cap, 2),
-        }
-    return lookup
+            raw = json.loads(cpath.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and isinstance(raw.get("units"), dict) and raw["units"]:
+                cached = raw["units"]
+                age_hrs = (time.time() - cpath.stat().st_mtime) / 3600.0
+                if age_hrs < max_age_hours:
+                    return cached
+        except Exception as exc:
+            print(f"[warn] Ignoring unreadable BMU cache {cpath}: {exc}", file=sys.stderr)
+
+    try:
+        rows = fetch_json("https://data.elexon.co.uk/bmrs/api/v1/reference/bmunits/all", timeout=30)
+        lookup: dict[str, dict[str, Any]] = {}
+        for row in rows:
+            bmu_id = row.get("elexonBmUnit")
+            if not bmu_id:
+                continue
+            fuel = str(row.get("fuelType") or "OTHER").upper()
+            if fuel not in CLEAN_BMU_FUELS:
+                continue
+            try:
+                cap = float(row.get("generationCapacity") or 0.0)
+            except (TypeError, ValueError):
+                cap = 0.0
+            raw_name = (row.get("leadPartyName") or row.get("bmUnitName") or bmu_id).strip()
+            friendly = FRIENDLY_FARM_NAMES.get(raw_name, raw_name)
+            lookup[bmu_id] = {
+                "bm_unit": bmu_id,
+                "ng_bm_unit": (row.get("nationalGridBmUnit") or "").strip(),
+                "fuel_type": fuel,
+                "farm_name": friendly,
+                "capacity_mw": round(cap, 2),
+            }
+        if lookup:
+            write_json_atomic(
+                cpath,
+                {
+                    "updated_utc": fmt_utc_dt(datetime.now(timezone.utc)),
+                    "count": len(lookup),
+                    "units": lookup,
+                },
+            )
+            return lookup
+    except Exception as exc:
+        if cached:
+            print(f"[warn] Elexon BMU refresh failed ({exc}) — using cached {len(cached)} clean BMUs", file=sys.stderr)
+            return cached
+        raise
+
+    return cached or {}
 
 
 def fetch_neso_london_yesterday(slot_dt: datetime) -> float | None:
@@ -445,7 +496,11 @@ def fetch_sheffield_solar(start_dt: datetime, end_dt: datetime) -> dict[datetime
 def fetch_neso_intensity_history(start_dt: datetime, end_dt: datetime) -> dict[datetime, dict[str, Any]]:
     s_iso = start_dt.strftime("%Y-%m-%dT%H:%MZ")
     e_iso = end_dt.strftime("%Y-%m-%dT%H:%MZ")
-    payload = fetch_json(f"https://api.carbonintensity.org.uk/intensity/{s_iso}/{e_iso}", timeout=20)
+    try:
+        payload = fetch_json(f"https://api.carbonintensity.org.uk/intensity/{s_iso}/{e_iso}", timeout=20)
+    except Exception as exc:
+        print(f"[warn] NESO intensity history fetch failed: {exc}", file=sys.stderr)
+        return {}
     out: dict[datetime, dict[str, Any]] = {}
     for row in payload.get("data", []):
         dt = floor_half_hour(parse_iso_utc(row["from"]))
@@ -461,8 +516,54 @@ def fetch_neso_intensity_history(start_dt: datetime, end_dt: datetime) -> dict[d
     return out
 
 
+def _load_cached_regions() -> tuple[list[dict[str, Any]], float | None]:
+    """Load last-known-good regional rows from data/regional_carbon_current.csv if NESO /regional blips."""
+    p = DATA_DIR / "regional_carbon_current.csv"
+    if not p.exists():
+        return [], None
+    rows: list[dict[str, Any]] = []
+    london_val: float | None = None
+    try:
+        with p.open("r", encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                rid = int(r["region_id"])
+                val = float(r["intensity_g_kwh"])
+                if rid == 13:
+                    london_val = val
+                rows.append(
+                    {
+                        "updated_utc": r["updated_utc"],
+                        "region_id": rid,
+                        "region_name": r["region_name"],
+                        "dno_region": r["dno_region"],
+                        "intensity_g_kwh": val,
+                        "intensity_index": r["intensity_index"],
+                        "wind_pct": float(r["wind_pct"]),
+                        "solar_pct": float(r["solar_pct"]),
+                        "nuclear_pct": float(r["nuclear_pct"]),
+                        "gas_pct": float(r["gas_pct"]),
+                        "imports_pct": float(r["imports_pct"]),
+                        "biomass_pct": float(r["biomass_pct"]),
+                        "hydro_pct": float(r["hydro_pct"]),
+                        "clean_share_pct": float(r["clean_share_pct"]),
+                        "latitude": float(r["latitude"]),
+                        "longitude": float(r["longitude"]),
+                    }
+                )
+        return rows, london_val
+    except Exception:
+        return [], None
+
+
 def fetch_neso_regions() -> tuple[list[dict[str, Any]], float | None]:
-    payload = fetch_json("https://api.carbonintensity.org.uk/regional", timeout=20)
+    try:
+        payload = fetch_json("https://api.carbonintensity.org.uk/regional", timeout=20)
+    except Exception as exc:
+        cached_rows, cached_lon = _load_cached_regions()
+        if cached_rows:
+            print(f"[warn] NESO /regional failed ({exc}) — using last-known-good regional snapshot", file=sys.stderr)
+            return cached_rows, cached_lon
+        raise
     block = payload.get("data", [{}])[0]
     ts_utc = fmt_utc_dt(parse_iso_utc(block["from"])) if block.get("from") else fmt_utc_dt(datetime.now(timezone.utc))
     rows: list[dict[str, Any]] = []
@@ -541,11 +642,22 @@ def fetch_latest_frequency(now_utc: datetime) -> float | None:
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> None:
+    """Atomically write UTF-8 CSV via temp file + os.replace (never leaves partial files)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as fh:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=fieldnames, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
+    os.replace(tmp, path)
+
+
+def write_json_atomic(path: Path, payload: Any) -> None:
+    """Atomically write UTF-8 JSON via temp file + os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def append_rolling_history(kpi_row: dict[str, Any]) -> int:
@@ -839,7 +951,23 @@ def run_pipeline() -> dict[str, Any]:
     print(f"[info] Starting UK Live Grid refresh at {now_utc.isoformat()}")
 
     # 1. Elexon Generation Outturn Summary (last ~24h by 30-min period)
-    gen_summary = fetch_json("https://data.elexon.co.uk/bmrs/api/v1/generation/outturn/summary", timeout=25)
+    # If primary upstream API is temporarily down and a valid last-known-good snapshot exists, preserve it safely.
+    try:
+        gen_summary = fetch_json("https://data.elexon.co.uk/bmrs/api/v1/generation/outturn/summary", timeout=25)
+    except Exception as exc:
+        lkg_path = DATA_DIR / "dashboard.json"
+        if lkg_path.exists():
+            try:
+                lkg = json.loads(lkg_path.read_text(encoding="utf-8"))
+                if lkg.get("kpis") and lkg.get("fuel_mix"):
+                    print(
+                        f"[warn] Primary Elexon API unavailable ({exc}) — preserving last-known-good snapshot from {lkg.get('updated_utc')}",
+                        file=sys.stderr,
+                    )
+                    return {"status": "lkg_preserved", "updated_utc": lkg.get("updated_utc")}
+            except Exception:
+                pass
+        raise
     gen_by_dt: dict[datetime, dict[str, Any]] = {}
     for entry in gen_summary:
         dt = floor_half_hour(parse_iso_utc(entry["startTime"]))
@@ -1280,9 +1408,7 @@ def run_pipeline() -> dict[str, Any]:
         "history_snapshots": history_count,
     }
 
-    (DATA_DIR / "dashboard.json").write_text(
-        json.dumps(dashboard_payload, indent=2), encoding="utf-8"
-    )
+    write_json_atomic(DATA_DIR / "dashboard.json", dashboard_payload)
 
     print(
         f"[ok] Updated CSVs & dashboard.json in {DATA_DIR}\n"

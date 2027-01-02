@@ -55,16 +55,23 @@ jobs:
       - name: Run pipeline tests
         run: python -m unittest discover -s tests -v
 
-      - name: Commit refreshed data snapshots
+      - name: Commit refreshed data snapshots (safe rebase-retry loop)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.csv data/dashboard.json
+          git add data/*.csv data/dashboard.json data/bmu_cache.json
           if git diff --staged --quiet; then
             echo "No data changes to commit."
           else
             git commit -m "chore(data): hourly UK live grid & wasted wind refresh ($(date -u +'%Y-%m-%d %H:%MZ'))"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push origin main; then
+                break
+              fi
+              echo "Push conflict on attempt $attempt — retrying in 5s..."
+              sleep 5
+            done
           fi
 
       - name: Stage static site for GitHub Pages

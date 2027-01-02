@@ -3,8 +3,10 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timezone
+import urllib.error
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
@@ -170,6 +172,71 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         self.assertFalse((ROOT_DIR / "tableau").exists())
         self.assertFalse((ROOT_DIR / "scripts" / "build_tableau_workbook.py").exists())
         self.assertFalse((ROOT_DIR / "scripts" / "sync_to_gsheets.py").exists())
+
+    def test_dst_46_and_50_period_transitions(self):
+        """Pipeline stays exact in UTC across UK Spring Forward (Mar) and Autumn Back (Oct) clock changes."""
+        for latest_dt in (
+            datetime(2027, 3, 28, 10, 30, tzinfo=timezone.utc),  # UK BST starts (46-SP day)
+            datetime(2027, 10, 31, 10, 30, tzinfo=timezone.utc),  # UK GMT resumes (50-SP day)
+        ):
+            inten = {}
+            wind = {}
+            curt = {}
+            cur = latest_dt - timedelta(days=7, hours=2)
+            while cur <= latest_dt:
+                inten[cur] = {"intensity_g_kwh": 80.0 + (cur.hour % 12)}
+                wind[cur] = 10000.0
+                curt[cur] = {"wasted_wind_mwh": 25.0}
+                cur += timedelta(minutes=30)
+
+            ts_7d, vs_yday = fug.build_7d_and_vs_yesterday(latest_dt, latest_dt, inten, wind, curt)
+            self.assertEqual(len(ts_7d), 168)
+            self.assertEqual(len(vs_yday["hourly"]), 24)
+            self.assertIsNotNone(vs_yday["same_hour"]["g_today"])
+            self.assertIsNotNone(vs_yday["same_hour"]["g_yesterday"])
+
+    def test_bmu_cache_hit_and_stale_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_file = Path(tmp) / "bmu_cache.json"
+            sample_units = {"T_TEST-1": {"bm_unit": "T_TEST-1", "ng_bm_unit": "TEST-1", "fuel_type": "WIND", "farm_name": "Test Wind", "capacity_mw": 100.0}}
+            fug.write_json_atomic(cache_file, {"updated_utc": "2027-01-02 00:00:00", "count": 1, "units": sample_units})
+
+            # Fresh cache (< 24h) should not call network at all
+            with mock.patch.object(fug, "fetch_json", side_effect=AssertionError("Should not hit network")):
+                res = fug.fetch_bmu_lookup(cache_path=cache_file, max_age_hours=24.0)
+            self.assertEqual(res, sample_units)
+
+            # Stale cache (max_age_hours=0) falls back cleanly to cached units when Elexon is down
+            with mock.patch.object(fug, "fetch_json", side_effect=RuntimeError("503 Service Unavailable")):
+                res_fb = fug.fetch_bmu_lookup(cache_path=cache_file, max_age_hours=0.0)
+            self.assertEqual(res_fb, sample_units)
+
+    def test_lkg_preserves_snapshot_when_primary_api_down(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            dash = tdir / "dashboard.json"
+            lkg_payload = {"updated_utc": "2027-01-02 10:00:00", "kpis": {"gb_g_kwh": 95}, "fuel_mix": [{"code": "WIND"}]}
+            fug.write_json_atomic(dash, lkg_payload)
+
+            with mock.patch.object(fug, "DATA_DIR", tdir), mock.patch.object(
+                fug, "fetch_json", side_effect=RuntimeError("503 outage")
+            ):
+                res = fug.run_pipeline()
+            self.assertEqual(res["status"], "lkg_preserved")
+            self.assertEqual(json.loads(dash.read_text(encoding="utf-8")), lkg_payload)
+
+    def test_fetch_json_fails_fast_on_404_and_retries_503(self):
+        err_404 = urllib.error.HTTPError("https://example.test", 404, "Not Found", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=err_404) as m_open, mock.patch("time.sleep"):
+            with self.assertRaises(RuntimeError):
+                fug.fetch_json("https://example.test", retries=3)
+            self.assertEqual(m_open.call_count, 1)
+
+        err_503 = urllib.error.HTTPError("https://example.test", 503, "Service Unavailable", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=err_503) as m_open, mock.patch("time.sleep"):
+            with self.assertRaises(RuntimeError):
+                fug.fetch_json("https://example.test", retries=3)
+            self.assertEqual(m_open.call_count, 3)
 
 
 if __name__ == "__main__":
