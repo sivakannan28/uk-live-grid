@@ -158,8 +158,8 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         self.assertIn("refreshBtn", html_txt)
         self.assertIn('data-range="7d"', html_txt)
         self.assertIn('data-range="vs_yday"', html_txt)
-        self.assertIn("ydayStrip", html_txt)
         self.assertIn("chartLegend", html_txt)
+        self.assertNotIn("ydayStrip", html_txt)
         for tid in ("gbYday", "lonYday", "powerYday", "wastedYday"):
             self.assertIn(tid, html_txt)
         self.assertNotIn("Plain-English", html_txt)

@@ -187,64 +187,11 @@
       .join("");
   }
 
-  function renderSameHourStrip(d) {
-    const el = $("ydayStrip");
-    const cmp = d.yesterday_vs_today;
-    if (!el || !cmp || !cmp.same_hour) {
-      if (el) el.innerHTML = "";
-      return;
-    }
-    const s = cmp.same_hour;
-
-    const gDiffStr =
-      s.g_diff != null
-        ? `${s.g_diff > 0 ? "+" : ""}${Math.round(s.g_diff)} g${s.g_pct != null ? ` (${s.g_pct > 0 ? "+" : ""}${Math.round(s.g_pct)}%)` : ""}`
-        : "—";
-    const gCls = s.g_diff == null ? "" : s.g_diff <= 0 ? "good" : "bad";
-
-    const wDiffStr =
-      s.wind_diff_gw != null
-        ? `${s.wind_diff_gw > 0 ? "+" : ""}${fmt1(s.wind_diff_gw)} GW${s.wind_pct != null ? ` (${s.wind_pct > 0 ? "+" : ""}${Math.round(s.wind_pct)}%)` : ""}`
-        : "—";
-    const wCls = s.wind_diff_gw == null ? "" : s.wind_diff_gw >= 0 ? "good" : "bad";
-
-    const cwDiffStr =
-      s.wasted_diff_mwh != null
-        ? `${s.wasted_diff_mwh > 0 ? "+" : ""}${fmtInt(s.wasted_diff_mwh)} MWh`
-        : "—";
-    const cwCls = s.wasted_diff_mwh == null ? "" : s.wasted_diff_mwh <= 0 ? "good" : "bad";
-
-    el.innerHTML = `
-      <div class="yday-label">
-        <span>Today vs Yesterday · Same Hour (${escapeHtml(cmp.current_hour_label)})</span>
-        <span>${escapeHtml(cmp.today_label)} vs ${escapeHtml(cmp.yesterday_label)}</span>
-      </div>
-      <div class="yday-grid">
-        <div class="yday-box">
-          <span class="k">Carbon</span>
-          <span class="v">${s.g_today != null ? `${Math.round(s.g_today)} g` : "—"}</span>
-          <span class="d ${gCls}">${gDiffStr} vs ${s.g_yesterday != null ? `${Math.round(s.g_yesterday)} g` : "—"}</span>
-        </div>
-        <div class="yday-box">
-          <span class="k">Wind</span>
-          <span class="v">${s.wind_today_gw != null ? `${fmt1(s.wind_today_gw)} GW` : "—"}</span>
-          <span class="d ${wCls}">${wDiffStr} vs ${s.wind_yesterday_gw != null ? `${fmt1(s.wind_yesterday_gw)} GW` : "—"}</span>
-        </div>
-        <div class="yday-box">
-          <span class="k">Wasted (${escapeHtml(cmp.wasted_hour_label || cmp.current_hour_label)})</span>
-          <span class="v">${s.wasted_today_mwh != null ? `${fmtInt(s.wasted_today_mwh)} MWh` : "—"}</span>
-          <span class="d ${cwCls}">${cwDiffStr} vs ${s.wasted_yesterday_mwh != null ? `${fmtInt(s.wasted_yesterday_mwh)} MWh` : "—"}</span>
-        </div>
-      </div>`;
-  }
-
   function render24hChart(d) {
     const svg = $("liveChart");
     const tip = $("chartTooltip");
     const mode = state.chartMode;
     const range = state.chartRange;
-
-    renderSameHourStrip(d);
 
     // Forecast strip (Next 24h Best vs Peak)
     const fc = d.forecast_24h || {};
