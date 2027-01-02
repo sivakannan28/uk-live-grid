@@ -1,9 +1,9 @@
 updated_utc,hour_window_utc,fuel_code,fuel_name,category,is_clean,generation_mw,generation_gw,share_pct
-2027-01-02 15:00:00,14:30–15:30 UTC,WIND,Wind,Renewable,Clean,14819.0,14.82,35.8
-2027-01-02 15:00:00,14:30–15:30 UTC,GAS,Natural Gas,Fossil,Fossil / Mixed,8218.0,8.22,19.9
-2027-01-02 15:00:00,14:30–15:30 UTC,IMPORTS,Imports,Interconnector,Fossil / Mixed,6155.0,6.16,14.9
-2027-01-02 15:00:00,14:30–15:30 UTC,NUCLEAR,Nuclear,Low Carbon,Clean,4701.5,4.7,11.4
-2027-01-02 15:00:00,14:30–15:30 UTC,SOLAR,Solar,Renewable,Clean,3341.9,3.34,8.1
-2027-01-02 15:00:00,14:30–15:30 UTC,BIOMASS,Biomass,Low Carbon,Clean,2643.0,2.64,6.4
-2027-01-02 15:00:00,14:30–15:30 UTC,HYDRO,Hydro,Renewable,Clean,831.5,0.83,2.0
-2027-01-02 15:00:00,14:30–15:30 UTC,OTHER,Other & Storage,Other,Fossil / Mixed,664.5,0.66,1.6
+2027-01-02 16:00:00,15:30–16:30 UTC,WIND,Wind,Renewable,Clean,14968.5,14.97,36.4
+2027-01-02 16:00:00,15:30–16:30 UTC,GAS,Natural Gas,Fossil,Fossil / Mixed,9020.0,9.02,22.0
+2027-01-02 16:00:00,15:30–16:30 UTC,IMPORTS,Imports,Interconnector,Fossil / Mixed,7094.0,7.09,17.3
+2027-01-02 16:00:00,15:30–16:30 UTC,NUCLEAR,Nuclear,Low Carbon,Clean,4701.5,4.7,11.4
+2027-01-02 16:00:00,15:30–16:30 UTC,BIOMASS,Biomass,Low Carbon,Clean,2639.0,2.64,6.4
+2027-01-02 16:00:00,15:30–16:30 UTC,OTHER,Other & Storage,Other,Fossil / Mixed,1121.5,1.12,2.7
+2027-01-02 16:00:00,15:30–16:30 UTC,HYDRO,Hydro,Renewable,Clean,867.0,0.87,2.1
+2027-01-02 16:00:00,15:30–16:30 UTC,SOLAR,Solar,Renewable,Clean,677.2,0.68,1.6
