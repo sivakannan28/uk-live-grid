@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F6F7F3" />
   <meta name="description" content="Live UK electricity grid carbon intensity, fuel mix (including embedded wind & solar), and curtailed wasted wind — updated hourly from official NESO, Elexon Insights & Sheffield Solar feeds." />
   <title>UK Live Grid · Carbon, Fuel Mix &amp; Wasted Wind</title>
-  <link rel="stylesheet" href="assets/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/styles.css?v=6" />
 </head>
 <body>
   <div class="shell">
@@ -133,6 +133,12 @@
           </div>
           <span class="meta-chip" id="fuelTotalChip">— GW</span>
         </div>
+        <div class="legend-row" aria-label="Fuel category legend">
+          <span class="legend-item"><i class="leg-dot" style="background:#1F6A43"></i>Renewable</span>
+          <span class="legend-item"><i class="leg-dot" style="background:#2F6585"></i>Nuclear</span>
+          <span class="legend-item"><i class="leg-dot" style="background:#C67D2E"></i>Imports</span>
+          <span class="legend-item"><i class="leg-dot" style="background:#B84234"></i>Gas</span>
+        </div>
         <div class="bar-list" id="fuelList"></div>
         <details class="expander" id="interconnectorExpander">
           <summary id="interconnectorSummary">Subsea interconnectors breakdown</summary>
@@ -160,6 +166,7 @@
             </div>
           </div>
         </div>
+        <div class="legend-row" id="chartLegend" aria-label="Chart legend"></div>
         <div class="chart-wrap" id="chartWrap">
           <svg id="liveChart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="UK live grid trend chart"></svg>
           <div class="chart-tooltip" id="chartTooltip" hidden></div>
@@ -215,6 +222,11 @@
           <button class="lookup-btn" id="postcodeBtn" type="submit">Check</button>
         </form>
         <div class="local-card" id="localResult" hidden></div>
+        <div class="legend-row" aria-label="Carbon intensity bands">
+          <span class="legend-item"><i class="leg-dot" style="background:#1F6A43"></i>Optimal ≤75g</span>
+          <span class="legend-item"><i class="leg-dot" style="background:#C67D2E"></i>Moderate 76–140g</span>
+          <span class="legend-item"><i class="leg-dot" style="background:#B84234"></i>High &gt;140g</span>
+        </div>
         <div class="region-list" id="regionList"></div>
       </section>
     </main>
@@ -265,6 +277,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/app.js?v=6"></script>
 </body>
 </html>

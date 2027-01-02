@@ -241,7 +241,8 @@
 
       const mCfg = {
         carbon: {
-          title: `Carbon (gCO₂/kWh) · Solid = Today (${cmp.today_label}) · Dashed = Yesterday (${cmp.yesterday_label})`,
+          title: "Carbon intensity (gCO₂/kWh) · Same-hour comparison",
+          seriesLabel: "Carbon (g/kWh)",
           tVal: (p) => p.today_g,
           yVal: (p) => p.yday_g,
           color: "#1F6A43",
@@ -249,7 +250,8 @@
           fmt: (v) => `${Math.round(v)} g`,
         },
         wind: {
-          title: `Wind (GW) · Solid = Today (${cmp.today_label}) · Dashed = Yesterday (${cmp.yesterday_label})`,
+          title: "Transmission wind (GW) · Same-hour comparison",
+          seriesLabel: "Wind (GW)",
           tVal: (p) => p.today_wind_gw,
           yVal: (p) => p.yday_wind_gw,
           color: "#2F6585",
@@ -257,7 +259,8 @@
           fmt: (v) => `${fmt1(v)} GW`,
         },
         wasted: {
-          title: `Wasted Wind (MWh/hr) · Solid = Today (${cmp.today_label}) · Dashed = Yesterday (${cmp.yesterday_label})`,
+          title: "Curtailed wind (MWh/hr) · Same-hour comparison",
+          seriesLabel: "Wasted Wind (MWh/hr)",
           tVal: (p) => p.today_wasted_mwh,
           yVal: (p) => p.yday_wasted_mwh,
           color: "#B84234",
@@ -267,6 +270,13 @@
       }[mode];
 
       $("chartSubtitle").textContent = mCfg.title;
+      const leg = $("chartLegend");
+      if (leg) {
+        leg.innerHTML = `
+          <span class="legend-item"><i class="leg-line" style="border-top-color:${mCfg.color}"></i>Today (${escapeHtml(cmp.today_label)})</span>
+          <span class="legend-item"><i class="leg-line dashed"></i>Yesterday (${escapeHtml(cmp.yesterday_label)})</span>
+          <span class="legend-meta">UTC 00:00–23:00</span>`;
+      }
 
       const allVals = [];
       hrs.forEach((p) => {
@@ -371,25 +381,31 @@
     const cfg = {
       carbon: {
         subtitle: is7d ? "GB carbon intensity (gCO₂/kWh) · past 7 days (hourly)" : "GB carbon intensity (gCO₂/kWh) · past 24h",
+        legendLabel: "GB Carbon Intensity (gCO₂/kWh)",
         val: (p) => p.g,
         color: "#1F6A43",
         fill: "rgba(31, 106, 67, 0.14)",
+        fmtRange: (lo, hi) => `Range ${Math.round(lo)}–${Math.round(hi)} g/kWh`,
         isBar: false,
       },
       wind: {
         subtitle: is7d ? "Transmission wind output (GW) · past 7 days (hourly)" : "Transmission wind output (GW) · past 24h",
+        legendLabel: "Transmission Wind (GW)",
         val: (p) => p.wind_gw,
         color: "#2F6585",
         fill: "rgba(47, 101, 133, 0.16)",
+        fmtRange: (lo, hi) => `Range ${fmt1(lo)}–${fmt1(hi)} GW`,
         isBar: false,
       },
       wasted: {
         subtitle: is7d
           ? "Curtailed wind per hour (MWh) · past 7 days (Elexon BOAV)"
           : `Curtailed wind per 30-min (MWh) · settled to ${d.curtailment_window_utc}`,
+        legendLabel: is7d ? "Curtailed Wind (MWh / hr)" : "Curtailed Wind (MWh / 30 min)",
         val: (p) => p.wasted_mwh,
         color: "#B84234",
         fill: "rgba(184, 66, 52, 0.78)",
+        fmtRange: (_lo, hi) => `Peak ${fmtInt(hi)} MWh`,
         isBar: true,
       },
     }[mode];
@@ -399,6 +415,17 @@
     const validVals = pts.map(cfg.val).filter((v) => v != null && !Number.isNaN(Number(v)));
     const rawMax = validVals.length ? Math.max(...validVals) : 10;
     const rawMin = cfg.isBar ? 0 : validVals.length ? Math.min(...validVals) : 0;
+
+    const leg = $("chartLegend");
+    if (leg) {
+      const swatch = cfg.isBar
+        ? `<i class="leg-bar" style="background:${cfg.color}"></i>`
+        : `<i class="leg-line" style="border-top-color:${cfg.color}"></i>`;
+      const rangeStr = validVals.length ? cfg.fmtRange(Math.min(...validVals), rawMax) : "";
+      leg.innerHTML = `
+        <span class="legend-item">${swatch}${escapeHtml(cfg.legendLabel)}</span>
+        <span class="legend-meta">${escapeHtml(rangeStr)}</span>`;
+    }
     const yMax = Math.max(rawMax * 1.12, cfg.isBar ? 100 : 20);
     const yMin = cfg.isBar ? 0 : Math.max(0, Math.floor(rawMin * 0.85));
 
