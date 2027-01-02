@@ -730,6 +730,17 @@ def build_7d_and_vs_yesterday(
                 wasted_row = hourly_cmp[h]
                 break
 
+    # Exact same-slot comparison for Carbon (matches top KPI "UK Carbon Now" 1-to-1)
+    live_slot_dt = latest_gen_dt
+    live_g_today_raw = intensity_by_dt.get(live_slot_dt, {}).get("intensity_g_kwh")
+    live_g_yday_raw = intensity_by_dt.get(live_slot_dt - timedelta(days=1), {}).get("intensity_g_kwh")
+    g_today_val = round(float(live_g_today_raw), 1) if live_g_today_raw is not None else ref_row["today_g"]
+    g_yday_val = round(float(live_g_yday_raw), 1) if live_g_yday_raw is not None else ref_row["yday_g"]
+
+    # Keep the active hour dot on the Vs Yesterday chart aligned with the exact live reading
+    if live_g_today_raw is not None and hourly_cmp[live_slot_dt.hour]["today_g"] is not None:
+        hourly_cmp[live_slot_dt.hour]["today_g"] = g_today_val
+
     def _delta(a: float | None, b: float | None) -> tuple[float | None, float | None]:
         if a is None or b is None:
             return None, None
@@ -737,7 +748,7 @@ def build_7d_and_vs_yesterday(
         pct = round((diff / b) * 100.0, 1) if abs(b) > 1e-6 else None
         return diff, pct
 
-    g_diff, g_pct = _delta(ref_row["today_g"], ref_row["yday_g"])
+    g_diff, g_pct = _delta(g_today_val, g_yday_val)
     w_diff, w_pct = _delta(ref_row["today_wind_gw"], ref_row["yday_wind_gw"])
     cw_diff, cw_pct = _delta(wasted_row["today_wasted_mwh"], wasted_row["yday_wasted_mwh"])
 
@@ -747,11 +758,11 @@ def build_7d_and_vs_yesterday(
         "today_label": today_midnight.strftime("%d %b"),
         "yesterday_label": yday_midnight.strftime("%d %b"),
         "current_hour_utc": cur_hr,
-        "current_hour_label": f"{cur_hr:02d}:00 UTC",
+        "current_hour_label": f"{live_slot_dt.strftime('%H:%M')} UTC",
         "wasted_hour_label": f"{wasted_hr:02d}:00 UTC",
         "same_hour": {
-            "g_today": ref_row["today_g"],
-            "g_yesterday": ref_row["yday_g"],
+            "g_today": g_today_val,
+            "g_yesterday": g_yday_val,
             "g_diff": round(g_diff, 1) if g_diff is not None else None,
             "g_pct": g_pct,
             "wind_today_gw": ref_row["today_wind_gw"],

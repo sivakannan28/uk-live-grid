@@ -141,6 +141,8 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         cmp = payload["yesterday_vs_today"]
         self.assertEqual(len(cmp["hourly"]), 24)
         self.assertIn("same_hour", cmp)
+        if k["gb_g_kwh"] is not None and cmp["same_hour"]["g_today"] is not None:
+            self.assertAlmostEqual(k["gb_g_kwh"], cmp["same_hour"]["g_today"], delta=0.1)
         self.assertIn("24h", payload["wasted_farms"])
         self.assertIn("latest_hour", payload["wasted_farms"])
 

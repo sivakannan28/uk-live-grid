@@ -723,6 +723,7 @@
   }
 
   // Optional live 30-min top-up straight from NESO's CORS-enabled public API
+  // Also syncs the Today vs Yesterday same-time Carbon figure so Top KPI & Vs Yesterday always match 1-to-1
   async function tryLiveNesoTopUp() {
     try {
       const [natRes, lonRes] = await Promise.all([
@@ -744,7 +745,52 @@
         state.data.kpis.london_g_kwh = Number(liveLon);
         state.data.kpis.london_band = intensityBand(Number(liveLon));
       }
+
+      // Sync Yesterday vs Today Carbon at the exact same live 30-min slot
+      if (liveGb != null && natEntry?.from && state.data.yesterday_vs_today) {
+        const cmp = state.data.yesterday_vs_today;
+        const slotFrom = new Date(natEntry.from);
+        if (!Number.isNaN(slotFrom.getTime())) {
+          const liveVal = Number(liveGb);
+          const hr = slotFrom.getUTCHours();
+          cmp.current_hour_label = `${natEntry.from.slice(11, 16)} UTC`;
+          cmp.same_hour.g_today = liveVal;
+
+          // Fetch yesterday's exact same 30-min slot from NESO
+          try {
+            const yFrom = new Date(slotFrom.getTime() - 24 * 3600 * 1000);
+            const yTo = new Date(yFrom.getTime() + 30 * 60 * 1000);
+            const iso = (dt) => dt.toISOString().slice(0, 16) + "Z";
+            const yRes = await fetch(
+              `https://api.carbonintensity.org.uk/intensity/${iso(yFrom)}/${iso(yTo)}`,
+              { cache: "no-store" }
+            );
+            if (yRes.ok) {
+              const yJson = await yRes.json();
+              const yEntry = yJson?.data?.[0]?.intensity;
+              const yVal = yEntry?.actual ?? yEntry?.forecast;
+              if (yVal != null) cmp.same_hour.g_yesterday = Number(yVal);
+            }
+          } catch {
+            // Keep snapshot yesterday value on network hiccup
+          }
+
+          if (cmp.same_hour.g_yesterday != null) {
+            const diff = Math.round((liveVal - cmp.same_hour.g_yesterday) * 10) / 10;
+            cmp.same_hour.g_diff = diff;
+            cmp.same_hour.g_pct =
+              Math.abs(cmp.same_hour.g_yesterday) > 1e-6
+                ? Math.round((diff / cmp.same_hour.g_yesterday) * 1000) / 10
+                : null;
+          }
+          if (cmp.hourly && cmp.hourly[hr]) {
+            cmp.hourly[hr].today_g = liveVal;
+          }
+        }
+      }
+
       renderKPIs(state.data);
+      render24hChart(state.data);
       if (natEntry?.from) {
         $("updatedLabel").textContent = `Live carbon ${natEntry.from.slice(11, 16)} UTC · Elexon hourly ${state.data.updated_utc.slice(11, 16)} UTC`;
       }
