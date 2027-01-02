@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2027-01-02 09:51:35",
-  "generation_window_utc": "08:30\u201309:30 UTC",
+  "updated_utc": "2027-01-02 10:01:27",
+  "generation_window_utc": "09:00\u201310:00 UTC",
   "curtailment_window_utc": "08:30\u201309:30 UTC",
   "kpis": {
-    "gb_g_kwh": 103.0,
+    "gb_g_kwh": 90.0,
     "gb_band": "Moderate",
     "gb_neso_index": "Moderate",
     "gb_24h_min": 79.0,
-    "gb_24h_max": 137.0,
-    "london_g_kwh": 102.0,
+    "gb_24h_max": 136.0,
+    "london_g_kwh": 108.0,
     "london_band": "Moderate",
-    "total_gw": 33.24,
-    "wind_gw": 11.35,
-    "wind_transmission_gw": 9.79,
+    "total_gw": 34.19,
+    "wind_gw": 11.28,
+    "wind_transmission_gw": 9.72,
     "wind_embedded_gw": 1.56,
-    "clean_share_pct": 59.0,
-    "frequency_hz": 49.888,
+    "clean_share_pct": 58.8,
+    "frequency_hz": 49.911,
     "system_price_gbp_mwh": 165.65,
     "wasted_hour_mwh": 2686.5,
     "wasted_hour_paid_gbp": 57301.0,
@@ -35,20 +35,14 @@
       "intensity_g_kwh": 81.0
     },
     "peak_window": {
-      "from_utc": "2027-01-03 09:00:00",
-      "label": "09:00\u201309:30 UTC",
-      "short_time": "09:00",
-      "intensity_g_kwh": 116.0
+      "from_utc": "2027-01-03 09:30:00",
+      "label": "09:30\u201310:00 UTC",
+      "short_time": "09:30",
+      "intensity_g_kwh": 126.0
     },
     "min_g_kwh": 81.0,
-    "max_g_kwh": 116.0,
+    "max_g_kwh": 126.0,
     "slots": [
-      {
-        "from_utc": "2027-01-02 09:00:00",
-        "label": "09:00\u201309:30 UTC",
-        "short_time": "09:00",
-        "intensity_g_kwh": 93.0
-      },
       {
         "from_utc": "2027-01-02 09:30:00",
         "label": "09:30\u201310:00 UTC",
@@ -336,6 +330,12 @@
         "label": "09:00\u201309:30 UTC",
         "short_time": "09:00",
         "intensity_g_kwh": 116.0
+      },
+      {
+        "from_utc": "2027-01-03 09:30:00",
+        "label": "09:30\u201310:00 UTC",
+        "short_time": "09:30",
+        "intensity_g_kwh": 126.0
       }
     ]
   },
@@ -345,19 +345,19 @@
       "name": "Wind",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 11352.5,
-      "gw": 11.35,
-      "share_pct": 34.2,
-      "note": "9.79 GW transmission + 1.56 GW embedded"
+      "mw": 11278.5,
+      "gw": 11.28,
+      "share_pct": 33.0,
+      "note": "9.72 GW transmission + 1.56 GW embedded"
     },
     {
       "code": "IMPORTS",
       "name": "Imports",
       "category": "Interconnector",
       "is_clean": false,
-      "mw": 7139.0,
-      "gw": 7.14,
-      "share_pct": 21.5,
+      "mw": 7414.0,
+      "gw": 7.41,
+      "share_pct": 21.7,
       "note": "7 subsea interconnectors"
     },
     {
@@ -365,9 +365,9 @@
       "name": "Nuclear",
       "category": "Low Carbon",
       "is_clean": true,
-      "mw": 4705.5,
+      "mw": 4706.0,
       "gw": 4.71,
-      "share_pct": 14.2,
+      "share_pct": 13.8,
       "note": "Baseload zero-carbon"
     },
     {
@@ -375,9 +375,9 @@
       "name": "Natural Gas",
       "category": "Fossil",
       "is_clean": false,
-      "mw": 4102.5,
-      "gw": 4.1,
-      "share_pct": 12.3,
+      "mw": 4472.0,
+      "gw": 4.47,
+      "share_pct": 13.1,
       "note": "CCGT + OCGT"
     },
     {
@@ -385,9 +385,9 @@
       "name": "Biomass",
       "category": "Low Carbon",
       "is_clean": true,
-      "mw": 2639.5,
+      "mw": 2638.5,
       "gw": 2.64,
-      "share_pct": 7.9,
+      "share_pct": 7.7,
       "note": "Thermal biomass"
     },
     {
@@ -395,9 +395,9 @@
       "name": "Other & Storage",
       "category": "Other",
       "is_clean": false,
-      "mw": 2408.0,
-      "gw": 2.41,
-      "share_pct": 7.2,
+      "mw": 2212.0,
+      "gw": 2.21,
+      "share_pct": 6.5,
       "note": "Pumped storage & batteries"
     },
     {
@@ -405,9 +405,9 @@
       "name": "Hydro",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 762.5,
+      "mw": 760.0,
       "gw": 0.76,
-      "share_pct": 2.3,
+      "share_pct": 2.2,
       "note": "Non-pumped hydro"
     },
     {
@@ -415,9 +415,9 @@
       "name": "Solar",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 128.9,
-      "gw": 0.13,
-      "share_pct": 0.4,
+      "mw": 708.0,
+      "gw": 0.71,
+      "share_pct": 2.1,
       "note": "Sheffield PV Live (embedded)"
     }
   ],
@@ -425,67 +425,54 @@
     {
       "code": "INTFR",
       "name": "France (IFA)",
-      "gw": 1.89,
-      "direction": "Import",
-      "clean_grid": false
-    },
-    {
-      "code": "INTNEM",
-      "name": "Belgium (Nemo Link)",
-      "gw": 0.99,
-      "direction": "Import",
-      "clean_grid": false
-    },
-    {
-      "code": "INTELEC",
-      "name": "France (ElecLink)",
-      "gw": 0.97,
+      "gw": 1.86,
       "direction": "Import",
       "clean_grid": false
     },
     {
       "code": "INTVKL",
       "name": "Denmark (Viking Link)",
-      "gw": 0.97,
+      "gw": 1.11,
       "direction": "Import",
       "clean_grid": true
     },
     {
+      "code": "INTNEM",
+      "name": "Belgium (Nemo Link)",
+      "gw": 1.0,
+      "direction": "Import",
+      "clean_grid": false
+    },
+    {
+      "code": "INTELEC",
+      "name": "France (ElecLink)",
+      "gw": 0.96,
+      "direction": "Import",
+      "clean_grid": false
+    },
+    {
       "code": "INTNED",
       "name": "Netherlands (BritNed)",
-      "gw": 0.92,
+      "gw": 0.9,
       "direction": "Import",
       "clean_grid": false
     },
     {
       "code": "INTIFA2",
       "name": "France (IFA2)",
-      "gw": 0.88,
+      "gw": 0.84,
       "direction": "Import",
       "clean_grid": false
     },
     {
       "code": "INTNSL",
       "name": "Norway (North Sea Link)",
-      "gw": 0.52,
+      "gw": 0.75,
       "direction": "Import",
       "clean_grid": true
     }
   ],
   "timeseries_24h": [
-    {
-      "t": "2027-01-01 10:00:00",
-      "hhmm": "10:00",
-      "g": 137.0,
-      "gw": 31.361,
-      "wind_gw": 5.514,
-      "solar_gw": 0.653,
-      "gas_gw": 7.81,
-      "clean_pct": 54.3,
-      "wasted_mwh": 0.0,
-      "wasted_gbp": 0.0,
-      "price": 131.49
-    },
     {
       "t": "2027-01-01 10:30:00",
       "hhmm": "10:30",
@@ -1083,6 +1070,19 @@
       "wasted_mwh": 1283.65,
       "wasted_gbp": 32131.0,
       "price": 165.65
+    },
+    {
+      "t": "2027-01-02 09:30:00",
+      "hhmm": "09:30",
+      "g": 90.0,
+      "gw": 32.998,
+      "wind_gw": 9.978,
+      "solar_gw": 1.16,
+      "gas_gw": 4.437,
+      "clean_pct": 64.0,
+      "wasted_mwh": null,
+      "wasted_gbp": null,
+      "price": null
     }
   ],
   "timeseries_7d": [
@@ -2427,7 +2427,7 @@
       "day": "02 Jan",
       "hhmm": "09:00",
       "g": 96.5,
-      "wind_gw": 9.46,
+      "wind_gw": 9.72,
       "wasted_mwh": 1283.7
     }
   ],
@@ -2444,10 +2444,10 @@
       "g_yesterday": 135.5,
       "g_diff": -39.0,
       "g_pct": -28.8,
-      "wind_today_gw": 9.46,
+      "wind_today_gw": 9.72,
       "wind_yesterday_gw": 5.31,
-      "wind_diff_gw": 4.15,
-      "wind_pct": 78.2,
+      "wind_diff_gw": 4.41,
+      "wind_pct": 83.1,
       "wasted_today_mwh": 1283.7,
       "wasted_yesterday_mwh": 0.0,
       "wasted_diff_mwh": 1283.7,
@@ -2549,7 +2549,7 @@
         "hhmm": "09:00",
         "today_g": 96.5,
         "yday_g": 135.5,
-        "today_wind_gw": 9.46,
+        "today_wind_gw": 9.72,
         "yday_wind_gw": 5.31,
         "today_wasted_mwh": 1283.7,
         "yday_wasted_mwh": 0.0
@@ -2794,9 +2794,9 @@
       "name": "South Scotland",
       "g": 0.0,
       "band": "Optimal",
-      "wind_pct": 78.2,
-      "solar_pct": 0.1,
-      "nuclear_pct": 21.7,
+      "wind_pct": 79.5,
+      "solar_pct": 0.3,
+      "nuclear_pct": 20.2,
       "gas_pct": 0.0,
       "imports_pct": 0.0,
       "biomass_pct": 0.0,
@@ -2807,176 +2807,176 @@
       "name": "North East England",
       "g": 1.0,
       "band": "Optimal",
-      "wind_pct": 47.3,
-      "solar_pct": 0.2,
-      "nuclear_pct": 34.0,
+      "wind_pct": 44.5,
+      "solar_pct": 0.8,
+      "nuclear_pct": 32.7,
       "gas_pct": 0.0,
-      "imports_pct": 18.5,
+      "imports_pct": 21.9,
       "biomass_pct": 0.0,
       "hydro_pct": 0.0,
-      "clean_pct": 81.5
+      "clean_pct": 78.0
     },
     {
       "name": "North West England",
-      "g": 20.0,
+      "g": 18.0,
       "band": "Optimal",
-      "wind_pct": 48.3,
-      "solar_pct": 0.2,
-      "nuclear_pct": 39.5,
-      "gas_pct": 4.6,
-      "imports_pct": 5.5,
-      "biomass_pct": 1.8,
+      "wind_pct": 49.3,
+      "solar_pct": 0.7,
+      "nuclear_pct": 38.2,
+      "gas_pct": 4.3,
+      "imports_pct": 6.7,
+      "biomass_pct": 0.9,
       "hydro_pct": 0.0,
-      "clean_pct": 89.8
+      "clean_pct": 89.1
     },
     {
       "name": "North Wales & Merseyside",
-      "g": 36.0,
+      "g": 34.0,
       "band": "Optimal",
-      "wind_pct": 64.0,
-      "solar_pct": 0.5,
-      "nuclear_pct": 23.7,
-      "gas_pct": 9.0,
-      "imports_pct": 2.2,
-      "biomass_pct": 0.7,
+      "wind_pct": 63.6,
+      "solar_pct": 1.5,
+      "nuclear_pct": 23.4,
+      "gas_pct": 8.6,
+      "imports_pct": 2.5,
+      "biomass_pct": 0.3,
       "hydro_pct": 0.0,
-      "clean_pct": 88.9
+      "clean_pct": 88.8
     },
     {
       "name": "West Midlands",
-      "g": 46.0,
+      "g": 41.0,
       "band": "Optimal",
-      "wind_pct": 51.7,
-      "solar_pct": 1.0,
-      "nuclear_pct": 27.3,
-      "gas_pct": 9.7,
-      "imports_pct": 3.7,
-      "biomass_pct": 6.6,
+      "wind_pct": 52.5,
+      "solar_pct": 2.4,
+      "nuclear_pct": 26.6,
+      "gas_pct": 8.8,
+      "imports_pct": 4.5,
+      "biomass_pct": 5.1,
       "hydro_pct": 0.0,
       "clean_pct": 86.6
     },
     {
-      "name": "East England",
-      "g": 73.0,
-      "band": "Optimal",
-      "wind_pct": 43.3,
-      "solar_pct": 1.5,
-      "nuclear_pct": 26.7,
-      "gas_pct": 14.2,
-      "imports_pct": 7.1,
-      "biomass_pct": 7.2,
+      "name": "Yorkshire",
+      "g": 79.0,
+      "band": "Moderate",
+      "wind_pct": 44.9,
+      "solar_pct": 0.5,
+      "nuclear_pct": 5.2,
+      "gas_pct": 8.8,
+      "imports_pct": 3.9,
+      "biomass_pct": 36.7,
       "hydro_pct": 0.0,
-      "clean_pct": 78.7
+      "clean_pct": 87.3
     },
     {
-      "name": "Yorkshire",
-      "g": 82.0,
+      "name": "East England",
+      "g": 88.0,
       "band": "Moderate",
-      "wind_pct": 44.7,
-      "solar_pct": 0.2,
-      "nuclear_pct": 5.2,
-      "gas_pct": 9.2,
-      "imports_pct": 2.6,
-      "biomass_pct": 38.1,
+      "wind_pct": 41.2,
+      "solar_pct": 2.8,
+      "nuclear_pct": 25.2,
+      "gas_pct": 13.2,
+      "imports_pct": 11.2,
+      "biomass_pct": 6.5,
       "hydro_pct": 0.0,
-      "clean_pct": 88.2
+      "clean_pct": 75.7
     },
     {
       "name": "London",
-      "g": 102.0,
+      "g": 108.0,
       "band": "Moderate",
-      "wind_pct": 18.3,
-      "solar_pct": 1.0,
-      "nuclear_pct": 9.1,
-      "gas_pct": 13.6,
-      "imports_pct": 55.1,
+      "wind_pct": 17.9,
+      "solar_pct": 1.9,
+      "nuclear_pct": 8.8,
+      "gas_pct": 14.2,
+      "imports_pct": 54.4,
       "biomass_pct": 2.6,
       "hydro_pct": 0.2,
-      "clean_pct": 31.2
+      "clean_pct": 31.4
     },
     {
       "name": "South East England",
-      "g": 114.0,
+      "g": 116.0,
       "band": "Moderate",
-      "wind_pct": 6.5,
-      "solar_pct": 0.7,
+      "wind_pct": 6.1,
+      "solar_pct": 1.3,
       "nuclear_pct": 0.0,
-      "gas_pct": 12.5,
-      "imports_pct": 79.9,
+      "gas_pct": 13.5,
+      "imports_pct": 78.7,
       "biomass_pct": 0.0,
       "hydro_pct": 0.4,
-      "clean_pct": 7.6
+      "clean_pct": 7.8
     },
     {
       "name": "East Midlands",
-      "g": 125.0,
+      "g": 120.0,
       "band": "Moderate",
-      "wind_pct": 42.6,
-      "solar_pct": 0.8,
+      "wind_pct": 42.3,
+      "solar_pct": 1.8,
       "nuclear_pct": 3.8,
-      "gas_pct": 23.2,
-      "imports_pct": 1.9,
-      "biomass_pct": 27.9,
+      "gas_pct": 22.3,
+      "imports_pct": 2.8,
+      "biomass_pct": 26.9,
       "hydro_pct": 0.0,
-      "clean_pct": 75.1
+      "clean_pct": 74.8
     },
     {
       "name": "South England",
-      "g": 141.0,
-      "band": "High",
-      "wind_pct": 20.8,
-      "solar_pct": 1.7,
+      "g": 133.0,
+      "band": "Moderate",
+      "wind_pct": 18.7,
+      "solar_pct": 3.4,
       "nuclear_pct": 4.9,
-      "gas_pct": 27.3,
-      "imports_pct": 35.9,
-      "biomass_pct": 9.3,
+      "gas_pct": 25.5,
+      "imports_pct": 39.7,
+      "biomass_pct": 7.7,
       "hydro_pct": 0.1,
-      "clean_pct": 36.8
+      "clean_pct": 34.8
     },
     {
       "name": "South Wales",
-      "g": 226.0,
+      "g": 218.0,
       "band": "High",
-      "wind_pct": 30.6,
-      "solar_pct": 1.2,
-      "nuclear_pct": 8.5,
-      "gas_pct": 56.8,
-      "imports_pct": 1.0,
-      "biomass_pct": 1.8,
+      "wind_pct": 30.8,
+      "solar_pct": 3.7,
+      "nuclear_pct": 7.9,
+      "gas_pct": 54.7,
+      "imports_pct": 1.3,
+      "biomass_pct": 1.5,
       "hydro_pct": 0.0,
-      "clean_pct": 42.1
+      "clean_pct": 43.9
     },
     {
       "name": "South West England",
-      "g": 259.0,
+      "g": 227.0,
       "band": "High",
-      "wind_pct": 28.1,
-      "solar_pct": 5.2,
+      "wind_pct": 23.7,
+      "solar_pct": 13.0,
       "nuclear_pct": 0.4,
-      "gas_pct": 65.5,
-      "imports_pct": 0.6,
-      "biomass_pct": 0.2,
+      "gas_pct": 56.5,
+      "imports_pct": 5.3,
+      "biomass_pct": 1.0,
       "hydro_pct": 0.0,
-      "clean_pct": 33.9
+      "clean_pct": 38.1
     }
   ],
   "accuracy": {
     "status": "Verified",
-    "fuel_share_sum_pct": 100.0,
+    "fuel_share_sum_pct": 100.1,
     "embedded_wind_included": true,
     "embedded_wind_gw": 1.56,
     "embedded_wind_capacity_gw": 5.91,
-    "freshness_minutes": 52,
+    "freshness_minutes": 31,
     "neso_crosscheck": {
-      "our_wind_pct": 34.2,
-      "neso_wind_pct": 35.1,
-      "wind_delta_pp": -0.9,
-      "our_nuclear_pct": 14.2,
-      "neso_nuclear_pct": 14.3,
-      "nuclear_delta_pp": -0.1,
-      "our_gas_pct": 12.3,
-      "neso_gas_pct": 13.4,
-      "gas_delta_pp": -1.1
+      "our_wind_pct": 33.0,
+      "neso_wind_pct": 39.3,
+      "wind_delta_pp": -6.3,
+      "our_nuclear_pct": 13.8,
+      "neso_nuclear_pct": 15.9,
+      "nuclear_delta_pp": -2.1,
+      "our_gas_pct": 13.1,
+      "neso_gas_pct": 14.5,
+      "gas_delta_pp": -1.4
     },
     "sources": [
       {
@@ -2997,5 +2997,5 @@
       }
     ]
   },
-  "history_snapshots": 8
+  "history_snapshots": 9
 }
