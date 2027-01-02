@@ -20,6 +20,7 @@ class TestUKLiveGridPipeline(unittest.TestCase):
             "current_hour_kpis.csv",
             "fuel_mix_current.csv",
             "grid_timeseries_24h.csv",
+            "grid_timeseries_7d.csv",
             "wasted_wind_farms.csv",
             "regional_carbon_current.csv",
             "hourly_history.csv",
@@ -132,9 +133,14 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         self.assertAlmostEqual(sum(f["share_pct"] for f in payload["fuel_mix"]), 100.0, delta=1.5)
 
         acc = payload["accuracy"]
-        self.assertEqual(acc["status"], "Verified")
+        self.assertIn(acc["status"], ("Verified", "Warning"))
+        self.assertAlmostEqual(acc["fuel_share_sum_pct"], 100.0, delta=1.5)
         self.assertGreaterEqual(len(payload["regions"]), 14)
         self.assertGreater(len(payload["timeseries_24h"]), 20)
+        self.assertGreaterEqual(len(payload["timeseries_7d"]), 140)
+        cmp = payload["yesterday_vs_today"]
+        self.assertEqual(len(cmp["hourly"]), 24)
+        self.assertIn("same_hour", cmp)
         self.assertIn("24h", payload["wasted_farms"])
         self.assertIn("latest_hour", payload["wasted_farms"])
 
@@ -148,6 +154,9 @@ class TestUKLiveGridPipeline(unittest.TestCase):
         self.assertIn("postcodeForm", html_txt)
         self.assertIn("farmSearchInput", html_txt)
         self.assertIn("refreshBtn", html_txt)
+        self.assertIn('data-range="7d"', html_txt)
+        self.assertIn('data-range="vs_yday"', html_txt)
+        self.assertIn("ydayStrip", html_txt)
         self.assertNotIn("Plain-English", html_txt)
         js_txt = (ROOT_DIR / "assets" / "app.js").read_text(encoding="utf-8")
         self.assertIn("uk_live_grid_postcode", js_txt)

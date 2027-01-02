@@ -16,6 +16,7 @@
 
   let state = {
     data: null,
+    chartRange: "24h",
     chartMode: "carbon",
     farmsMode: "24h",
     farmQuery: "",
@@ -151,132 +152,64 @@
       .join("");
   }
 
+  function renderSameHourStrip(d) {
+    const el = $("ydayStrip");
+    const cmp = d.yesterday_vs_today;
+    if (!el || !cmp || !cmp.same_hour) {
+      if (el) el.innerHTML = "";
+      return;
+    }
+    const s = cmp.same_hour;
+
+    const gDiffStr =
+      s.g_diff != null
+        ? `${s.g_diff > 0 ? "+" : ""}${Math.round(s.g_diff)} g${s.g_pct != null ? ` (${s.g_pct > 0 ? "+" : ""}${Math.round(s.g_pct)}%)` : ""}`
+        : "—";
+    const gCls = s.g_diff == null ? "" : s.g_diff <= 0 ? "good" : "bad";
+
+    const wDiffStr =
+      s.wind_diff_gw != null
+        ? `${s.wind_diff_gw > 0 ? "+" : ""}${fmt1(s.wind_diff_gw)} GW${s.wind_pct != null ? ` (${s.wind_pct > 0 ? "+" : ""}${Math.round(s.wind_pct)}%)` : ""}`
+        : "—";
+    const wCls = s.wind_diff_gw == null ? "" : s.wind_diff_gw >= 0 ? "good" : "bad";
+
+    const cwDiffStr =
+      s.wasted_diff_mwh != null
+        ? `${s.wasted_diff_mwh > 0 ? "+" : ""}${fmtInt(s.wasted_diff_mwh)} MWh`
+        : "—";
+    const cwCls = s.wasted_diff_mwh == null ? "" : s.wasted_diff_mwh <= 0 ? "good" : "bad";
+
+    el.innerHTML = `
+      <div class="yday-label">
+        <span>Today vs Yesterday · Same Hour (${escapeHtml(cmp.current_hour_label)})</span>
+        <span>${escapeHtml(cmp.today_label)} vs ${escapeHtml(cmp.yesterday_label)}</span>
+      </div>
+      <div class="yday-grid">
+        <div class="yday-box">
+          <span class="k">Carbon</span>
+          <span class="v">${s.g_today != null ? `${Math.round(s.g_today)} g` : "—"}</span>
+          <span class="d ${gCls}">${gDiffStr} vs ${s.g_yesterday != null ? `${Math.round(s.g_yesterday)} g` : "—"}</span>
+        </div>
+        <div class="yday-box">
+          <span class="k">Wind</span>
+          <span class="v">${s.wind_today_gw != null ? `${fmt1(s.wind_today_gw)} GW` : "—"}</span>
+          <span class="d ${wCls}">${wDiffStr} vs ${s.wind_yesterday_gw != null ? `${fmt1(s.wind_yesterday_gw)} GW` : "—"}</span>
+        </div>
+        <div class="yday-box">
+          <span class="k">Wasted (${escapeHtml(cmp.wasted_hour_label || cmp.current_hour_label)})</span>
+          <span class="v">${s.wasted_today_mwh != null ? `${fmtInt(s.wasted_today_mwh)} MWh` : "—"}</span>
+          <span class="d ${cwCls}">${cwDiffStr} vs ${s.wasted_yesterday_mwh != null ? `${fmtInt(s.wasted_yesterday_mwh)} MWh` : "—"}</span>
+        </div>
+      </div>`;
+  }
+
   function render24hChart(d) {
     const svg = $("liveChart");
     const tip = $("chartTooltip");
     const mode = state.chartMode;
-    const pts = d.timeseries_24h || [];
-    if (!pts.length) return;
+    const range = state.chartRange;
 
-    const W = 600;
-    const H = 220;
-    const pad = { top: 18, right: 14, bottom: 28, left: 42 };
-    const iw = W - pad.left - pad.right;
-    const ih = H - pad.top - pad.bottom;
-
-    const cfg = {
-      carbon: {
-        subtitle: "GB carbon intensity (gCO₂/kWh) · past 24h",
-        val: (p) => p.g,
-        color: "#1F6A43",
-        fill: "rgba(31, 106, 67, 0.14)",
-        unit: "g/kWh",
-        isBar: false,
-      },
-      wind: {
-        subtitle: "Transmission wind output (GW) · past 24h",
-        val: (p) => p.wind_gw,
-        color: "#2F6585",
-        fill: "rgba(47, 101, 133, 0.16)",
-        unit: "GW",
-        isBar: false,
-      },
-      wasted: {
-        subtitle: `Curtailed wind per 30-min (MWh) · settled to ${d.curtailment_window_utc}`,
-        val: (p) => p.wasted_mwh,
-        color: "#B84234",
-        fill: "rgba(184, 66, 52, 0.78)",
-        unit: "MWh",
-        isBar: true,
-      },
-    }[mode];
-
-    $("chartSubtitle").textContent = cfg.subtitle;
-
-    const validVals = pts.map(cfg.val).filter((v) => v != null && !Number.isNaN(Number(v)));
-    const rawMax = validVals.length ? Math.max(...validVals) : 10;
-    const rawMin = cfg.isBar ? 0 : validVals.length ? Math.min(...validVals) : 0;
-    const yMax = Math.max(rawMax * 1.12, cfg.isBar ? 100 : 20);
-    const yMin = cfg.isBar ? 0 : Math.max(0, Math.floor(rawMin * 0.85));
-
-    const xAt = (i) => pad.left + (pts.length > 1 ? (i / (pts.length - 1)) * iw : iw / 2);
-    const yAt = (v) => pad.top + ih - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ih;
-
-    // Gridlines (3 horizontal guides)
-    let html = "";
-    const ticks = [yMin, (yMin + yMax) / 2, yMax];
-    ticks.forEach((tv) => {
-      const y = yAt(tv);
-      const lbl = tv >= 1000 ? `${(tv / 1000).toFixed(1)}k` : Math.round(tv);
-      html += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#E6ECE2" stroke-dasharray="3 3" />`;
-      html += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#68786E">${lbl}</text>`;
-    });
-
-    // X-axis labels (5 evenly spaced timestamps)
-    const xCount = 5;
-    for (let k = 0; k < xCount; k++) {
-      const idx = Math.min(pts.length - 1, Math.round((k / (xCount - 1)) * (pts.length - 1)));
-      const x = xAt(idx);
-      html += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#68786E">${pts[idx].hhmm}</text>`;
-    }
-
-    if (cfg.isBar) {
-      const barW = Math.max(4, (iw / pts.length) * 0.68);
-      pts.forEach((p, i) => {
-        const v = cfg.val(p);
-        if (v == null) return;
-        const x = xAt(i) - barW / 2;
-        const y = yAt(v);
-        const bh = Math.max(0, pad.top + ih - y);
-        html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${cfg.fill}" />`;
-      });
-    } else {
-      const coords = [];
-      pts.forEach((p, i) => {
-        const v = cfg.val(p);
-        if (v != null) coords.push([xAt(i), yAt(v)]);
-      });
-      if (coords.length > 1) {
-        const linePath = coords.map((c, idx) => `${idx === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
-        const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${(pad.top + ih).toFixed(1)} L${coords[0][0].toFixed(1)},${(pad.top + ih).toFixed(1)} Z`;
-        html += `<path d="${areaPath}" fill="${cfg.fill}" />`;
-        html += `<path d="${linePath}" fill="none" stroke="${cfg.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />`;
-        const last = coords[coords.length - 1];
-        html += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.2" fill="${cfg.color}" stroke="#ffffff" stroke-width="2" />`;
-      }
-    }
-
-    // Hover crosshair guide (hidden until pointer interaction)
-    html += `<line id="chartGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + ih}" stroke="#19241D" stroke-opacity="0.25" stroke-dasharray="3 3" visibility="hidden" />`;
-    svg.innerHTML = html;
-
-    // Interactive hover / tap scrubbing
-    const showAtClientX = (clientX) => {
-      const rect = svg.getBoundingClientRect();
-      const relX = ((clientX - rect.left) / rect.width) * W;
-      const frac = Math.max(0, Math.min(1, (relX - pad.left) / iw));
-      const idx = Math.round(frac * (pts.length - 1));
-      const p = pts[idx];
-      const guide = svg.querySelector("#chartGuide");
-      if (guide) {
-        const gx = xAt(idx).toFixed(1);
-        guide.setAttribute("x1", gx);
-        guide.setAttribute("x2", gx);
-        guide.setAttribute("visibility", "visible");
-      }
-      const wastedStr = p.wasted_mwh != null ? `${fmtInt(p.wasted_mwh)} MWh` : "settling…";
-      const priceStr = p.price != null ? ` · £${fmt1(p.price)}/MWh` : "";
-      tip.innerHTML = `<strong>${p.hhmm} UTC</strong> · ${p.g != null ? `${Math.round(p.g)} g/kWh` : "—"} · Wind ${fmt1(p.wind_gw)} GW · Wasted ${wastedStr}${priceStr}`;
-      tip.hidden = false;
-    };
-
-    svg.onpointermove = (e) => showAtClientX(e.clientX);
-    svg.onpointerdown = (e) => showAtClientX(e.clientX);
-    svg.onpointerleave = () => {
-      tip.hidden = true;
-      const guide = svg.querySelector("#chartGuide");
-      if (guide) guide.setAttribute("visibility", "hidden");
-    };
+    renderSameHourStrip(d);
 
     // Forecast strip (Next 24h Best vs Peak)
     const fc = d.forecast_24h || {};
@@ -293,6 +226,257 @@
     } else {
       $("forecastStrip").innerHTML = "";
     }
+
+    const W = 600;
+    const H = 220;
+    const pad = { top: 18, right: 14, bottom: 28, left: 42 };
+    const iw = W - pad.left - pad.right;
+    const ih = H - pad.top - pad.bottom;
+
+    // MODE A: Yesterday vs Today (00:00..23:00 UTC overlay)
+    if (range === "vs_yday") {
+      const cmp = d.yesterday_vs_today;
+      const hrs = (cmp && cmp.hourly) || [];
+      if (!hrs.length) return;
+
+      const mCfg = {
+        carbon: {
+          title: `Carbon (gCO₂/kWh) · Solid = Today (${cmp.today_label}) · Dashed = Yesterday (${cmp.yesterday_label})`,
+          tVal: (p) => p.today_g,
+          yVal: (p) => p.yday_g,
+          color: "#1F6A43",
+          unit: "g/kWh",
+          fmt: (v) => `${Math.round(v)} g`,
+        },
+        wind: {
+          title: `Wind (GW) · Solid = Today (${cmp.today_label}) · Dashed = Yesterday (${cmp.yesterday_label})`,
+          tVal: (p) => p.today_wind_gw,
+          yVal: (p) => p.yday_wind_gw,
+          color: "#2F6585",
+          unit: "GW",
+          fmt: (v) => `${fmt1(v)} GW`,
+        },
+        wasted: {
+          title: `Wasted Wind (MWh/hr) · Solid = Today (${cmp.today_label}) · Dashed = Yesterday (${cmp.yesterday_label})`,
+          tVal: (p) => p.today_wasted_mwh,
+          yVal: (p) => p.yday_wasted_mwh,
+          color: "#B84234",
+          unit: "MWh",
+          fmt: (v) => `${fmtInt(v)} MWh`,
+        },
+      }[mode];
+
+      $("chartSubtitle").textContent = mCfg.title;
+
+      const allVals = [];
+      hrs.forEach((p) => {
+        const tv = mCfg.tVal(p);
+        const yv = mCfg.yVal(p);
+        if (tv != null) allVals.push(Number(tv));
+        if (yv != null) allVals.push(Number(yv));
+      });
+      const rawMax = allVals.length ? Math.max(...allVals) : 10;
+      const rawMin = mode === "wasted" ? 0 : allVals.length ? Math.min(...allVals) : 0;
+      const yMax = Math.max(rawMax * 1.15, mode === "wasted" ? 100 : 20);
+      const yMin = mode === "wasted" ? 0 : Math.max(0, Math.floor(rawMin * 0.85));
+
+      const xAt = (i) => pad.left + (i / Math.max(1, hrs.length - 1)) * iw;
+      const yAt = (v) => pad.top + ih - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ih;
+
+      let html = "";
+      [yMin, (yMin + yMax) / 2, yMax].forEach((tv) => {
+        const y = yAt(tv);
+        const lbl = tv >= 1000 ? `${(tv / 1000).toFixed(1)}k` : Math.round(tv);
+        html += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#E6ECE2" stroke-dasharray="3 3" />`;
+        html += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#68786E">${lbl}</text>`;
+      });
+
+      [0, 6, 12, 18, 23].forEach((idx) => {
+        if (hrs[idx]) {
+          html += `<text x="${xAt(idx).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#68786E">${hrs[idx].hhmm}</text>`;
+        }
+      });
+
+      // Yesterday dashed line (full 00:00..23:00)
+      const yCoords = [];
+      hrs.forEach((p, i) => {
+        const v = mCfg.yVal(p);
+        if (v != null) yCoords.push([xAt(i), yAt(v)]);
+      });
+      if (yCoords.length > 1) {
+        const yPath = yCoords.map((c, idx) => `${idx === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        html += `<path d="${yPath}" fill="none" stroke="#8C9B91" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" />`;
+      }
+
+      // Today solid line (00:00 up to current hour)
+      const tCoords = [];
+      hrs.forEach((p, i) => {
+        const v = mCfg.tVal(p);
+        if (v != null) tCoords.push([xAt(i), yAt(v)]);
+      });
+      if (tCoords.length > 1) {
+        const tPath = tCoords.map((c, idx) => `${idx === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        html += `<path d="${tPath}" fill="none" stroke="${mCfg.color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />`;
+      }
+      if (tCoords.length >= 1) {
+        const last = tCoords[tCoords.length - 1];
+        html += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="${mCfg.color}" stroke="#ffffff" stroke-width="2" />`;
+      }
+
+      html += `<line id="chartGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + ih}" stroke="#19241D" stroke-opacity="0.25" stroke-dasharray="3 3" visibility="hidden" />`;
+      svg.innerHTML = html;
+
+      const showAtClientX = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const frac = Math.max(0, Math.min(1, (relX - pad.left) / iw));
+        const idx = Math.round(frac * (hrs.length - 1));
+        const p = hrs[idx];
+        const guide = svg.querySelector("#chartGuide");
+        if (guide) {
+          const gx = xAt(idx).toFixed(1);
+          guide.setAttribute("x1", gx);
+          guide.setAttribute("x2", gx);
+          guide.setAttribute("visibility", "visible");
+        }
+        const tv = mCfg.tVal(p);
+        const yv = mCfg.yVal(p);
+        const tStr = tv != null ? mCfg.fmt(tv) : "upcoming";
+        const yStr = yv != null ? mCfg.fmt(yv) : "—";
+        let deltaStr = "";
+        if (tv != null && yv != null) {
+          const diff = tv - yv;
+          const pct = Math.abs(yv) > 1e-6 ? ` (${diff > 0 ? "+" : ""}${Math.round((diff / yv) * 100)}%)` : "";
+          deltaStr = ` · Δ ${diff > 0 ? "+" : ""}${mCfg.fmt(diff)}${pct}`;
+        }
+        tip.innerHTML = `<strong>${p.hhmm} UTC</strong> · Today: ${tStr} vs Yesterday: ${yStr}${deltaStr}`;
+        tip.hidden = false;
+      };
+
+      svg.onpointermove = (e) => showAtClientX(e.clientX);
+      svg.onpointerdown = (e) => showAtClientX(e.clientX);
+      svg.onpointerleave = () => {
+        tip.hidden = true;
+        const guide = svg.querySelector("#chartGuide");
+        if (guide) guide.setAttribute("visibility", "hidden");
+      };
+      return;
+    }
+
+    // MODE B: 24H or 7D continuous trend
+    const is7d = range === "7d";
+    const pts = is7d ? d.timeseries_7d || [] : d.timeseries_24h || [];
+    if (!pts.length) return;
+
+    const cfg = {
+      carbon: {
+        subtitle: is7d ? "GB carbon intensity (gCO₂/kWh) · past 7 days (hourly)" : "GB carbon intensity (gCO₂/kWh) · past 24h",
+        val: (p) => p.g,
+        color: "#1F6A43",
+        fill: "rgba(31, 106, 67, 0.14)",
+        isBar: false,
+      },
+      wind: {
+        subtitle: is7d ? "Transmission wind output (GW) · past 7 days (hourly)" : "Transmission wind output (GW) · past 24h",
+        val: (p) => p.wind_gw,
+        color: "#2F6585",
+        fill: "rgba(47, 101, 133, 0.16)",
+        isBar: false,
+      },
+      wasted: {
+        subtitle: is7d
+          ? "Curtailed wind per hour (MWh) · past 7 days (Elexon BOAV)"
+          : `Curtailed wind per 30-min (MWh) · settled to ${d.curtailment_window_utc}`,
+        val: (p) => p.wasted_mwh,
+        color: "#B84234",
+        fill: "rgba(184, 66, 52, 0.78)",
+        isBar: true,
+      },
+    }[mode];
+
+    $("chartSubtitle").textContent = cfg.subtitle;
+
+    const validVals = pts.map(cfg.val).filter((v) => v != null && !Number.isNaN(Number(v)));
+    const rawMax = validVals.length ? Math.max(...validVals) : 10;
+    const rawMin = cfg.isBar ? 0 : validVals.length ? Math.min(...validVals) : 0;
+    const yMax = Math.max(rawMax * 1.12, cfg.isBar ? 100 : 20);
+    const yMin = cfg.isBar ? 0 : Math.max(0, Math.floor(rawMin * 0.85));
+
+    const xAt = (i) => pad.left + (pts.length > 1 ? (i / (pts.length - 1)) * iw : iw / 2);
+    const yAt = (v) => pad.top + ih - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ih;
+
+    let html = "";
+    [yMin, (yMin + yMax) / 2, yMax].forEach((tv) => {
+      const y = yAt(tv);
+      const lbl = tv >= 1000 ? `${(tv / 1000).toFixed(1)}k` : Math.round(tv);
+      html += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#E6ECE2" stroke-dasharray="3 3" />`;
+      html += `<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#68786E">${lbl}</text>`;
+    });
+
+    const xCount = 5;
+    for (let k = 0; k < xCount; k++) {
+      const idx = Math.min(pts.length - 1, Math.round((k / (xCount - 1)) * (pts.length - 1)));
+      const x = xAt(idx);
+      const lbl = is7d ? pts[idx].day : pts[idx].hhmm;
+      html += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10.5" fill="#68786E">${escapeHtml(lbl)}</text>`;
+    }
+
+    if (cfg.isBar) {
+      const barW = Math.max(is7d ? 2.2 : 4, (iw / pts.length) * (is7d ? 0.78 : 0.68));
+      pts.forEach((p, i) => {
+        const v = cfg.val(p);
+        if (v == null) return;
+        const x = xAt(i) - barW / 2;
+        const y = yAt(v);
+        const bh = Math.max(0, pad.top + ih - y);
+        html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${is7d ? 1 : 2}" fill="${cfg.fill}" />`;
+      });
+    } else {
+      const coords = [];
+      pts.forEach((p, i) => {
+        const v = cfg.val(p);
+        if (v != null) coords.push([xAt(i), yAt(v)]);
+      });
+      if (coords.length > 1) {
+        const linePath = coords.map((c, idx) => `${idx === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        const areaPath = `${linePath} L${coords[coords.length - 1][0].toFixed(1)},${(pad.top + ih).toFixed(1)} L${coords[0][0].toFixed(1)},${(pad.top + ih).toFixed(1)} Z`;
+        html += `<path d="${areaPath}" fill="${cfg.fill}" />`;
+        html += `<path d="${linePath}" fill="none" stroke="${cfg.color}" stroke-width="${is7d ? 2 : 2.4}" stroke-linejoin="round" stroke-linecap="round" />`;
+        const last = coords[coords.length - 1];
+        html += `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.2" fill="${cfg.color}" stroke="#ffffff" stroke-width="2" />`;
+      }
+    }
+
+    html += `<line id="chartGuide" x1="0" y1="${pad.top}" x2="0" y2="${pad.top + ih}" stroke="#19241D" stroke-opacity="0.25" stroke-dasharray="3 3" visibility="hidden" />`;
+    svg.innerHTML = html;
+
+    const showAtClientX = (clientX) => {
+      const rect = svg.getBoundingClientRect();
+      const relX = ((clientX - rect.left) / rect.width) * W;
+      const frac = Math.max(0, Math.min(1, (relX - pad.left) / iw));
+      const idx = Math.round(frac * (pts.length - 1));
+      const p = pts[idx];
+      const guide = svg.querySelector("#chartGuide");
+      if (guide) {
+        const gx = xAt(idx).toFixed(1);
+        guide.setAttribute("x1", gx);
+        guide.setAttribute("x2", gx);
+        guide.setAttribute("visibility", "visible");
+      }
+      const when = is7d ? `${p.day} ${p.hhmm} UTC` : `${p.hhmm} UTC`;
+      const wastedStr = p.wasted_mwh != null ? `${fmtInt(p.wasted_mwh)} MWh` : "settling…";
+      const priceStr = !is7d && p.price != null ? ` · £${fmt1(p.price)}/MWh` : "";
+      tip.innerHTML = `<strong>${escapeHtml(when)}</strong> · ${p.g != null ? `${Math.round(p.g)} g/kWh` : "—"} · Wind ${fmt1(p.wind_gw)} GW · Wasted ${wastedStr}${priceStr}`;
+      tip.hidden = false;
+    };
+
+    svg.onpointermove = (e) => showAtClientX(e.clientX);
+    svg.onpointerdown = (e) => showAtClientX(e.clientX);
+    svg.onpointerleave = () => {
+      tip.hidden = true;
+      const guide = svg.querySelector("#chartGuide");
+      if (guide) guide.setAttribute("visibility", "hidden");
+    };
   }
 
   function renderWastedFarms(d) {
@@ -552,6 +736,18 @@
     };
     btn.addEventListener("click", () => toggleDrawer(false));
     $("closeDrawerBtn").addEventListener("click", () => toggleDrawer(true));
+
+    document.querySelectorAll("[data-range]").forEach((el) => {
+      el.addEventListener("click", () => {
+        state.chartRange = el.dataset.range;
+        document.querySelectorAll("[data-range]").forEach((b) => {
+          const active = b === el;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        if (state.data) render24hChart(state.data);
+      });
+    });
 
     document.querySelectorAll("[data-mode]").forEach((el) => {
       el.addEventListener("click", () => {

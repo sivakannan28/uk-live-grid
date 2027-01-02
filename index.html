@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F6F7F3" />
   <meta name="description" content="Live UK electricity grid carbon intensity, fuel mix (including embedded wind & solar), and curtailed wasted wind — updated hourly from official NESO, Elexon Insights & Sheffield Solar feeds." />
   <title>UK Live Grid · Carbon, Fuel Mix &amp; Wasted Wind</title>
-  <link rel="stylesheet" href="assets/styles.css?v=4" />
+  <link rel="stylesheet" href="assets/styles.css?v=5" />
 </head>
 <body>
   <div class="shell">
@@ -44,6 +44,7 @@
         <a href="data/current_hour_kpis.csv" download>KPIs</a>
         <a href="data/fuel_mix_current.csv" download>Fuel Mix</a>
         <a href="data/grid_timeseries_24h.csv" download>24h Grid</a>
+        <a href="data/grid_timeseries_7d.csv" download>7d Grid</a>
         <a href="data/wasted_wind_farms.csv" download>Wasted Wind</a>
         <a href="data/regional_carbon_current.csv" download>Regions</a>
         <a href="data/hourly_history.csv" download>History</a>
@@ -139,23 +140,31 @@
         </details>
       </section>
 
-      <!-- 24h Live Grid -->
+      <!-- Live Grid Trend (24h · Vs Yesterday · 7d) -->
       <section class="card panel">
-        <div class="panel-head">
+        <div class="panel-head chart-head">
           <div>
-            <h2>24h Live Grid</h2>
-            <p class="muted small" id="chartSubtitle">GB carbon intensity &amp; curtailed wind</p>
+            <h2>Live Grid Trend</h2>
+            <p class="muted small" id="chartSubtitle">GB carbon intensity (gCO₂/kWh) · past 24h</p>
           </div>
-          <div class="seg-control" role="tablist" aria-label="24h chart view">
-            <button class="seg active" data-mode="carbon" role="tab" aria-selected="true" type="button">Carbon</button>
-            <button class="seg" data-mode="wind" role="tab" aria-selected="false" type="button">Wind</button>
-            <button class="seg" data-mode="wasted" role="tab" aria-selected="false" type="button">Wasted</button>
+          <div class="chart-controls">
+            <div class="seg-control" role="tablist" aria-label="Time range">
+              <button class="seg active" data-range="24h" role="tab" aria-selected="true" type="button">24H</button>
+              <button class="seg" data-range="vs_yday" role="tab" aria-selected="false" type="button">Vs Yday</button>
+              <button class="seg" data-range="7d" role="tab" aria-selected="false" type="button">7D</button>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="Metric">
+              <button class="seg active" data-mode="carbon" role="tab" aria-selected="true" type="button">Carbon</button>
+              <button class="seg" data-mode="wind" role="tab" aria-selected="false" type="button">Wind</button>
+              <button class="seg" data-mode="wasted" role="tab" aria-selected="false" type="button">Wasted</button>
+            </div>
           </div>
         </div>
         <div class="chart-wrap" id="chartWrap">
-          <svg id="liveChart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="24 hour UK live grid chart"></svg>
+          <svg id="liveChart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="UK live grid trend chart"></svg>
           <div class="chart-tooltip" id="chartTooltip" hidden></div>
         </div>
+        <div class="yday-strip" id="ydayStrip"></div>
         <div class="forecast-strip" id="forecastStrip"></div>
       </section>
 
@@ -256,6 +265,6 @@
     </footer>
   </div>
 
-  <script src="assets/app.js?v=4"></script>
+  <script src="assets/app.js?v=5"></script>
 </body>
 </html>
