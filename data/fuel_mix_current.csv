@@ -5,5 +5,5 @@ updated_utc,hour_window_utc,fuel_code,fuel_name,category,is_clean,generation_mw,
 2027-01-02 10:00:00,09:30–10:30 UTC,GAS,Natural Gas,Fossil,Fossil / Mixed,4504.5,4.5,12.8
 2027-01-02 10:00:00,09:30–10:30 UTC,BIOMASS,Biomass,Low Carbon,Clean,2646.0,2.65,7.5
 2027-01-02 10:00:00,09:30–10:30 UTC,OTHER,Other & Storage,Other,Fossil / Mixed,1924.0,1.92,5.5
-2027-01-02 10:00:00,09:30–10:30 UTC,SOLAR,Solar,Renewable,Clean,1820.5,1.82,5.2
+2027-01-02 10:00:00,09:30–10:30 UTC,SOLAR,Solar,Renewable,Clean,1821.2,1.82,5.2
 2027-01-02 10:00:00,09:30–10:30 UTC,HYDRO,Hydro,Renewable,Clean,687.5,0.69,2.0
