@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-02 10:01:27",
+  "updated_utc": "2027-01-02 10:04:58",
   "generation_window_utc": "09:00\u201310:00 UTC",
   "curtailment_window_utc": "08:30\u201309:30 UTC",
   "kpis": {
@@ -15,7 +15,7 @@
     "wind_transmission_gw": 9.72,
     "wind_embedded_gw": 1.56,
     "clean_share_pct": 58.8,
-    "frequency_hz": 49.911,
+    "frequency_hz": 49.889,
     "system_price_gbp_mwh": 165.65,
     "wasted_hour_mwh": 2686.5,
     "wasted_hour_paid_gbp": 57301.0,
@@ -415,7 +415,7 @@
       "name": "Solar",
       "category": "Renewable",
       "is_clean": true,
-      "mw": 708.0,
+      "mw": 708.3,
       "gw": 0.71,
       "share_pct": 2.1,
       "note": "Sheffield PV Live (embedded)"
@@ -2966,7 +2966,7 @@
     "embedded_wind_included": true,
     "embedded_wind_gw": 1.56,
     "embedded_wind_capacity_gw": 5.91,
-    "freshness_minutes": 31,
+    "freshness_minutes": 35,
     "neso_crosscheck": {
       "our_wind_pct": 33.0,
       "neso_wind_pct": 39.3,
