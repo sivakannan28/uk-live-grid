@@ -1,15 +1,15 @@
 updated_utc,region_id,region_name,dno_region,intensity_g_kwh,intensity_index,wind_pct,solar_pct,nuclear_pct,gas_pct,imports_pct,biomass_pct,hydro_pct,clean_share_pct,latitude,longitude
-2027-01-02 10:30:00,1,North Scotland,Scottish Hydro Electric Power Distribution,0.0,Very Low,99.4,0.6,0.0,0.0,0.0,0.0,0.0,100.0,57.48,-4.22
-2027-01-02 10:30:00,2,South Scotland,SP Distribution,0.0,Very Low,81.1,1.4,17.5,0.0,0.0,0.0,0.0,100.0,55.86,-3.5
-2027-01-02 10:30:00,4,North East England,NPG North East,0.0,Very Low,49.4,2.5,31.8,0.0,16.3,0.0,0.0,83.7,54.97,-1.61
-2027-01-02 10:30:00,3,North West England,Electricity North West,17.0,Very Low,50.7,2.4,37.5,4.1,4.7,0.5,0.0,91.1,53.65,-2.65
-2027-01-02 10:30:00,6,North Wales & Merseyside,SP Manweb,37.0,Low,63.1,4.4,21.4,9.3,1.6,0.2,0.0,89.1,53.15,-3.5
-2027-01-02 10:30:00,8,West Midlands,WPD West Midlands,41.0,Low,51.8,6.8,25.1,9.2,3.1,4.0,0.0,87.7,52.48,-1.9
-2027-01-02 10:30:00,10,East England,UKPN East,72.0,Low,43.6,6.7,24.1,15.7,2.8,7.1,0.0,81.5,52.2,0.5
-2027-01-02 10:30:00,5,Yorkshire,NPG Yorkshire,83.0,Moderate,44.3,1.3,5.2,10.2,3.0,35.9,0.0,86.7,53.8,-1.55
-2027-01-02 10:30:00,13,London,UKPN London,107.0,Moderate,21.3,5.2,8.2,18.7,42.8,3.6,0.2,38.5,51.51,-0.13
-2027-01-02 10:30:00,14,South East England,UKPN South East,123.0,Moderate,5.8,3.3,0.0,18.3,72.2,0.0,0.3,9.4,51.15,0.55
-2027-01-02 10:30:00,9,East Midlands,WPD East Midlands,133.0,Moderate,39.4,4.5,3.6,26.3,2.0,24.2,0.0,71.7,52.85,-1.0
-2027-01-02 10:30:00,12,South England,SSE South,135.0,Moderate,20.3,8.2,4.4,27.4,32.2,7.5,0.0,40.4,51.15,-1.45
-2027-01-02 10:30:00,11,South West England,WPD South West,192.0,High,21.4,25.1,0.6,47.8,4.1,1.0,0.0,48.1,50.85,-3.55
-2027-01-02 10:30:00,7,South Wales,WPD South Wales,226.0,Very High,25.4,9.1,6.6,57.1,0.8,1.0,0.0,42.1,51.75,-3.55
+2027-01-02 11:00:00,1,North Scotland,Scottish Hydro Electric Power Distribution,0.0,Very Low,99.1,0.9,0.0,0.0,0.0,0.0,0.0,100.0,57.48,-4.22
+2027-01-02 11:00:00,2,South Scotland,SP Distribution,0.0,Very Low,81.7,2.0,16.4,0.0,0.0,0.0,0.0,100.0,55.86,-3.5
+2027-01-02 11:00:00,4,North East England,NPG North East,0.0,Very Low,52.5,3.3,32.0,0.0,12.2,0.0,0.0,87.8,54.97,-1.61
+2027-01-02 11:00:00,3,North West England,Electricity North West,21.0,Low,51.6,3.0,35.9,5.1,3.5,0.9,0.0,91.4,53.65,-2.65
+2027-01-02 11:00:00,6,North Wales & Merseyside,SP Manweb,40.0,Low,62.6,5.6,20.3,10.0,1.2,0.3,0.0,88.8,53.15,-3.5
+2027-01-02 11:00:00,8,West Midlands,WPD West Midlands,47.0,Low,50.3,8.8,23.8,10.7,2.1,4.3,0.0,87.2,52.48,-1.9
+2027-01-02 11:00:00,10,East England,UKPN East,75.0,Low,42.3,8.1,23.3,16.5,3.7,6.1,0.0,79.8,52.2,0.5
+2027-01-02 11:00:00,5,Yorkshire,NPG Yorkshire,86.0,Moderate,45.0,1.6,5.0,10.9,2.0,35.4,0.0,87.0,53.8,-1.55
+2027-01-02 11:00:00,13,London,UKPN London,110.0,Moderate,19.3,5.9,8.1,18.5,45.2,2.8,0.2,36.3,51.51,-0.13
+2027-01-02 11:00:00,14,South East England,UKPN South East,126.0,Moderate,4.9,3.6,0.0,17.5,73.6,0.0,0.3,8.8,51.15,0.55
+2027-01-02 11:00:00,12,South England,SSE South,141.0,Moderate,18.8,10.2,4.3,29.2,30.6,6.9,0.0,40.2,51.15,-1.45
+2027-01-02 11:00:00,9,East Midlands,WPD East Midlands,143.0,Moderate,38.1,5.4,3.4,29.5,1.3,22.3,0.0,69.2,52.85,-1.0
+2027-01-02 11:00:00,11,South West England,WPD South West,185.0,High,19.6,27.5,0.7,45.7,5.3,1.2,0.0,49.0,50.85,-3.55
+2027-01-02 11:00:00,7,South Wales,WPD South Wales,242.0,Very High,21.4,10.3,5.8,61.2,0.4,0.9,0.0,38.4,51.75,-3.55
